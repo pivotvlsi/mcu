@@ -21,16 +21,16 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         </header>
 
         <div class="नियन्त्रण-पट्टी">
-          <button class="नियन्त्रण-बटन् आरम्भ-बटन्" title="Start Simulation" disabled>
+          <button class="नियन्त्रण-बटन् आरम्भ-बटन्" title="Start Simulation" aria-label="Start Simulation" disabled>
             ▶ Start
           </button>
-          <button class="नियन्त्रण-बटन् विराम-बटन्" title="Stop Simulation" disabled hidden>
+          <button class="नियन्त्रण-बटन् विराम-बटन्" title="Stop Simulation" aria-label="Stop Simulation" disabled hidden>
             ⏹ Stop
           </button>
-          <button class="नियन्त्रण-बटन् एकपद-बटन्" title="Single Step" disabled>
+          <button class="नियन्त्रण-बटन् एकपद-बटन्" title="Single Step" aria-label="Single Step" disabled>
             ↷ Step
           </button>
-          <button class="नियन्त्रण-बटन् पुनःस्थापन-बटन्" title="Reset Simulation">
+          <button class="नियन्त्रण-बटन् पुनःस्थापन-बटन्" title="Reset Simulation" aria-label="Reset Simulation">
             ↺ Reset
           </button>
           <div class="गति-नियन्त्रणम्">
@@ -107,6 +107,33 @@ class अनुप्रयोगकवचम् extends HTMLElement {
                 </div>
               </div>
 
+              <div class="संग्रह-शीर्षम्" data-collection="sources">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Sources
+              </div>
+              <div class="संग्रह-सूचि" data-collection="sources">
+                <div class="घटक-कार्ड" draggable="true" data-type="wokwi-vcc" data-tooltip="Voltage Source — Round DC source (+/−, default 5V; press Q or right-click → Details)">
+                  <svg viewBox="0 0 40 48" width="34" height="40" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="4" r="2.2" fill="#C8A415" stroke="#7A6300" stroke-width="0.8"/>
+                    <line x1="20" y1="6" x2="20" y2="12" stroke="#D32F2F" stroke-width="2"/>
+                    <circle cx="20" cy="24" r="12" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2"/>
+                    <text x="20" y="21" font-size="10" font-weight="bold" fill="#D32F2F" font-family="monospace" text-anchor="middle">+</text>
+                    <text x="20" y="32" font-size="10" font-weight="bold" fill="#212121" font-family="monospace" text-anchor="middle">−</text>
+                    <line x1="20" y1="36" x2="20" y2="42" stroke="#212121" stroke-width="2"/>
+                    <circle cx="20" cy="44" r="2.2" fill="#C8A415" stroke="#7A6300" stroke-width="0.8"/>
+                  </svg>
+                </div>
+                <div class="घटक-कार्ड" draggable="true" data-type="wokwi-gnd" data-tooltip="Ground (GND) — 0V reference ground symbol">
+                  <svg viewBox="0 0 40 40" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="4" r="2.5" fill="#C8A415" stroke="#7A6300" stroke-width="0.8"/>
+                    <line x1="20" y1="6" x2="20" y2="20" stroke="#212121" stroke-width="2.5"/>
+                    <line x1="8" y1="20" x2="32" y2="20" stroke="#212121" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="12" y1="26" x2="28" y2="26" stroke="#212121" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="16" y1="32" x2="24" y2="32" stroke="#212121" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+
               <div class="संग्रह-शीर्षम्" data-collection="connector">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 Connector
@@ -124,9 +151,34 @@ class अनुप्रयोगकवचम् extends HTMLElement {
               </div>
             </div>
           </aside>
+          <div class="पार्श्व-विभाजकः" id="sidebar-resizer" title="Drag to resize sidebar (68px–100px)"></div>
 
           <div class="कैनवास-आवरणम्">
             <div class="कैनवास-उपकरणपट्टी" id="canvas-toolbar">
+              <button class="कैनवास-सूचि-बटन्" id="save-ped-btn" title="Save Circuit (.ped)">💾 Save</button>
+              <button class="कैनवास-सूचि-बटन्" id="import-ped-btn" title="Import Circuit (.ped)">📂 Import</button>
+              <input type="file" id="ped-file-input" accept=".ped" hidden />
+              <div class="निर्माण-सूचि-आवरणम्">
+                <button class="कैनवास-सूचि-बटन्" id="view-menu-btn" title="View Options">View ▾</button>
+                <div class="निर्माण-सूचि" id="view-menu" role="menu" hidden>
+                  <label class="सूचि-जाँच-विकल्पः"><input type="checkbox" id="view-toolbar-chk" checked /> Toolbar</label>
+                  <label class="सूचि-जाँच-विकल्पः"><input type="checkbox" id="view-connectivity-chk" /> Highlight connectivity</label>
+                  <hr class="सूचि-रेखा" />
+                  <button class="सन्दर्भ-विकल्पः" id="view-zoom-in-btn" role="menuitem">Zoom In (Ctrl +)</button>
+                  <button class="सन्दर्भ-विकल्पः" id="view-zoom-out-btn" role="menuitem">Zoom Out (Ctrl -)</button>
+                  <button class="सन्दर्भ-विकल्पः" id="view-zoom-reset-btn" role="menuitem">Reset Zoom (100%)</button>
+                </div>
+              </div>
+              <div class="निर्माण-सूचि-आवरणम्">
+                <button class="कैनवास-सूचि-बटन्" id="create-menu-btn" title="Create Schematic Objects">Create ▾</button>
+                <div class="निर्माण-सूचि" id="create-menu" role="menu" hidden>
+                  <button class="सन्दर्भ-विकल्पः" id="create-label-btn" role="menuitem"><strong>A</strong> &nbsp;Label (L)</button>
+                  <button class="सन्दर्भ-विकल्पः" id="create-wire-btn" role="menuitem">Wire (W)</button>
+                </div>
+              </div>
+              <button class="कैनवास-बटन् सक्रिय-चयनम्" id="select-btn" title="Select Mode (Esc)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+              </button>
               <button class="कैनवास-बटन्" id="rotate-btn" title="Rotate CW (R)">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               </button>
@@ -222,7 +274,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           </div>
         </div>
 
-        <footer class="स्थितिपट्टी">
+        <footer class="स्थितिपट्टी" aria-live="polite">
           <span class="स्थिति-खण्डः" id="status-mode">Mode: Select</span>
           <span class="स्थिति-विभाजकः">│</span>
           <span class="स्थिति-खण्डः" id="status-coords">X: 0, Y: 0</span>
@@ -239,6 +291,61 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           <span class="स्थिति-विभाजकः">│</span>
           <span class="स्थिति-खण्डः" id="firmware-info">No firmware</span>
         </footer>
+
+        <div class="सन्दर्भ-सूचि" id="context-menu" role="menu" hidden>
+          <button class="सन्दर्भ-विकल्पः" id="ctx-details-btn" role="menuitem">Details (Q)</button>
+          <button class="सन्दर्भ-विकल्पः" id="ctx-rotate-btn" role="menuitem">Rotate CW (R)</button>
+          <button class="सन्दर्भ-विकल्पः" id="ctx-delete-btn" role="menuitem">Delete (Del)</button>
+        </div>
+
+        <div class="गुण-संवाद-आवरणम्" id="property-dialog" role="dialog" aria-modal="true" aria-label="Voltage Source Properties" hidden>
+          <div class="गुण-संवाद-कोष्ठम्">
+            <div class="गुण-संवाद-शीर्षम्">Voltage Source Properties</div>
+            <div class="गुण-संवाद-शरीरम्">
+              <label for="prop-voltage-input">Voltage (V):</label>
+              <input type="number" id="prop-voltage-input" step="0.1" value="5" />
+            </div>
+            <div class="गुण-संवाद-क्रियाः">
+              <button class="छोटा-बटन्" id="prop-cancel-btn">Cancel</button>
+              <button class="छोटा-बटन् मुख्य-बटन्" id="prop-apply-btn">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="गुण-संवाद-आवरणम्" id="label-dialog" role="dialog" aria-modal="true" aria-label="Create Wire Label" hidden>
+          <div class="गुण-संवाद-कोष्ठम्">
+            <div class="गुण-संवाद-शीर्षम्">Create Wire Label</div>
+            <div class="गुण-संवाद-शरीरम्">
+              <label for="label-name-input">Label Name:</label>
+              <input type="text" id="label-name-input" placeholder="e.g. CLK, VCC_5V" />
+            </div>
+            <div class="गुण-संवाद-क्रियाः">
+              <button class="छोटा-बटन्" id="label-cancel-btn">Cancel</button>
+              <button class="छोटा-बटन् मुख्य-बटन्" id="label-apply-btn">OK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="गुण-संवाद-आवरणम्" id="save-ped-dialog" role="dialog" aria-modal="true" aria-label="Save Circuit (.ped)" hidden>
+          <div class="गुण-संवाद-कोष्ठम्" style="min-width: 320px;">
+            <div class="गुण-संवाद-शीर्षम्">Save Circuit (.ped)</div>
+            <div class="गुण-संवाद-शरीरम्" style="flex-direction: column; align-items: stretch; gap: 10px;">
+              <label style="display:flex;flex-direction:column;gap:4px;">Name:
+                <input type="text" id="ped-name-input" value="circuit" placeholder="e.g. blink_board" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;">Author:
+                <input type="text" id="ped-author-input" placeholder="Optional author name" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;">Description:
+                <input type="text" id="ped-desc-input" placeholder="Optional circuit description" />
+              </label>
+            </div>
+            <div class="गुण-संवाद-क्रियाः">
+              <button class="छोटा-बटन्" id="ped-cancel-btn">Cancel</button>
+              <button class="छोटा-बटन् मुख्य-बटन्" id="ped-save-confirm-btn">Save</button>
+            </div>
+          </div>
+        </div>
       </div>
     `;
 
@@ -362,12 +469,204 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       .घटक-पार्श्वपट्टी {
         width: 68px;
         min-width: 68px;
+        max-width: 100px;
         background: #FAFAFA;
         border-right: 1px solid var(--panel-border);
         display: flex;
         flex-direction: column;
         flex-shrink: 0;
         overflow-y: auto;
+      }
+      .पार्श्व-विभाजकः {
+        width: 5px;
+        cursor: col-resize;
+        background: transparent;
+        flex-shrink: 0;
+        transition: background 0.15s;
+      }
+      .घटक-पार्श्वपट्टी[hidden], .पार्श्व-विभाजकः[hidden] {
+        display: none !important;
+      }
+      .पार्श्व-विभाजकः:hover {
+        background: rgba(33, 150, 243, 0.35);
+      }
+      .सन्दर्भ-सूचि {
+        position: fixed;
+        z-index: 1000;
+        background: #FFFFFF;
+        border: 1px solid #BDBDBD;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        padding: 4px 0;
+        min-width: 140px;
+      }
+      .सन्दर्भ-विकल्पः {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 6px 12px;
+        border: none;
+        background: transparent;
+        font-size: 12px;
+        color: #212121;
+        cursor: pointer;
+      }
+      .सन्दर्भ-विकल्पः:hover {
+        background: #E3F2FD;
+        color: #1565C0;
+      }
+      .सूचि-जाँच-विकल्पः {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        font-size: 12px;
+        color: #212121;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .सूचि-जाँच-विकल्पः:hover {
+        background: #E3F2FD;
+        color: #1565C0;
+      }
+      .सूचि-रेखा {
+        border: none;
+        border-top: 1px solid #E0E0E0;
+        margin: 4px 0;
+      }
+      .सम्पर्क-रेखा {
+        stroke: #1565C0;
+        stroke-width: 1.8;
+        stroke-dasharray: 5 5;
+        pointer-events: none;
+        opacity: 0.85;
+      }
+      #wire-layer polyline.सम्पर्क-सक्रिय {
+        stroke: #FF6D00 !important;
+        stroke-width: 4 !important;
+        filter: drop-shadow(0 0 5px rgba(255,109,0,0.75));
+      }
+      #wire-layer line.सम्पर्क-रेखा.सम्पर्क-सक्रिय {
+        stroke: #FF6D00 !important;
+        stroke-width: 2.5 !important;
+        opacity: 1;
+      }
+      .गुण-संवाद-आवरणम् {
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        background: rgba(0,0,0,0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .गुण-संवाद-आवरणम्[hidden] {
+        display: none;
+      }
+      .गुण-संवाद-कोष्ठम् {
+        background: #FFFFFF;
+        border-radius: 6px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        min-width: 260px;
+        overflow: hidden;
+      }
+      .गुण-संवाद-शीर्षम् {
+        background: #2196F3;
+        color: #FFFFFF;
+        padding: 10px 14px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .गुण-संवाद-शरीरम् {
+        padding: 16px 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+      }
+      .गुण-संवाद-शरीरम् input {
+        flex: 1;
+        padding: 5px 8px;
+        border: 1px solid #BDBDBD;
+        border-radius: 4px;
+        font-size: 13px;
+      }
+      .गुण-संवाद-क्रियाः {
+        padding: 10px 14px;
+        background: #F5F5F5;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .छोटा-बटन्.मुख्य-बटन्, .मुख्य-बटन् {
+        background: #4CAF50;
+        color: #FFFFFF;
+        border-color: #388E3C;
+      }
+      .छोटा-बटन्.मुख्य-बटन्:hover, .मुख्य-बटन्:hover {
+        background: #43A047;
+      }
+      .निर्माण-सूचि-आवरणम् {
+        position: relative;
+        display: inline-block;
+      }
+      .कैनवास-सूचि-बटन् {
+        height: 28px;
+        padding: 0 10px;
+        border: 1px solid #d0d0d0;
+        border-radius: 4px;
+        background: #ffffff;
+        color: #212121;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+      }
+      .कैनवास-सूचि-बटन्:hover {
+        background: #E3F2FD;
+        border-color: var(--accent-blue);
+        color: #1565C0;
+      }
+      .निर्माण-सूचि {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 4px;
+        z-index: 1000;
+        background: #FFFFFF;
+        border: 1px solid #BDBDBD;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        padding: 4px 0;
+        min-width: 140px;
+      }
+      .कैनवास-स्थानम्.नामपट्टिका-सक्रिय {
+        cursor: crosshair;
+      }
+      .नामपट्टिका-पूर्वावलोकन {
+        position: absolute;
+        pointer-events: none;
+        z-index: 30;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1.5px solid #1565C0;
+        border-radius: 3px;
+        padding: 1px 5px;
+        font-family: monospace;
+        font-size: 11px;
+        font-weight: bold;
+        color: #1565C0;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      }
+      .नामपट्टिका-पूर्वावलोकन .नाम-अक्षरः {
+        background: #1565C0;
+        color: #FFFFFF;
+        padding: 0 4px;
+        border-radius: 2px;
+        font-size: 11px;
       }
       .संग्रह-शीर्षम् {
         padding: 8px 6px;
@@ -466,6 +765,11 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         border-color: #E53935;
         color: #E53935;
       }
+      .कैनवास-बटन्.सक्रिय-चयनम् {
+        background: #E3F2FD;
+        border-color: var(--accent-blue);
+        color: var(--accent-blue);
+      }
       #circuit-canvas.तार-सक्रिय, #circuit-canvas.तार-सक्रिय * {
         cursor: crosshair !important;
       }
@@ -500,6 +804,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       .कैनवास-घटकम् {
         filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
         transition: filter 0.1s;
+        overflow: visible;
       }
       .कैनवास-घटकम्:hover {
         filter: drop-shadow(0 3px 8px rgba(0,0,0,0.25));
@@ -523,6 +828,10 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       }
       .तार-परत line, .तार-परत polyline {
         pointer-events: stroke;
+        cursor: pointer;
+      }
+      .तार-परत .तार-नामपट्टिका, .तार-परत .तार-नामपट्टिका text {
+        pointer-events: all;
         cursor: pointer;
       }
       .तार-परत line:hover, .तार-परत polyline:hover {
@@ -821,34 +1130,34 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     const पिनStroke = '#7A6300';
     const पिनSW = 1.4;
     const पिन = (name, cx, cy) => `<circle class="पिन" data-pin="${name}" cx="${cx}" cy="${cy}" r="${पिनR}" fill="${पिनFill}" stroke="${पिनStroke}" stroke-width="${पिनSW}"/>`;
-    const पिनS = 22; // generous equidistant spacing across all board pins
+    const पिनS = 40; // >= 2x 20px snap radius so pin snap zones never overlap
 
-    // Arduino Uno R3 — spacious equidistant layout
-    const unoW = 440, unoH = 240;
+    // Arduino Uno R3 — spacious 40px equidistant layout
+    const unoW = 740, unoH = 260;
 
-    // Top header: all 18 digital/I2C pins uniformly equidistant at 22px
+    // Top header: all 18 digital/I2C pins uniformly equidistant at 40px
     const topLeftNames = ['RX/D0','TX/D1','D2','D3~','D4','D5~','D6~','D7'];
     const topRightNames = ['D8','D9~','D10~','D11~','D12','D13','GND','AREF','SDA','SCL'];
-    const topLeftPins = topLeftNames.map((n, i) => पिन(n, 24 + i * पिनS, 0)).join('');
-    const topRightPins = topRightNames.map((n, i) => पिन(n, 24 + (8 + i) * पिनS, 0)).join('');
+    const topLeftPins = topLeftNames.map((n, i) => पिन(n, 30 + i * पिनS, 0)).join('');
+    const topRightPins = topRightNames.map((n, i) => पिन(n, 30 + (8 + i) * पिनS, 0)).join('');
 
-    // Bottom header: all 13 power + analog pins uniformly equidistant at 22px
+    // Bottom header: all 13 power + analog pins uniformly equidistant at 40px
     const botLeftNames = ['IOREF','RESET','3.3V','5V','GND','GND','VIN'];
     const botRightNames = ['A0','A1','A2','A3','A4','A5'];
-    const botLeftPins = botLeftNames.map((n, i) => पिन(n, 24 + i * पिनS, unoH)).join('');
-    const botRightPins = botRightNames.map((n, i) => पिन(n, 24 + (7 + i) * पिनS, unoH)).join('');
+    const botLeftPins = botLeftNames.map((n, i) => पिन(n, 30 + i * पिनS, unoH)).join('');
+    const botRightPins = botRightNames.map((n, i) => पिन(n, 30 + (7 + i) * पिनS, unoH)).join('');
 
     // Pin labels (large 11px bold white, rotated vertically for zero overlap)
-    const topLeftLabels = topLeftNames.map((n, i) => { const x = 24 + i * पिनS; return `<text x="${x}" y="14" font-size="11" font-weight="bold" fill="#FFFFFF" font-family="monospace" text-anchor="end" transform="rotate(-90 ${x} 14)">${n.split('/').pop()}</text>`; }).join('');
-    const topRightLabels = topRightNames.map((n, i) => { const x = 24 + (8 + i) * पिनS; return `<text x="${x}" y="14" font-size="11" font-weight="bold" fill="#FFFFFF" font-family="monospace" text-anchor="end" transform="rotate(-90 ${x} 14)">${n.replace('~','')}</text>`; }).join('');
-    const botLeftLabels = botLeftNames.map((n, i) => { const x = 24 + i * पिनS; const y = unoH - 14; return `<text x="${x}" y="${y}" font-size="11" font-weight="bold" fill="#FFFFFF" font-family="monospace" text-anchor="start" transform="rotate(-90 ${x} ${y})">${n}</text>`; }).join('');
-    const botRightLabels = botRightNames.map((n, i) => { const x = 24 + (7 + i) * पिनS; const y = unoH - 14; return `<text x="${x}" y="${y}" font-size="11" font-weight="bold" fill="#FFFFFF" font-family="monospace" text-anchor="start" transform="rotate(-90 ${x} ${y})">${n}</text>`; }).join('');
+    const topLeftLabels = topLeftNames.map((n, i) => { const x = 30 + i * पिनS; return `<text x="${x}" y="16" font-size="11" font-weight="bold" fill="#FFFFFF" font-family="monospace" text-anchor="end" transform="rotate(-90 ${x} 16)">${n.split('/').pop()}</text>`; }).join('');
+    const topRightLabels = topRightNames.map((n, i) => { const x = 30 + (8 + i) * पिनS; return `<text x="${x}" y="16" font-size="11" font-weight="bold" fill="#FFFFFF" font-family="monospace" text-anchor="end" transform="rotate(-90 ${x} 16)">${n.replace('~','')}</text>`; }).join('');
+    const botLeftLabels = botLeftNames.map((n, i) => { const x = 30 + i * पिनS; const y = unoH - 16; return `<text x="${x}" y="${y}" font-size="11" font-weight="bold" fill="#FFFFFF" font-family="monospace" text-anchor="start" transform="rotate(-90 ${x} ${y})">${n}</text>`; }).join('');
+    const botRightLabels = botRightNames.map((n, i) => { const x = 30 + (7 + i) * पिनS; const y = unoH - 16; return `<text x="${x}" y="${y}" font-size="11" font-weight="bold" fill="#FFFFFF" font-family="monospace" text-anchor="start" transform="rotate(-90 ${x} ${y})">${n}</text>`; }).join('');
 
-    // LED: 2 pins (anode longer leg, cathode shorter)
-    const ledW = 36, ledH = 70;
+    // LED: 2 pins aligned to 10px half-dot grid (A at x=10, K at x=30, y=70)
+    const ledW = 40, ledH = 70;
 
-    // Push button: 2 pins
-    const btnW = 44, btnH = 56;
+    // Push button: 2 pins aligned to 20px dot grid (1 at x=20,y=0; 2 at x=20,y=60)
+    const btnW = 40, btnH = 60;
 
     this._कैनवासSVG = {
       'wokwi-arduino-uno': { चौड़ाई: unoW, ऊँचाई: unoH, svg: `
@@ -912,34 +1221,54 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       `},
       'wokwi-led': { चौड़ाई: ledW, ऊँचाई: ledH, svg: `
         <!-- LED body -->
-        <ellipse cx="18" cy="20" rx="14" ry="18" fill="#EF5350" opacity="0.85"/>
-        <ellipse cx="18" cy="20" rx="10" ry="13" fill="#FF8A80" opacity="0.5"/>
-        <ellipse cx="18" cy="20" rx="4" ry="6" fill="#FFCDD2" opacity="0.7"/>
+        <ellipse cx="20" cy="20" rx="14" ry="18" fill="#EF5350" opacity="0.85"/>
+        <ellipse cx="20" cy="20" rx="10" ry="13" fill="#FF8A80" opacity="0.5"/>
+        <ellipse cx="20" cy="20" rx="4" ry="6" fill="#FFCDD2" opacity="0.7"/>
         <!-- Flat edge (cathode side) -->
-        <line x1="28" y1="10" x2="28" y2="30" stroke="#C62828" stroke-width="1.5"/>
+        <line x1="30" y1="10" x2="30" y2="30" stroke="#C62828" stroke-width="1.5"/>
         <!-- Legs -->
-        <rect x="12" y="36" width="2" height="26" rx="0.5" fill="#9E9E9E"/>
-        <rect x="22" y="36" width="2" height="30" rx="0.5" fill="#9E9E9E"/>
+        <rect x="9" y="36" width="2" height="30" rx="0.5" fill="#9E9E9E"/>
+        <rect x="29" y="36" width="2" height="30" rx="0.5" fill="#9E9E9E"/>
         <!-- Labels (high-contrast 12px bold) -->
-        <text x="4" y="56" font-size="12" font-weight="bold" fill="#212121" font-family="monospace">A+</text>
-        <text x="20" y="56" font-size="12" font-weight="bold" fill="#212121" font-family="monospace">K-</text>
-        <!-- Pins -->
-        ${पिन('A', 13, ledH)}
-        ${पिन('K', 23, ledH)}
+        <text x="1" y="56" font-size="12" font-weight="bold" fill="#212121" font-family="monospace">A+</text>
+        <text x="23" y="56" font-size="12" font-weight="bold" fill="#212121" font-family="monospace">K-</text>
+        <!-- Pins (10px half-dot aligned) -->
+        ${पिन('A', 10, ledH)}
+        ${पिन('K', 30, ledH)}
       `},
       'wokwi-pushbutton': { चौड़ाई: btnW, ऊँचाई: btnH, svg: `
-        <!-- Top pin -->
-        ${पिन('1', 22, 0)}
-        <text x="28" y="11" font-size="12" font-weight="bold" fill="#212121" font-family="monospace">1</text>
+        <!-- Top pin (20px dot aligned) -->
+        ${पिन('1', 20, 0)}
+        <text x="27" y="11" font-size="12" font-weight="bold" fill="#212121" font-family="monospace">1</text>
         <!-- Button body -->
-        <rect x="4" y="8" width="36" height="40" rx="4" fill="#37474F" stroke="#263238" stroke-width="1.5"/>
+        <rect x="2" y="10" width="36" height="40" rx="4" fill="#37474F" stroke="#263238" stroke-width="1.5"/>
         <!-- Button cap -->
-        <circle cx="22" cy="28" r="13" fill="#546E7A" stroke="#455A64" stroke-width="1.5"/>
-        <circle cx="22" cy="28" r="9" fill="#78909C"/>
-        <circle cx="22" cy="28" r="4" fill="#B0BEC5"/>
-        <!-- Bottom pin -->
-        <text x="28" y="${btnH - 2}" font-size="12" font-weight="bold" fill="#212121" font-family="monospace">2</text>
-        ${पिन('2', 22, btnH)}
+        <circle cx="20" cy="30" r="13" fill="#546E7A" stroke="#455A64" stroke-width="1.5"/>
+        <circle cx="20" cy="30" r="9" fill="#78909C"/>
+        <circle cx="20" cy="30" r="4" fill="#B0BEC5"/>
+        <!-- Bottom pin (20px dot aligned) -->
+        <text x="27" y="${btnH - 2}" font-size="12" font-weight="bold" fill="#212121" font-family="monospace">2</text>
+        ${पिन('2', 20, btnH)}
+      `},
+      'wokwi-vcc': { चौड़ाई: 80, ऊँचाई: 60, svg: `
+        <!-- Round 2-terminal DC Voltage Source — '+' at (20, 0), '-' at (20, 60) on 20px dot grid -->
+        ${पिन('+', 20, 0)}
+        <line x1="20" y1="0" x2="20" y2="14" stroke="#D32F2F" stroke-width="2.5"/>
+        <circle cx="20" cy="30" r="16" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2.2"/>
+        <text x="20" y="26" font-size="13" font-weight="bold" fill="#D32F2F" font-family="monospace" text-anchor="middle">+</text>
+        <text x="20" y="40" font-size="13" font-weight="bold" fill="#212121" font-family="monospace" text-anchor="middle">−</text>
+        <line x1="20" y1="46" x2="20" y2="60" stroke="#212121" stroke-width="2.5"/>
+        ${पिन('-', 20, 60)}
+        <text class="विभव-पाठः" x="39" y="34" font-size="11" font-weight="bold" fill="#D32F2F" font-family="monospace">5V</text>
+      `},
+      'wokwi-gnd': { चौड़ाई: 40, ऊँचाई: 40, svg: `
+        <!-- Ground (GND) symbol — pin at (20, 0) on 20px dot grid -->
+        ${पिन('GND', 20, 0)}
+        <line x1="20" y1="0" x2="20" y2="18" stroke="#212121" stroke-width="2.5"/>
+        <line x1="6" y1="18" x2="34" y2="18" stroke="#212121" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="11" y1="24" x2="29" y2="24" stroke="#212121" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="16" y1="30" x2="24" y2="30" stroke="#212121" stroke-width="2" stroke-linecap="round"/>
+        <text x="20" y="39" font-size="9" font-weight="bold" fill="#212121" font-family="monospace" text-anchor="middle">GND</text>
       `}
     };
 
@@ -994,11 +1323,31 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         घटकम्.setAttribute('viewBox', `0 0 ${विवरणम्.चौड़ाई} ${विवरणम्.ऊँचाई}`);
         घटकम्.innerHTML = विवरणम्.svg;
         घटकम्.style.position = 'absolute';
-        घटकम्.style.left = `${Math.max(10, वामः - विवरणम्.चौड़ाई / 2)}px`;
-        घटकम्.style.top = `${Math.max(10, उपरि - विवरणम्.ऊँचाई / 2)}px`;
+        const जाल_संरेखणम् = (मानम्) => Math.max(40, Math.round(मानम् / 20) * 20);
+        const स्थानम् = this._सुरक्षित_स्थानम्(
+          जाल_संरेखणम्(वामः - विवरणम्.चौड़ाई / 2),
+          जाल_संरेखणम्(उपरि - विवरणम्.ऊँचाई / 2),
+          विवरणम्.चौड़ाई,
+          विवरणम्.ऊँचाई
+        );
+        घटकम्.style.left = `${स्थानम्.x}px`;
+        घटकम्.style.top = `${स्थानम्.y}px`;
+        this._कैनवास_विस्तारः(स्थानम्.x + विवरणम्.चौड़ाई, स्थानम्.y + विवरणम्.ऊँचाई);
         घटकम्.style.cursor = 'move';
         घटकम्.classList.add('कैनवास-घटकम्');
         घटकम्.dataset.type = प्रकारः;
+        घटकम्.dataset.id = this._नवीन_परिचयः(प्रकारः);
+        if (प्रकारः === 'wokwi-vcc') {
+          घटकम्.dataset.voltage = '5';
+        }
+        घटकम्.addEventListener('contextmenu', (घटना) => {
+          घटना.preventDefault();
+          घटना.stopPropagation();
+          this.querySelectorAll('.कैनवास-घटकम्').forEach(el => el.classList.remove('चयनित'));
+          this.querySelectorAll('#wire-layer .चयनित-तार').forEach(l => l.classList.remove('चयनित-तार'));
+          घटकम्.classList.add('चयनित');
+          this._सन्दर्भ_सूचि_दिखाओ(घटकम्, घटना.clientX, घटना.clientY);
+        });
         this._makeDraggableOnCanvas(घटकम्);
         कैनवास.appendChild(घटकम्);
       }
@@ -1018,12 +1367,42 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     // W shortcut for wire mode
     document.addEventListener('keydown', (घटना) => {
       if (घटना.target.tagName === 'INPUT' || घटना.target.tagName === 'TEXTAREA' || घटना.target.tagName === 'SELECT') return;
+      if ((घटना.ctrlKey || घटना.metaKey) && (घटना.key === 'a' || घटना.key === 'A')) {
+        घटना.preventDefault();
+        this._तारमोडबन्द(कैनवास);
+        this._हटाओमोडबन्द(कैनवास);
+        this._नामपट्टिका_मोड_बन्द(कैनवास);
+        कैनवास.querySelectorAll('.कैनवास-घटकम्').forEach(el => el.classList.add('चयनित'));
+        तारपरत.querySelectorAll('polyline:not(.तार-पूर्वावलोकन)').forEach(l => l.classList.add('चयनित-तार'));
+        return;
+      }
       if (घटना.key === 'w' || घटना.key === 'W') {
         this._तारमोडटॉगल(कैनवास);
       }
       if (घटना.key === 'Escape') {
+        this._सन्दर्भ_सूचि_बन्द();
+        this._गुण_संवाद_बन्द();
+        this._नाम_संवाद_बन्द();
+        const ससंवाद = this.querySelector('#save-ped-dialog');
+        if (ससंवाद) ससंवाद.hidden = true;
+        this._नामपट्टिका_मोड_बन्द(कैनवास);
+        const निसूचि = this.querySelector('#create-menu');
+        if (निसूचि) निसूचि.hidden = true;
+        const दसूचि = this.querySelector('#view-menu');
+        if (दसूचि) दसूचि.hidden = true;
         this._तारमोडबन्द(कैनवास);
         this._हटाओमोडबन्द(कैनवास);
+      }
+      if (घटना.key === 'l' || घटना.key === 'L') {
+        घटना.preventDefault();
+        this._नाम_संवाद_खोलो();
+      }
+      if (घटना.key === 'q' || घटना.key === 'Q') {
+        const चयनित_स्रोत = कैनवास.querySelector('.कैनवास-घटकम्.चयनित[data-type="wokwi-vcc"]');
+        if (चयनित_स्रोत) {
+          घटना.preventDefault();
+          this._गुण_संवाद_खोलो(चयनित_स्रोत);
+        }
       }
       if (घटना.key === 'r' || घटना.key === 'R') {
         if (घटना.shiftKey) {
@@ -1035,8 +1414,8 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       if (घटना.key === 'Delete') {
         const चयनिततार = तारपरत.querySelector('.चयनित-तार');
         if (चयनिततार) {
-          this._सम्बन्धाः = this._सम्बन्धाः.filter(त => त.रेखा !== चयनिततार);
-          चयनिततार.remove();
+          this._तार_हटाओ(चयनिततार);
+          this._सोल्डर_अद्यतन(तारपरत);
           return;
         }
         const चयनित = कैनवास.querySelector('.चयनित');
@@ -1048,30 +1427,89 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     this._तारबिन्दवः = [];
     this._सक्रिय_रेखा = null;
     this._हटाओमोड = false;
+    this._नामपट्टिका_मोड = false;
+    this._लम्बित_नाम = '';
+    this._सम्पर्क_प्रकाशन = false;
     कैनवास.addEventListener('click', (घटना) => {
+      if (this._नामपट्टिका_मोड) {
+        const आयत = कैनवास.getBoundingClientRect();
+        const x = (घटना.clientX - आयत.left) / (this._ज़ूमस्तर || 1);
+        const y = (घटना.clientY - आयत.top) / (this._ज़ूमस्तर || 1);
+        const तार = घटना.target.closest('polyline:not(.तार-पूर्वावलोकन)') || this._निकटतम_तारः(तारपरत, x, y, 12);
+        if (तार) {
+          this._तार_नाम_जोड़ो(तारपरत, तार, this._लम्बित_नाम, x, y);
+          this._नामपट्टिका_मोड_बन्द(कैनवास);
+        }
+        return;
+      }
       if (this._हटाओमोड) {
         const घ = घटना.target.closest('.कैनवास-घटकम्');
         if (घ) { this._हटाओघटक(घ); this._सोल्डर_अद्यतन(तारपरत); }
         return;
       }
       if (!this._तारमोड) return;
-      const पिन = घटना.target.closest('.पिन');
+      const आयत = कैनवास.getBoundingClientRect();
+      const क्लिकX = (घटना.clientX - आयत.left) / (this._ज़ूमस्तर || 1);
+      const क्लिकY = (घटना.clientY - आयत.top) / (this._ज़ूमस्तर || 1);
+      const पिन = घटना.target.closest('.पिन') || this._निकटतम_पिनः(कैनवास, क्लिकX, क्लिकY, 20, this._तारस्रोत ? this._तारस्रोत.पिन : null);
       if (!पिन) {
         if (this._तारस्रोत) {
-          const आयत = कैनवास.getBoundingClientRect();
-          const कच्चा = {
-            x: (घटना.clientX - आयत.left) / (this._ज़ूमस्तर || 1),
-            y: (घटना.clientY - आयत.top) / (this._ज़ूमस्तर || 1)
-          };
+          const कच्चा = { x: क्लिकX, y: क्लिकY };
           const पूर्व = this._तारबिन्दवः[this._तारबिन्दवः.length - 1];
           const बिन्दुः = this._लम्बवत्_बिन्दुः(पूर्व, कच्चा);
-          if (this._जाल_सन्धि_गणना(बिन्दुः.x, बिन्दुः.y) >= 3) return;
-          this._तारबिन्दवः.push(बिन्दुः);
+          const पूर्वसन्धि = this._जाल_सन्धि_गणना(बिन्दुः.x, बिन्दुः.y);
+          const अन्यतार = घटना.target.closest('polyline:not(.तार-पूर्वावलोकन)');
+          const सन्धि_लक्ष्य = (अन्यतार && अन्यतार !== this._सक्रिय_रेखा) || पूर्वसन्धि > 0;
+          if (सन्धि_लक्ष्य && this._घटक_समीप_परीक्षणम्(बिन्दुः.x, बिन्दुः.y, 20)) return;
+          if (पूर्वसन्धि >= 3) return;
+          const समानबिन्दु = Math.hypot(बिन्दुः.x - पूर्व.x, बिन्दुः.y - पूर्व.y) < 1;
+          if (!समानबिन्दु && this._पृष्ठगमनम्(this._तारबिन्दवः, बिन्दुः)) return;
+          if (!समानबिन्दु) {
+            this._तारबिन्दवः.push(बिन्दुः);
+            this._कैनवास_विस्तारः(बिन्दुः.x, बिन्दुः.y);
+          }
           if (this._सक्रिय_रेखा) {
             this._सक्रिय_रेखा.setAttribute('points', this._तारबिन्दवः.map(ब => `${ब.x},${ब.y}`).join(' '));
           }
+          if (सन्धि_लक्ष्य) {
+            this._सम्बन्धाः.push({
+              स्रोतघटकम्: this._तारस्रोत.घटकम्,
+              स्रोतपिन्: this._तारस्रोत.नाम,
+              लक्ष्यघटकम्: null,
+              लक्ष्यपिन्: null,
+              मध्यबिन्दवः: this._तारबिन्दवः.slice(1),
+              रेखा: this._सक्रिय_रेखा
+            });
+            this._सक्रिय_रेखा = null;
+            this._तारस्रोतरीसेट(कैनवास, तारपरत);
+            this._सोल्डर_अद्यतन(तारपरत);
+            this._तारमोडबन्द(कैनवास);
+            return;
+          }
           this._तारपूर्वावलोकनअद्यतन(बिन्दुः.x, बिन्दुः.y);
           this._सोल्डर_अद्यतन(तारपरत);
+        } else {
+          const x = Math.round(क्लिकX / 10) * 10;
+          const y = Math.round(क्लिकY / 10) * 10;
+          if (this._घटक_समीप_परीक्षणम्(x, y, 20)) return;
+          const सन्धि = this._जाल_सन्धि_गणना(x, y);
+          if (सन्धि < 3) {
+            const स्रोतPos = { x, y };
+            this._तारस्रोत = { घटकम्: null, पिन: null, नाम: null, बिन्दुः: स्रोतPos };
+            this._तारबिन्दवः = [स्रोतPos];
+            const रेखा = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+            रेखा.setAttribute('points', `${स्रोतPos.x},${स्रोतPos.y}`);
+            रेखा.setAttribute('fill', 'none');
+            रेखा.setAttribute('stroke', '#000000');
+            रेखा.setAttribute('stroke-width', '2.5');
+            रेखा.setAttribute('stroke-linecap', 'round');
+            रेखा.setAttribute('stroke-linejoin', 'round');
+            तारपरत.appendChild(रेखा);
+            this._तार_घटना_योजनम्(रेखा, तारपरत);
+            this._सक्रिय_रेखा = रेखा;
+            this._संकेतदिखाओ(कैनवास, null);
+            this._तारपूर्वावलोकनबनाओ(तारपरत);
+          }
         }
         return;
       }
@@ -1080,59 +1518,33 @@ class अनुप्रयोगकवचम् extends HTMLElement {
 
       if (!this._तारस्रोत) {
         const स्रोतPos = this._पिनस्थानगणना(घटकम्, पिन);
+        const स्रोतबाह्य = this._पिन_बाह्य_बिन्दुः(घटकम्, पिन, 20);
         this._तारस्रोत = { घटकम्, पिन, नाम: पिन.dataset.pin };
-        this._तारबिन्दवः = [स्रोतPos];
+        this._तारबिन्दवः = [स्रोतPos, स्रोतबाह्य];
         const रेखा = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-        रेखा.setAttribute('points', `${स्रोतPos.x},${स्रोतPos.y}`);
+        रेखा.setAttribute('points', `${स्रोतPos.x},${स्रोतPos.y} ${स्रोतबाह्य.x},${स्रोतबाह्य.y}`);
         रेखा.setAttribute('fill', 'none');
         रेखा.setAttribute('stroke', '#000000');
         रेखा.setAttribute('stroke-width', '2.5');
         रेखा.setAttribute('stroke-linecap', 'round');
         रेखा.setAttribute('stroke-linejoin', 'round');
-        रेखा.addEventListener('mousedown', (मघटना) => {
-          if (this._तारमोड || this._हटाओमोड) return;
-          मघटना.stopPropagation();
-          मघटना.preventDefault();
-          const प्रारम्भX = मघटना.clientX, प्रारम्भY = मघटना.clientY;
-          const मूल_बिन्दवः = (रेखा.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).map(p => p.split(',').map(Number));
-          const चलनम् = (चघटना) => {
-            const गुणक = this._ज़ूमस्तर || 1;
-            const dx = (चघटना.clientX - प्रारम्भX) / गुणक;
-            const dy = (चघटना.clientY - प्रारम्भY) / गुणक;
-            रेखा.setAttribute('points', मूल_बिन्दवः.map(([px, py]) => `${px + dx},${py + dy}`).join(' '));
-            this._सोल्डर_अद्यतन(तारपरत);
-          };
-          const समाप्तिः = () => {
-            document.removeEventListener('mousemove', चलनम्);
-            document.removeEventListener('mouseup', समाप्तिः);
-          };
-          document.addEventListener('mousemove', चलनम्);
-          document.addEventListener('mouseup', समाप्तिः);
-        });
-        रेखा.addEventListener('click', (तघटना) => {
-          if (this._तारमोड) return; // allow canvas wire handler to tap into this wire (T-junction + solder dot)
-          तघटना.stopPropagation();
-          if (this._हटाओमोड) {
-            this._सम्बन्धाः = this._सम्बन्धाः.filter(त => त.रेखा !== रेखा);
-            रेखा.remove();
-            this._सोल्डर_अद्यतन(तारपरत);
-            return;
-          }
-          तारपरत.querySelectorAll('.चयनित-तार').forEach(l => l.classList.remove('चयनित-तार'));
-          रेखा.classList.add('चयनित-तार');
-        });
+        this._तार_घटना_योजनम्(रेखा, तारपरत);
         तारपरत.appendChild(रेखा);
         this._सक्रिय_रेखा = रेखा;
         पिन.classList.add('संकेत-उपलब्ध');
         this._संकेतदिखाओ(कैनवास, घटकम्);
         this._तारपूर्वावलोकनबनाओ(तारपरत);
       } else {
-        if (घटकम् === this._तारस्रोत.घटकम्) return;
+        if (पिन === this._तारस्रोत.पिन) return;
         const लक्ष्यPos = this._पिनस्थानगणना(घटकम्, पिन);
+        const लक्ष्यबाह्य = this._पिन_बाह्य_बिन्दुः(घटकम्, पिन, 20);
         const मध्यबिन्दवः = this._तारबिन्दवः.slice(1);
         const अन्तिम = this._तारबिन्दवः[this._तारबिन्दवः.length - 1];
-        if (Math.abs(अन्तिम.x - लक्ष्यPos.x) > 0.5 && Math.abs(अन्तिम.y - लक्ष्यPos.y) > 0.5) {
-          मध्यबिन्दवः.push({ x: लक्ष्यPos.x, y: अन्तिम.y });
+        if (Math.abs(अन्तिम.x - लक्ष्यबाह्य.x) > 0.5 && Math.abs(अन्तिम.y - लक्ष्यबाह्य.y) > 0.5) {
+          मध्यबिन्दवः.push({ x: लक्ष्यबाह्य.x, y: अन्तिम.y });
+        }
+        if (Math.hypot(अन्तिम.x - लक्ष्यबाह्य.x, अन्तिम.y - लक्ष्यबाह्य.y) > 0.5) {
+          मध्यबिन्दवः.push(लक्ष्यबाह्य);
         }
         const सर्वेबिन्दवः = [this._तारबिन्दवः[0], ...मध्यबिन्दवः, लक्ष्यPos];
         const रेखा = this._सक्रिय_रेखा;
@@ -1148,6 +1560,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         this._सक्रिय_रेखा = null;
         this._तारस्रोतरीसेट(कैनवास, तारपरत);
         this._सोल्डर_अद्यतन(तारपरत);
+        this._तारमोडबन्द(कैनवास);
       }
     });
 
@@ -1158,6 +1571,13 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       const y = (घटना.clientY - आयत.top) / (this._ज़ूमस्तर || 1);
       const निर्देश = this.querySelector('#status-coords');
       if (निर्देश) निर्देश.textContent = `X: ${Math.round(x)}, Y: ${Math.round(y)}`;
+      if (this._नामपट्टिका_मोड) {
+        const पू = कैनवास.querySelector('.नामपट्टिका-पूर्वावलोकन');
+        if (पू) { पू.style.left = `${x + 8}px`; पू.style.top = `${y - 22}px`; }
+      }
+      if (this._सम्पर्क_प्रकाशन) {
+        this._सम्पर्क_होवर_अद्यतन(तारपरत, x, y);
+      }
       if (!this._तारस्रोत || !this._तारपूर्वावलोकन) return;
       this._तारपूर्वावलोकनअद्यतन(x, y);
     });
@@ -1177,8 +1597,32 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     const तार_बटन् = this.querySelector('.तार-बटन्');
     if (तार_बटन्) तार_बटन्.addEventListener('click', () => this._तारमोडटॉगल(कैनवास));
 
+    // Sidebar resize handle (68px to 100px)
+    const पार्श्वपट्टी = this.querySelector('#component-sidebar');
+    const विभाजकः = this.querySelector('#sidebar-resizer');
+    if (पार्श्वपट्टी && विभाजकः) {
+      let आकार_सक्रिय = false, प्रारम्भX = 0, प्रारम्भचौड़ाई = 68;
+      विभाजकः.addEventListener('mousedown', (घटना) => {
+        घटना.preventDefault();
+        आकार_सक्रिय = true;
+        प्रारम्भX = घटना.clientX;
+        प्रारम्भचौड़ाई = पार्श्वपट्टी.getBoundingClientRect().width;
+      });
+      document.addEventListener('mousemove', (घटना) => {
+        if (!आकार_सक्रिय) return;
+        const नयीचौड़ाई = Math.max(68, Math.min(100, Math.round(प्रारम्भचौड़ाई + (घटना.clientX - प्रारम्भX))));
+        पार्श्वपट्टी.style.width = `${नयीचौड़ाई}px`;
+      });
+      document.addEventListener('mouseup', () => { आकार_सक्रिय = false; });
+    }
+
     // Canvas toolbar
     this._ज़ूमस्तर = 1;
+    this.querySelector('#select-btn').addEventListener('click', () => {
+      this._तारमोडबन्द(कैनवास);
+      this._हटाओमोडबन्द(कैनवास);
+      this._नामपट्टिका_मोड_बन्द(कैनवास);
+    });
     this.querySelector('#rotate-btn').addEventListener('click', () => this._घुमाओचयनित(90));
     this.querySelector('#rotate-ccw-btn').addEventListener('click', () => this._घुमाओचयनित(-90));
     this.querySelector('#zoom-in-btn').addEventListener('click', () => this._ज़ूमकरो(1.25));
@@ -1186,8 +1630,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     this.querySelector('#delete-btn').addEventListener('click', () => {
       const चयनिततार = तारपरत.querySelector('.चयनित-तार');
       if (चयनिततार) {
-        this._सम्बन्धाः = this._सम्बन्धाः.filter(त => त.रेखा !== चयनिततार);
-        चयनिततार.remove();
+        this._तार_हटाओ(चयनिततार);
         this._सोल्डर_अद्यतन(तारपरत);
         return;
       }
@@ -1199,14 +1642,647 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       }
       this._हटाओमोडटॉगल(कैनवास);
     });
+
+    // Context menu & Properties dialog (GUI-ADR-021)
+    this._सन्दर्भ_घटकम् = null;
+    this._संवाद_घटकम् = null;
+    const सन्दर्भ_सूचि = this.querySelector('#context-menu');
+    const गुण_संवाद = this.querySelector('#property-dialog');
+    const गुण_निवेश = this.querySelector('#prop-voltage-input');
+
+    this.querySelector('#ctx-details-btn').addEventListener('click', (घटना) => {
+      घटना.stopPropagation();
+      const घ = this._सन्दर्भ_घटकम्;
+      this._सन्दर्भ_सूचि_बन्द();
+      if (घ && घ.dataset.type === 'wokwi-vcc') this._गुण_संवाद_खोलो(घ);
+    });
+    this.querySelector('#ctx-rotate-btn').addEventListener('click', (घटना) => {
+      घटना.stopPropagation();
+      this._सन्दर्भ_सूचि_बन्द();
+      this._घुमाओचयनित(90);
+    });
+    this.querySelector('#ctx-delete-btn').addEventListener('click', (घटना) => {
+      घटना.stopPropagation();
+      const घ = this._सन्दर्भ_घटकम्;
+      this._सन्दर्भ_सूचि_बन्द();
+      if (घ) { this._हटाओघटक(घ); this._सोल्डर_अद्यतन(तारपरत); }
+    });
+    document.addEventListener('click', (घटना) => {
+      if (सन्दर्भ_सूचि && !सन्दर्भ_सूचि.hidden && !सन्दर्भ_सूचि.contains(घटना.target)) {
+        this._सन्दर्भ_सूचि_बन्द();
+      }
+    });
+    const विभव_लागू_करो = () => {
+      if (this._संवाद_घटकम् && गुण_निवेश) {
+        const मानम् = गुण_निवेश.value.trim();
+        if (मानम् !== '' && !isNaN(Number(मानम्))) {
+          this._संवाद_घटकम्.dataset.voltage = मानम्;
+          const पाठ = this._संवाद_घटकम्.querySelector('.विभव-पाठः');
+          if (पाठ) पाठ.textContent = `${मानम्}V`;
+        }
+      }
+      this._गुण_संवाद_बन्द();
+    };
+    this.querySelector('#prop-apply-btn').addEventListener('click', विभव_लागू_करो);
+    this.querySelector('#prop-cancel-btn').addEventListener('click', () => this._गुण_संवाद_बन्द());
+    if (गुण_निवेश) {
+      गुण_निवेश.addEventListener('keydown', (घटना) => {
+        if (घटना.key === 'Enter') { घटना.preventDefault(); विभव_लागू_करो(); }
+        if (घटना.key === 'Escape') { घटना.preventDefault(); this._गुण_संवाद_बन्द(); }
+      });
+    }
+    if (गुण_संवाद) {
+      गुण_संवाद.addEventListener('click', (घटना) => {
+        if (घटना.target === गुण_संवाद) this._गुण_संवाद_बन्द();
+      });
+    }
+
+    // View & Create menus + Wire Label dialog (GUI-ADR-022)
+    const दृश्य_बटन् = this.querySelector('#view-menu-btn');
+    const दृश्य_सूचि = this.querySelector('#view-menu');
+    const निर्माण_बटन् = this.querySelector('#create-menu-btn');
+    const निर्माण_सूचि = this.querySelector('#create-menu');
+    const नाम_संवाद = this.querySelector('#label-dialog');
+    const नाम_निवेश = this.querySelector('#label-name-input');
+    if (दृश्य_बटन् && दृश्य_सूचि) {
+      दृश्य_बटन्.addEventListener('click', (घटना) => {
+        घटना.stopPropagation();
+        if (निर्माण_सूचि) निर्माण_सूचि.hidden = true;
+        दृश्य_सूचि.hidden = !दृश्य_सूचि.hidden;
+      });
+      document.addEventListener('click', (घटना) => {
+        if (!दृश्य_सूचि.hidden && !दृश्य_सूचि.contains(घटना.target) && घटना.target !== दृश्य_बटन्) {
+          दृश्य_सूचि.hidden = true;
+        }
+      });
+    }
+    this.querySelector('#view-toolbar-chk').addEventListener('change', (घटना) => {
+      const दृश्य = घटना.target.checked;
+      if (पार्श्वपट्टी) { पार्श्वपट्टी.hidden = !दृश्य; पार्श्वपट्टी.style.display = दृश्य ? '' : 'none'; }
+      if (विभाजकः) { विभाजकः.hidden = !दृश्य; विभाजकः.style.display = दृश्य ? '' : 'none'; }
+    });
+    this.querySelector('#view-connectivity-chk').addEventListener('change', (घटना) => {
+      this._सम्पर्क_प्रकाशन = घटना.target.checked;
+      कैनवास.classList.toggle('सम्पर्क-प्रकाशनम्', this._सम्पर्क_प्रकाशन);
+      this._सम्पर्क_रेखा_अद्यतन(तारपरत);
+      if (!this._सम्पर्क_प्रकाशन) {
+        तारपरत.querySelectorAll('.सम्पर्क-सक्रिय').forEach(el => el.classList.remove('सम्पर्क-सक्रिय'));
+      }
+    });
+    this.querySelector('#view-zoom-in-btn').addEventListener('click', () => {
+      if (दृश्य_सूचि) दृश्य_सूचि.hidden = true;
+      this._ज़ूमकरो(1.25);
+    });
+    this.querySelector('#view-zoom-out-btn').addEventListener('click', () => {
+      if (दृश्य_सूचि) दृश्य_सूचि.hidden = true;
+      this._ज़ूमकरो(0.8);
+    });
+    this.querySelector('#view-zoom-reset-btn').addEventListener('click', () => {
+      if (दृश्य_सूचि) दृश्य_सूचि.hidden = true;
+      this._ज़ूमस्तर = 1;
+      this._ज़ूमकरो(1);
+    });
+    if (निर्माण_बटन् && निर्माण_सूचि) {
+      निर्माण_बटन्.addEventListener('click', (घटना) => {
+        घटना.stopPropagation();
+        if (दृश्य_सूचि) दृश्य_सूचि.hidden = true;
+        निर्माण_सूचि.hidden = !निर्माण_सूचि.hidden;
+      });
+      document.addEventListener('click', (घटना) => {
+        if (!निर्माण_सूचि.hidden && !निर्माण_सूचि.contains(घटना.target) && घटना.target !== निर्माण_बटन्) {
+          निर्माण_सूचि.hidden = true;
+        }
+      });
+    }
+    this.querySelector('#create-label-btn').addEventListener('click', (घटना) => {
+      घटना.stopPropagation();
+      if (निर्माण_सूचि) निर्माण_सूचि.hidden = true;
+      this._नाम_संवाद_खोलो();
+    });
+    this.querySelector('#create-wire-btn').addEventListener('click', (घटना) => {
+      घटना.stopPropagation();
+      if (निर्माण_सूचि) निर्माण_सूचि.hidden = true;
+      if (!this._तारमोड) this._तारमोडटॉगल(कैनवास);
+    });
+    const नाम_लागू_करो = () => {
+      const नाम = (नाम_निवेश ? नाम_निवेश.value : '').trim();
+      if (!नाम) return;
+      if (this._सम्पादन_नामपट्टिका) {
+        this._सम्पादन_नामपट्टिका.dataset.label = नाम;
+        const पा = this._सम्पादन_नामपट्टिका.querySelector('text');
+        if (पा) पा.textContent = नाम;
+        this._नाम_संवाद_बन्द();
+        this._सम्पर्क_रेखा_अद्यतन(तारपरत);
+        return;
+      }
+      this._नाम_संवाद_बन्द();
+      this._नामपट्टिका_मोड_आरम्भ(कैनवास, नाम);
+    };
+    this.querySelector('#label-apply-btn').addEventListener('click', नाम_लागू_करो);
+    this.querySelector('#label-cancel-btn').addEventListener('click', () => this._नाम_संवाद_बन्द());
+    if (नाम_निवेश) {
+      नाम_निवेश.addEventListener('keydown', (घटना) => {
+        if (घटना.key === 'Enter') { घटना.preventDefault(); नाम_लागू_करो(); }
+        if (घटना.key === 'Escape') { घटना.preventDefault(); this._नाम_संवाद_बन्द(); }
+      });
+    }
+    if (नाम_संवाद) {
+      नाम_संवाद.addEventListener('click', (घटना) => {
+        if (घटना.target === नाम_संवाद) this._नाम_संवाद_बन्द();
+      });
+    }
+
+    // Save (.ped) button & dialog (GUI-ADR-023)
+    const संग्रह_बटन् = this.querySelector('#save-ped-btn');
+    const संग्रह_संवाद = this.querySelector('#save-ped-dialog');
+    const नाम_ped = this.querySelector('#ped-name-input');
+    const लेखक_ped = this.querySelector('#ped-author-input');
+    const विवरण_ped = this.querySelector('#ped-desc-input');
+    if (संग्रह_बटन् && संग्रह_संवाद) {
+      संग्रह_बटन्.addEventListener('click', () => {
+        संग्रह_संवाद.hidden = false;
+        if (नाम_ped) { नाम_ped.focus(); नाम_ped.select(); }
+      });
+      this.querySelector('#ped-cancel-btn').addEventListener('click', () => { संग्रह_संवाद.hidden = true; });
+      संग्रह_संवाद.addEventListener('click', (घटना) => { if (घटना.target === संग्रह_संवाद) संग्रह_संवाद.hidden = true; });
+      const संग्रह_निष्पादनम् = () => {
+        const नाम = ((नाम_ped ? नाम_ped.value : '').trim() || 'circuit').replace(/\.ped$/i, '');
+        const दत्तः = this._ped_निर्माणम्({
+          name: नाम,
+          author: (लेखक_ped ? लेखक_ped.value : '').trim(),
+          description: (विवरण_ped ? विवरण_ped.value : '').trim()
+        });
+        this._अन्तिम_ped = दत्तः;
+        const शीर्षनाम = this.querySelector('.योजना-नाम');
+        if (शीर्षनाम) शीर्षनाम.textContent = `${नाम}.ped`;
+        const खण्ड = new Blob([JSON.stringify(दत्तः, null, 2)], { type: 'application/json' });
+        const कडी = document.createElement('a');
+        कडी.href = URL.createObjectURL(खण्ड);
+        कडी.download = `${नाम}.ped`;
+        document.body.appendChild(कडी);
+        कडी.click();
+        कडी.remove();
+        setTimeout(() => URL.revokeObjectURL(कडी.href), 1000);
+        संग्रह_संवाद.hidden = true;
+      };
+      this.querySelector('#ped-save-confirm-btn').addEventListener('click', संग्रह_निष्पादनम्);
+      if (नाम_ped) {
+        नाम_ped.addEventListener('keydown', (घटना) => {
+          if (घटना.key === 'Enter') { घटना.preventDefault(); संग्रह_निष्पादनम्(); }
+          if (घटना.key === 'Escape') { घटना.preventDefault(); संग्रह_संवाद.hidden = true; }
+        });
+      }
+    }
+
+    // Import (.ped) button & file input (GUI-ADR-023)
+    const आयात_बटन् = this.querySelector('#import-ped-btn');
+    const आयात_निवेश = this.querySelector('#ped-file-input');
+    if (आयात_बटन् && आयात_निवेश) {
+      आयात_बटन्.addEventListener('click', () => आयात_निवेश.click());
+      आयात_निवेश.addEventListener('change', (घटना) => {
+        const सञ्चिका = घटना.target.files[0];
+        if (!सञ्चिका || !सञ्चिका.name.toLowerCase().endsWith('.ped')) return;
+        const पाठकः = new FileReader();
+        पाठकः.onload = () => {
+          try {
+            const दत्तः = JSON.parse(पाठकः.result);
+            this._ped_आयातम्(दत्तः);
+          } catch (_) { /* ignore malformed .ped */ }
+        };
+        पाठकः.readAsText(सञ्चिका);
+        आयात_निवेश.value = '';
+      });
+    }
+  }
+
+  _ped_आयातम्(दत्तः) {
+    if (!दत्तः || दत्तः.format !== 'ped') return false;
+    const कैनवास = this.querySelector('#circuit-canvas');
+    const तारपरत = this.querySelector('#wire-layer');
+    const स्थानधारक = कैनवास.querySelector('.स्थानधारक-सन्देशः');
+    if (स्थानधारक) स्थानधारक.remove();
+    कैनवास.querySelectorAll('.कैनवास-घटकम्').forEach(घ => घ.remove());
+    तारपरत.innerHTML = '';
+    this._सम्बन्धाः = [];
+    this._तारस्रोत = null;
+    this._तारबिन्दवः = [];
+    this._सक्रिय_रेखा = null;
+
+    if (दत्तः.canvas) {
+      if (दत्तः.canvas.width) कैनवास.style.minWidth = `${दत्तः.canvas.width}px`;
+      if (दत्तः.canvas.height) कैनवास.style.minHeight = `${दत्तः.canvas.height}px`;
+      this._ज़ूमस्तर = दत्तः.canvas.zoom || 1;
+      this._ज़ूमकरो(1);
+    }
+    if (दत्तः.metadata && दत्तः.metadata.name) {
+      const शीर्षनाम = this.querySelector('.योजना-नाम');
+      if (शीर्षनाम) शीर्षनाम.textContent = `${दत्तः.metadata.name}.ped`;
+    }
+
+    const घटक_मानचित्रम् = new Map();
+    for (const वस्तु of (दत्तः.objects || [])) {
+      const विवरणम् = this._कैनवासSVG[वस्तु.type];
+      if (!विवरणम्) continue;
+      const घटकम् = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      घटकम्.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      घटकम्.setAttribute('width', विवरणम्.चौड़ाई);
+      घटकम्.setAttribute('height', विवरणम्.ऊँचाई);
+      घटकम्.setAttribute('viewBox', `0 0 ${विवरणम्.चौड़ाई} ${विवरणम्.ऊँचाई}`);
+      घटकम्.innerHTML = विवरणम्.svg;
+      घटकम्.style.position = 'absolute';
+      घटकम्.style.left = `${वस्तु.x}px`;
+      घटकम्.style.top = `${वस्तु.y}px`;
+      घटकम्.style.cursor = 'move';
+      घटकम्.classList.add('कैनवास-घटकम्');
+      घटकम्.dataset.type = वस्तु.type;
+      घटकम्.dataset.id = वस्तु.id || this._नवीन_परिचयः(वस्तु.type);
+      if (वस्तु.rotation) {
+        घटकम्.dataset.rotation = String(वस्तु.rotation);
+        घटकम्.style.transformOrigin = `${विवरणम्.चौड़ाई / 2}px ${विवरणम्.ऊँचाई / 2}px`;
+        घटकम्.style.transform = `rotate(${वस्तु.rotation}deg)`;
+      }
+      if (वस्तु.properties && वस्तु.properties.voltage !== undefined) {
+        घटकम्.dataset.voltage = String(वस्तु.properties.voltage);
+        const पा = घटकम्.querySelector('.विभव-पाठः');
+        if (पा) पा.textContent = `${वस्तु.properties.voltage}V`;
+      }
+      घटकम्.addEventListener('contextmenu', (घटना) => {
+        घटना.preventDefault();
+        घटना.stopPropagation();
+        this.querySelectorAll('.कैनवास-घटकम्').forEach(el => el.classList.remove('चयनित'));
+        this.querySelectorAll('#wire-layer .चयनित-तार').forEach(l => l.classList.remove('चयनित-तार'));
+        घटकम्.classList.add('चयनित');
+        this._सन्दर्भ_सूचि_दिखाओ(घटकम्, घटना.clientX, घटना.clientY);
+      });
+      this._makeDraggableOnCanvas(घटकम्);
+      कैनवास.appendChild(घटकम्);
+      घटक_मानचित्रम्.set(घटकम्.dataset.id, घटकम्);
+    }
+
+    for (const तार of (दत्तः.wires || [])) {
+      const रेखा = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      रेखा.setAttribute('points', (तार.points || []).map(p => `${p[0]},${p[1]}`).join(' '));
+      रेखा.setAttribute('fill', 'none');
+      रेखा.setAttribute('stroke', '#000000');
+      रेखा.setAttribute('stroke-width', '2.5');
+      रेखा.setAttribute('stroke-linecap', 'round');
+      रेखा.setAttribute('stroke-linejoin', 'round');
+      रेखा.dataset.id = तार.id || this._नवीन_परिचयः('wire');
+      this._तार_घटना_योजनम्(रेखा, तारपरत);
+      तारपरत.appendChild(रेखा);
+      const स्रोतघ = तार.from ? घटक_मानचित्रम्.get(तार.from.objectId) || null : null;
+      const लक्ष्यघ = तार.to ? घटक_मानचित्रम्.get(तार.to.objectId) || null : null;
+      this._सम्बन्धाः.push({
+        स्रोतघटकम्: स्रोतघ,
+        स्रोतपिन्: तार.from ? तार.from.pin : null,
+        लक्ष्यघटकम्: लक्ष्यघ,
+        लक्ष्यपिन्: तार.to ? तार.to.pin : null,
+        मध्यबिन्दवः: [],
+        रेखा
+      });
+      for (const नाम of (तार.labels || [])) {
+        this._तार_नाम_जोड़ो(तारपरत, रेखा, नाम.text, नाम.x, नाम.y + 6);
+        const अन्तिम = रेखा._नामपट्टिकाः[रेखा._नामपट्टिकाः.length - 1];
+        if (अन्तिम && नाम.id) अन्तिम.dataset.id = नाम.id;
+      }
+    }
+    this._सोल्डर_अद्यतन(तारपरत);
+    return true;
+  }
+
+  _नवीन_परिचयः(प्रकारः) {
+    if (!this._परिचय_गणना) this._परिचय_गणना = {};
+    const उपसर्गः = {
+      'wokwi-arduino-uno': 'uno',
+      'wokwi-led': 'led',
+      'wokwi-pushbutton': 'btn',
+      'wokwi-vcc': 'vcc',
+      'wokwi-gnd': 'gnd',
+      'wire': 'w',
+      'label': 'lbl'
+    }[प्रकारः] || 'obj';
+    this._परिचय_गणना[उपसर्गः] = (this._परिचय_गणना[उपसर्गः] || 0) + 1;
+    return `${उपसर्गः}${this._परिचय_गणना[उपसर्गः]}`;
+  }
+
+  _ped_निर्माणम्(विवरणम् = {}) {
+    const कैनवास = this.querySelector('#circuit-canvas');
+    const तारपरत = this.querySelector('#wire-layer');
+    const वस्तुनि = [...कैनवास.querySelectorAll('.कैनवास-घटकम्')].map(घ => {
+      if (!घ.dataset.id) घ.dataset.id = this._नवीन_परिचयः(घ.dataset.type);
+      const गुणाः = {};
+      if (घ.dataset.voltage !== undefined) गुणाः.voltage = घ.dataset.voltage;
+      return {
+        id: घ.dataset.id,
+        type: घ.dataset.type,
+        x: parseInt(घ.style.left, 10) || 0,
+        y: parseInt(घ.style.top, 10) || 0,
+        width: parseFloat(घ.getAttribute('width')) || 0,
+        height: parseFloat(घ.getAttribute('height')) || 0,
+        rotation: parseInt(घ.dataset.rotation, 10) || 0,
+        properties: गुणाः
+      };
+    });
+    const ताराः = [...तारपरत.querySelectorAll('polyline:not(.तार-पूर्वावलोकन)')].map(र => {
+      if (!र.dataset.id) र.dataset.id = this._नवीन_परिचयः('wire');
+      const सम्बन्धः = this._सम्बन्धाः.find(त => त.रेखा === र);
+      const बिन्दवः = (र.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).map(p => p.split(',').map(Number));
+      const नामानि = (र._नामपट्टिकाः || []).map(ग => {
+        if (!ग.dataset.id) ग.dataset.id = this._नवीन_परिचयः('label');
+        return {
+          id: ग.dataset.id,
+          text: ग.dataset.label || '',
+          x: parseFloat(ग.dataset.lx) || 0,
+          y: parseFloat(ग.dataset.ly) || 0
+        };
+      });
+      return {
+        id: र.dataset.id,
+        from: सम्बन्धः && सम्बन्धः.स्रोतघटकम् ? { objectId: सम्बन्धः.स्रोतघटकम्.dataset.id, pin: सम्बन्धः.स्रोतपिन् } : null,
+        to: सम्बन्धः && सम्बन्धः.लक्ष्यघटकम् ? { objectId: सम्बन्धः.लक्ष्यघटकम्.dataset.id, pin: सम्बन्धः.लक्ष्यपिन् } : null,
+        points: बिन्दवः,
+        labels: नामानि
+      };
+    });
+    const बिन्दवः_सोल्डर = [...तारपरत.querySelectorAll('circle.सोल्डर-बिन्दुः')].map(ब => ({
+      x: parseFloat(ब.getAttribute('cx')) || 0,
+      y: parseFloat(ब.getAttribute('cy')) || 0
+    }));
+    return {
+      format: 'ped',
+      version: '1.0',
+      metadata: {
+        name: विवरणम्.name || 'circuit',
+        author: विवरणम्.author || '',
+        description: विवरणम्.description || '',
+        savedAt: new Date().toISOString()
+      },
+      canvas: {
+        width: Math.max(2400, parseInt(कैनवास.style.minWidth, 10) || कैनवास.offsetWidth || 2400),
+        height: Math.max(1600, parseInt(कैनवास.style.minHeight, 10) || कैनवास.offsetHeight || 1600),
+        zoom: this._ज़ूमस्तर || 1
+      },
+      objects: वस्तुनि,
+      wires: ताराः,
+      solderDots: बिन्दवः_सोल्डर
+    };
+  }
+
+  _नाम_संवाद_खोलो(नामपट्टिका = null) {
+    const संवाद = this.querySelector('#label-dialog');
+    const निवेश = this.querySelector('#label-name-input');
+    const शीर्ष = संवाद ? संवाद.querySelector('.गुण-संवाद-शीर्षम्') : null;
+    if (!संवाद || !निवेश) return;
+    this._सम्पादन_नामपट्टिका = नामपट्टिका;
+    if (शीर्ष) शीर्ष.textContent = नामपट्टिका ? 'Edit Wire Label' : 'Create Wire Label';
+    निवेश.value = नामपट्टिका ? (नामपट्टिका.dataset.label || '') : '';
+    संवाद.hidden = false;
+    निवेश.focus();
+    निवेश.select();
+  }
+
+  _नाम_संवाद_बन्द() {
+    const संवाद = this.querySelector('#label-dialog');
+    if (संवाद) संवाद.hidden = true;
+    this._सम्पादन_नामपट्टिका = null;
+  }
+
+  _नामपट्टिका_मोड_आरम्भ(कैनवास, नाम) {
+    if (this._तारमोड) this._तारमोडबन्द(कैनवास);
+    if (this._हटाओमोड) this._हटाओमोडबन्द(कैनवास);
+    this._नामपट्टिका_मोड = true;
+    this._लम्बित_नाम = नाम;
+    कैनवास.classList.add('नामपट्टिका-सक्रिय');
+    let पू = कैनवास.querySelector('.नामपट्टिका-पूर्वावलोकन');
+    if (!पू) {
+      पू = document.createElement('div');
+      पू.className = 'नामपट्टिका-पूर्वावलोकन';
+      कैनवास.appendChild(पू);
+    }
+    पू.innerHTML = `<span class="नाम-अक्षरः">A</span><span class="नाम-पाठः"></span>`;
+    पू.querySelector('.नाम-पाठः').textContent = नाम;
+    पू.style.left = '80px';
+    पू.style.top = '80px';
+    this._स्थिति_विधि_अद्यतन();
+  }
+
+  _नामपट्टिका_मोड_बन्द(कैनवास) {
+    this._नामपट्टिका_मोड = false;
+    this._लम्बित_नाम = '';
+    if (कैनवास) {
+      कैनवास.classList.remove('नामपट्टिका-सक्रिय');
+      const पू = कैनवास.querySelector('.नामपट्टिका-पूर्वावलोकन');
+      if (पू) पू.remove();
+    }
+    this._स्थिति_विधि_अद्यतन();
+  }
+
+  _निकटतम_तारः(तारपरत, x, y, सहनम् = 12) {
+    let सर्वोत्तम = null;
+    let न्यूनतम = सहनम्;
+    तारपरत.querySelectorAll('polyline:not(.तार-पूर्वावलोकन)').forEach(त => {
+      const बिन्दवः = (त.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).map(p => p.split(',').map(Number));
+      for (let j = 1; j < बिन्दवः.length; j++) {
+        const [x1, y1] = बिन्दवः[j - 1], [x2, y2] = बिन्दवः[j];
+        let दूरी = Infinity;
+        if (Math.abs(y1 - y2) <= 2) {
+          const cx = Math.max(Math.min(x1, x2), Math.min(x, Math.max(x1, x2)));
+          दूरी = Math.hypot(x - cx, y - y1);
+        } else if (Math.abs(x1 - x2) <= 2) {
+          const cy = Math.max(Math.min(y1, y2), Math.min(y, Math.max(y1, y2)));
+          दूरी = Math.hypot(x - x1, y - cy);
+        }
+        if (दूरी <= न्यूनतम) {
+          न्यूनतम = दूरी;
+          सर्वोत्तम = त;
+        }
+      }
+    });
+    return सर्वोत्तम;
+  }
+
+  _तार_नाम_जोड़ो(तारपरत, रेखा, नाम, x, y) {
+    const समूह = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    समूह.setAttribute('class', 'तार-नामपट्टिका');
+    समूह.dataset.label = नाम;
+    समूह.dataset.lx = String(Math.round(x));
+    समूह.dataset.ly = String(Math.round(y - 6));
+    const पाठ = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    पाठ.setAttribute('x', समूह.dataset.lx);
+    पाठ.setAttribute('y', समूह.dataset.ly);
+    पाठ.setAttribute('font-size', '11');
+    पाठ.setAttribute('font-weight', 'bold');
+    पाठ.setAttribute('fill', '#1565C0');
+    पाठ.setAttribute('font-family', 'monospace');
+    पाठ.textContent = नाम;
+    समूह.appendChild(पाठ);
+    समूह.addEventListener('dblclick', (घटना) => {
+      घटना.stopPropagation();
+      this._नाम_संवाद_खोलो(समूह);
+    });
+    तारपरत.appendChild(समूह);
+    if (!रेखा._नामपट्टिकाः) रेखा._नामपट्टिकाः = [];
+    रेखा._नामपट्टिकाः.push(समूह);
+    this._सम्पर्क_रेखा_अद्यतन(तारपरत);
+  }
+
+  _सम्पर्क_रेखा_अद्यतन(तारपरत, नामानि = null) {
+    if (!तारपरत) return;
+    तारपरत.querySelectorAll('.सम्पर्क-रेखा').forEach(र => र.remove());
+    if (!this._सम्पर्क_प्रकाशन || !नामानि || नामानि.size === 0) return;
+    const समूहाः = new Map();
+    तारपरत.querySelectorAll('.तार-नामपट्टिका').forEach(ग => {
+      const नाम = ग.dataset.label || '';
+      if (!नामानि.has(नाम)) return;
+      if (!समूहाः.has(नाम)) समूहाः.set(नाम, []);
+      समूहाः.get(नाम).push({ x: parseFloat(ग.dataset.lx) || 0, y: (parseFloat(ग.dataset.ly) || 0) + 6 });
+    });
+    for (const [नाम, बिन्दवः] of समूहाः.entries()) {
+      if (बिन्दवः.length < 2) continue;
+      for (let i = 1; i < बिन्दवः.length; i++) {
+        const रेखा = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        रेखा.setAttribute('class', 'सम्पर्क-रेखा सम्पर्क-सक्रिय');
+        रेखा.dataset.label = नाम;
+        रेखा.setAttribute('x1', बिन्दवः[i - 1].x);
+        रेखा.setAttribute('y1', बिन्दवः[i - 1].y);
+        रेखा.setAttribute('x2', बिन्दवः[i].x);
+        रेखा.setAttribute('y2', बिन्दवः[i].y);
+        तारपरत.appendChild(रेखा);
+      }
+    }
+  }
+
+  _सम्पर्क_होवर_अद्यतन(तारपरत, x, y) {
+    तारपरत.querySelectorAll('.सम्पर्क-सक्रिय').forEach(el => el.classList.remove('सम्पर्क-सक्रिय'));
+    तारपरत.querySelectorAll('.सम्पर्क-रेखा').forEach(र => र.remove());
+    if (!this._सम्पर्क_प्रकाशन) return;
+    const तार = this._निकटतम_तारः(तारपरत, x, y, 12);
+    if (!तार) return;
+    तार.classList.add('सम्पर्क-सक्रिय');
+    const नामानि = new Set((तार._नामपट्टिकाः || []).map(ग => ग.dataset.label));
+    if (नामानि.size === 0) return;
+    तारपरत.querySelectorAll('polyline:not(.तार-पूर्वावलोकन)').forEach(अन्य => {
+      if ((अन्य._नामपट्टिकाः || []).some(ग => नामानि.has(ग.dataset.label))) {
+        अन्य.classList.add('सम्पर्क-सक्रिय');
+      }
+    });
+    this._सम्पर्क_रेखा_अद्यतन(तारपरत, नामानि);
+  }
+
+  _तार_हटाओ(रेखा) {
+    const तारपरत = this.querySelector('#wire-layer');
+    if (रेखा._नामपट्टिकाः) {
+      रेखा._नामपट्टिकाः.forEach(ग => ग.remove());
+      रेखा._नामपट्टिकाः = [];
+    }
+    this._सम्बन्धाः = this._सम्बन्धाः.filter(त => त.रेखा !== रेखा);
+    रेखा.remove();
+    this._सम्पर्क_रेखा_अद्यतन(तारपरत);
+  }
+
+  _सन्दर्भ_सूचि_दिखाओ(घटकम्, x, y) {
+    const सूचि = this.querySelector('#context-menu');
+    const विवरण_बटन् = this.querySelector('#ctx-details-btn');
+    if (!सूचि) return;
+    this._सन्दर्भ_घटकम् = घटकम्;
+    if (विवरण_बटन्) विवरण_बटन्.hidden = (घटकम्.dataset.type !== 'wokwi-vcc');
+    सूचि.style.left = `${x}px`;
+    सूचि.style.top = `${y}px`;
+    सूचि.hidden = false;
+  }
+
+  _सन्दर्भ_सूचि_बन्द() {
+    const सूचि = this.querySelector('#context-menu');
+    if (सूचि) सूचि.hidden = true;
+  }
+
+  _गुण_संवाद_खोलो(घटकम्) {
+    const संवाद = this.querySelector('#property-dialog');
+    const निवेश = this.querySelector('#prop-voltage-input');
+    if (!संवाद || !निवेश) return;
+    this._संवाद_घटकम् = घटकम्;
+    निवेश.value = घटकम्.dataset.voltage || '5';
+    संवाद.hidden = false;
+    निवेश.focus();
+    निवेश.select();
+  }
+
+  _गुण_संवाद_बन्द() {
+    const संवाद = this.querySelector('#property-dialog');
+    if (संवाद) संवाद.hidden = true;
+    this._संवाद_घटकम् = null;
+  }
+
+  _तार_घटना_योजनम्(रेखा, तारपरत) {
+    रेखा.addEventListener('mousedown', (मघटना) => {
+      if (this._तारमोड || this._हटाओमोड || this._नामपट्टिका_मोड) return;
+      मघटना.stopPropagation();
+      मघटना.preventDefault();
+      if (मघटना.shiftKey) {
+        रेखा.classList.toggle('चयनित-तार');
+      } else {
+        this.querySelectorAll('.कैनवास-घटकम्.चयनित').forEach(el => el.classList.remove('चयनित'));
+        if (!रेखा.classList.contains('चयनित-तार')) {
+          तारपरत.querySelectorAll('.चयनित-तार').forEach(l => l.classList.remove('चयनित-तार'));
+          रेखा.classList.add('चयनित-तार');
+        }
+      }
+      const प्रारम्भX = मघटना.clientX, प्रारम्भY = मघटना.clientY;
+      const चयनित_ताराः = [...तारपरत.querySelectorAll('.चयनित-तार')].map(त => ({
+        el: त,
+        बिन्दवः: (त.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).map(p => p.split(',').map(Number)),
+        नामानि: (त._नामपट्टिकाः || []).map(ग => ({ ग, lx: parseFloat(ग.dataset.lx) || 0, ly: parseFloat(ग.dataset.ly) || 0 }))
+      }));
+      const चलनम् = (चघटना) => {
+        const गुणक = this._ज़ूमस्तर || 1;
+        const dx = (चघटना.clientX - प्रारम्भX) / गुणक;
+        const dy = (चघटना.clientY - प्रारम्भY) / गुणक;
+        for (const मदः of चयनित_ताराः) {
+          मदः.el.setAttribute('points', मदः.बिन्दवः.map(([px, py]) => `${px + dx},${py + dy}`).join(' '));
+          for (const न of मदः.नामानि) {
+            const nx = Math.round(न.lx + dx), ny = Math.round(न.ly + dy);
+            न.ग.dataset.lx = String(nx);
+            न.ग.dataset.ly = String(ny);
+            const पा = न.ग.querySelector('text');
+            if (पा) { पा.setAttribute('x', nx); पा.setAttribute('y', ny); }
+          }
+        }
+        this._सोल्डर_अद्यतन(तारपरत);
+        this._सम्पर्क_रेखा_अद्यतन(तारपरत);
+      };
+      const समाप्तिः = () => {
+        document.removeEventListener('mousemove', चलनम्);
+        document.removeEventListener('mouseup', समाप्तिः);
+      };
+      document.addEventListener('mousemove', चलनम्);
+      document.addEventListener('mouseup', समाप्तिः);
+    });
+    रेखा.addEventListener('click', (तघटना) => {
+      if (this._तारमोड || this._नामपट्टिका_मोड) return;
+      तघटना.stopPropagation();
+      if (this._हटाओमोड) {
+        this._तार_हटाओ(रेखा);
+        this._सोल्डर_अद्यतन(तारपरत);
+        return;
+      }
+      if (!तघटना.shiftKey) {
+        this.querySelectorAll('.कैनवास-घटकम्.चयनित').forEach(el => el.classList.remove('चयनित'));
+        तारपरत.querySelectorAll('.चयनित-तार').forEach(l => l.classList.remove('चयनित-तार'));
+      }
+      रेखा.classList.add('चयनित-तार');
+    });
   }
 
   _स्थिति_विधि_अद्यतन() {
     const पट्टिका = this.querySelector('#status-mode');
-    if (!पट्टिका) return;
-    if (this._तारमोड) पट्टिका.textContent = 'Mode: Wire';
-    else if (this._हटाओमोड) पट्टिका.textContent = 'Mode: Delete';
-    else पट्टिका.textContent = 'Mode: Select';
+    if (पट्टिका) {
+      if (this._तारमोड) पट्टिका.textContent = 'Mode: Wire';
+      else if (this._हटाओमोड) पट्टिका.textContent = 'Mode: Delete';
+      else if (this._नामपट्टिका_मोड) पट्टिका.textContent = 'Mode: Label';
+      else पट्टिका.textContent = 'Mode: Select';
+    }
+    const चयन_बटन् = this.querySelector('#select-btn');
+    if (चयन_बटन्) चयन_बटन्.classList.toggle('सक्रिय-चयनम्', !this._तारमोड && !this._हटाओमोड && !this._नामपट्टिका_मोड);
   }
 
   _हटाओमोडटॉगल(कैनवास) {
@@ -1236,13 +2312,18 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           गणना += (i === 0 || i === बिन्दवः.length - 1) ? 1 : 2;
         }
       }
+      for (let j = 1; j < बिन्दवः.length; j++) {
+        const [x1, y1] = बिन्दवः[j - 1], [x2, y2] = बिन्दवः[j];
+        const क्षैतिज = Math.abs(y1 - y2) <= सहनम् && Math.abs(y - y1) <= सहनम् && x > Math.min(x1, x2) + सहनम् && x < Math.max(x1, x2) - सहनम्;
+        const ऊर्ध्व = Math.abs(x1 - x2) <= सहनम् && Math.abs(x - x1) <= सहनम् && y > Math.min(y1, y2) + सहनम् && y < Math.max(y1, y2) - सहनम्;
+        if (क्षैतिज || ऊर्ध्व) गणना += 2;
+      }
     }
     return गणना;
   }
 
   _सोल्डर_अद्यतन(तारपरत) {
     तारपरत.querySelectorAll('.सोल्डर-बिन्दुः').forEach(ब => ब.remove());
-    const मानचित्रम् = new Map();
     const तार_सूचि = this._सम्बन्धाः.map(त =>
       (त.रेखा.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).map(p => p.split(',').map(Number))
     );
@@ -1250,35 +2331,35 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       तार_सूचि.push(this._तारबिन्दवः.map(ब => [ब.x, ब.y]));
     }
     const सहनम् = 6;
-    const बिन्दु_योगः = (x, y, मात्रा) => {
-      const कुञ्चिका = `${Math.round(x / 4) * 4},${Math.round(y / 4) * 4}`;
-      const पूर्व = मानचित्रम्.get(कुञ्चिका) || { x, y, गणना: 0 };
-      पूर्व.गणना += मात्रा;
-      मानचित्रम्.set(कुञ्चिका, पूर्व);
-    };
-    for (let a = 0; a < तार_सूचि.length; a++) {
-      const बिन्दवः = तार_सूचि[a];
-      for (let i = 0; i < बिन्दवः.length; i++) {
-        const मात्रा = (i === 0 || i === बिन्दवः.length - 1) ? 1 : 2;
-        बिन्दु_योगः(बिन्दवः[i][0], बिन्दवः[i][1], मात्रा);
-        // Check if this endpoint lands on the interior of another wire segment (T-junction)
-        if (i === 0 || i === बिन्दवः.length - 1) {
-          const [px, py] = बिन्दवः[i];
-          for (let b = 0; b < तार_सूचि.length; b++) {
-            if (b === a) continue;
-            const अन्य = तार_सूचि[b];
-            for (let j = 1; j < अन्य.length; j++) {
-              const [x1, y1] = अन्य[j - 1], [x2, y2] = अन्य[j];
-              const क्षैतिज = Math.abs(y1 - y2) <= सहनम् && Math.abs(py - y1) <= सहनम् && px > Math.min(x1, x2) + सहनम् && px < Math.max(x1, x2) - सहनम्;
-              const ऊर्ध्व = Math.abs(x1 - x2) <= सहनम् && Math.abs(px - x1) <= सहनम् && py > Math.min(y1, y2) + सहनम् && py < Math.max(y1, y2) - सहनम्;
-              if (क्षैतिज || ऊर्ध्व) बिन्दु_योगः(px, py, 2);
+    const मानचित्रम् = new Map();
+    for (const बिन्दवः of तार_सूचि) {
+      for (const [px, py] of बिन्दवः) {
+        const कुञ्चिका = `${Math.round(px / 4) * 4},${Math.round(py / 4) * 4}`;
+        if (!मानचित्रम्.has(कुञ्चिका)) मानचित्रम्.set(कुञ्चिका, { x: px, y: py, दिशाः: new Set() });
+      }
+    }
+    for (const { x, y, दिशाः } of मानचित्रम्.values()) {
+      for (const बिन्दवः of तार_सूचि) {
+        for (let j = 1; j < बिन्दवः.length; j++) {
+          const [x1, y1] = बिन्दवः[j - 1], [x2, y2] = बिन्दवः[j];
+          const क्षैतिज = Math.abs(y1 - y2) <= सहनम् && Math.abs(y - y1) <= सहनम्;
+          const ऊर्ध्व = Math.abs(x1 - x2) <= सहनम् && Math.abs(x - x1) <= सहनम्;
+          if (क्षैतिज) {
+            const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+            if (x >= minX - सहनम् && x <= maxX + सहनम्) {
+              if (minX < x - सहनम्) दिशाः.add('वाम');
+              if (maxX > x + सहनम्) दिशाः.add('दक्षिण');
+            }
+          } else if (ऊर्ध्व) {
+            const minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
+            if (y >= minY - सहनम् && y <= maxY + सहनम्) {
+              if (minY < y - सहनम्) दिशाः.add('उपरि');
+              if (maxY > y + सहनम्) दिशाः.add('अधः');
             }
           }
         }
       }
-    }
-    for (const { x, y, गणना } of मानचित्रम्.values()) {
-      if (गणना === 3) {
+      if (दिशाः.size === 3 && !this._घटक_समीप_परीक्षणम्(x, y, 20)) {
         const बिन्दुः = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         बिन्दुः.setAttribute('class', 'सोल्डर-बिन्दुः');
         बिन्दुः.setAttribute('cx', x);
@@ -1352,8 +2433,8 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       const घ = प.closest('.कैनवास-घटकम्');
       if (घ === स्रोतघटक) return;
       const जुड़ा = this._सम्बन्धाः.some(त =>
-        (त.स्रोतपिन् === प.dataset.pin && त.स्रोतघटकम्.contains(प)) ||
-        (त.लक्ष्यपिन् === प.dataset.pin && त.लक्ष्यघटकम्.contains(प))
+        (त.स्रोतपिन् === प.dataset.pin && त.स्रोतघटकम् && त.स्रोतघटकम्.contains(प)) ||
+        (त.लक्ष्यपिन् === प.dataset.pin && त.लक्ष्यघटकम् && त.लक्ष्यघटकम्.contains(प))
       );
       प.classList.add(जुड़ा ? 'संकेत-व्यस्त' : 'संकेत-उपलब्ध');
     });
@@ -1366,7 +2447,9 @@ class अनुप्रयोगकवचम् extends HTMLElement {
   }
 
   _तारपूर्वावलोकनबनाओ(तारपरत) {
-    const pos = this._पिनस्थानगणना(this._तारस्रोत.घटकम्, this._तारस्रोत.पिन);
+    const pos = this._तारबिन्दवः.length
+      ? this._तारबिन्दवः[this._तारबिन्दवः.length - 1]
+      : (this._तारस्रोत.पिन ? this._पिनस्थानगणना(this._तारस्रोत.घटकम्, this._तारस्रोत.पिन) : this._तारस्रोत.बिन्दुः);
     const रेखा = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
     रेखा.setAttribute('points', `${pos.x},${pos.y} ${pos.x},${pos.y}`);
     रेखा.setAttribute('fill', 'none');
@@ -1375,11 +2458,129 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     this._तारपूर्वावलोकन = रेखा;
   }
 
-  _लम्बवत्_बिन्दुः(पूर्व, लक्ष्य) {
-    if (Math.abs(लक्ष्य.x - पूर्व.x) >= Math.abs(लक्ष्य.y - पूर्व.y)) {
-      return { x: लक्ष्य.x, y: पूर्व.y };
+  _निकटतम_पिनः(कैनवास, x, y, त्रिज्या = 20, बहिष्कृतपिन = null) {
+    let सर्वोत्तम = null;
+    let न्यूनतम = त्रिज्या;
+    कैनवास.querySelectorAll('.पिन').forEach((प) => {
+      if (बहिष्कृतपिन && प === बहिष्कृतपिन) return;
+      const घ = प.closest('.कैनवास-घटकम्');
+      if (!घ) return;
+      const स्थानम् = this._पिनस्थानगणना(घ, प);
+      const दूरी = Math.hypot(स्थानम्.x - x, स्थानम्.y - y);
+      if (दूरी <= न्यूनतम) {
+        न्यूनतम = दूरी;
+        सर्वोत्तम = प;
+      }
+    });
+    return सर्वोत्तम;
+  }
+
+  _पृष्ठगमनम्(बिन्दवः, नया) {
+    if (बिन्दवः.length < 2) return false;
+    const अ = बिन्दवः[बिन्दवः.length - 2];
+    const ब = बिन्दवः[बिन्दवः.length - 1];
+    const dx1 = ब.x - अ.x, dy1 = ब.y - अ.y;
+    const dx2 = नया.x - ब.x, dy2 = नया.y - ब.y;
+    if (Math.abs(dy1) < 0.5 && Math.abs(dy2) < 0.5 && dx1 * dx2 < 0) return true;
+    if (Math.abs(dx1) < 0.5 && Math.abs(dx2) < 0.5 && dy1 * dy2 < 0) return true;
+    return false;
+  }
+
+  _पिन_बाह्य_बिन्दुः(घटकम्, पिन, दूरी = 20) {
+    const pos = this._पिनस्थानगणना(घटकम्, पिन);
+    const w = parseFloat(घटकम्.getAttribute('width')) || 0;
+    const h = parseFloat(घटकम्.getAttribute('height')) || 0;
+    const cx = parseFloat(पिन.getAttribute('cx')) || 0;
+    const cy = parseFloat(पिन.getAttribute('cy')) || 0;
+    let nx = 0, ny = 0;
+    if (cy <= 2) ny = -1;
+    else if (cy >= h - 2) ny = 1;
+    else if (cx <= 2) nx = -1;
+    else if (cx >= w - 2) nx = 1;
+    else ny = -1;
+    const कोण = ((parseInt(घटकम्.dataset.rotation, 10) || 0) * Math.PI) / 180;
+    const cos = Math.cos(कोण), sin = Math.sin(कोण);
+    const rnx = Math.round(nx * cos - ny * sin);
+    const rny = Math.round(nx * sin + ny * cos);
+    return { x: Math.round(pos.x + rnx * दूरी), y: Math.round(pos.y + rny * दूरी) };
+  }
+
+  _घटक_सीमा(घ, कोणम् = null, x = null, y = null) {
+    const कोण = (((कोणम् !== null ? कोणम् : (parseInt(घ.dataset.rotation, 10) || 0)) % 360) + 360) % 360;
+    const bx = x !== null ? x : (parseInt(घ.style.left, 10) || 0);
+    const by = y !== null ? y : (parseInt(घ.style.top, 10) || 0);
+    const bw = parseFloat(घ.getAttribute('width')) || 0;
+    const bh = parseFloat(घ.getAttribute('height')) || 0;
+    if (कोण === 90 || कोण === 270) {
+      return { x: bx + (bw - bh) / 2, y: by + (bh - bw) / 2, w: bh, h: bw };
     }
-    return { x: पूर्व.x, y: लक्ष्य.y };
+    return { x: bx, y: by, w: bw, h: bh };
+  }
+
+  _घटक_समीप_परीक्षणम्(x, y, दूरी = 20) {
+    const कैनवास = this.querySelector('#circuit-canvas');
+    if (!कैनवास) return false;
+    for (const घ of कैनवास.querySelectorAll('.कैनवास-घटकम्')) {
+      const { x: ox, y: oy, w: ow, h: oh } = this._घटक_सीमा(घ);
+      if (x > ox - दूरी + 1 && x < ox + ow + दूरी - 1 && y > oy - दूरी + 1 && y < oy + oh + दूरी - 1) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  _अतिव्यापन_परीक्षणम्(x, y, w, h, बहिष्कृत = []) {
+    const दूरी = 50;
+    const कैनवास = this.querySelector('#circuit-canvas');
+    if (!कैनवास) return false;
+    for (const अन्य of कैनवास.querySelectorAll('.कैनवास-घटकम्')) {
+      if (बहिष्कृत.includes(अन्य)) continue;
+      const { x: ox, y: oy, w: ow, h: oh } = this._घटक_सीमा(अन्य);
+      if (x < ox + ow + दूरी && x + w + दूरी > ox && y < oy + oh + दूरी && y + h + दूरी > oy) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  _सुरक्षित_स्थानम्(x, y, w, h) {
+    if (!this._अतिव्यापन_परीक्षणम्(x, y, w, h)) return { x, y };
+    for (let चरण = 1; चरण <= 60; चरण++) {
+      const अन्तर = चरण * 20;
+      const विकल्प = [
+        { x: x + अन्तर, y },
+        { x, y: y + अन्तर },
+        { x: Math.max(40, x - अन्तर), y },
+        { x, y: Math.max(40, y - अन्तर) },
+        { x: x + अन्तर, y: y + अन्तर }
+      ];
+      for (const वि of विकल्प) {
+        if (!this._अतिव्यापन_परीक्षणम्(वि.x, वि.y, w, h)) return वि;
+      }
+    }
+    return { x, y };
+  }
+
+  _कैनवास_विस्तारः(x, y) {
+    const कैनवास = this.querySelector('#circuit-canvas');
+    if (!कैनवास) return;
+    const मार्जिन = 200;
+    const वर्तमानW = Math.max(2400, parseInt(कैनवास.style.minWidth, 10) || कैनवास.offsetWidth || 2400);
+    const वर्तमानH = Math.max(1600, parseInt(कैनवास.style.minHeight, 10) || कैनवास.offsetHeight || 1600);
+    if (x + मार्जिन > वर्तमानW) {
+      कैनवास.style.minWidth = `${Math.ceil((x + 400) / 20) * 20}px`;
+    }
+    if (y + मार्जिन > वर्तमानH) {
+      कैनवास.style.minHeight = `${Math.ceil((y + 400) / 20) * 20}px`;
+    }
+  }
+
+  _लम्बवत्_बिन्दुः(पूर्व, लक्ष्य) {
+    const अर्धजाल = (मानम्) => Math.round(मानम् / 10) * 10;
+    if (Math.abs(लक्ष्य.x - पूर्व.x) >= Math.abs(लक्ष्य.y - पूर्व.y)) {
+      return { x: अर्धजाल(लक्ष्य.x), y: पूर्व.y };
+    }
+    return { x: पूर्व.x, y: अर्धजाल(लक्ष्य.y) };
   }
 
   _तारपूर्वावलोकनअद्यतन(x, y) {
@@ -1406,18 +2607,29 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     return { x: घटकX + घुमाX, y: घटकY + घुमाY };
   }
 
-  _तारअपडेट() {
+  _तारअपडेट(परिवर्तित = null) {
+    const तारपरत = this.querySelector('#wire-layer');
     this._सम्बन्धाः.forEach(त => {
+      if (!त.स्रोतघटकम् || !त.लक्ष्यघटकम्) return;
+      if (परिवर्तित && !परिवर्तित.includes(त.स्रोतघटकम्) && !परिवर्तित.includes(त.लक्ष्यघटकम्)) return;
       const स्रोतपिन = त.स्रोतघटकम्.querySelector(`.पिन[data-pin="${त.स्रोतपिन्}"]`);
       const लक्ष्यपिन = त.लक्ष्यघटकम्.querySelector(`.पिन[data-pin="${त.लक्ष्यपिन्}"]`);
       if (!स्रोतपिन || !लक्ष्यपिन) return;
       const स = this._पिनस्थानगणना(त.स्रोतघटकम्, स्रोतपिन);
+      const सबाह्य = this._पिन_बाह्य_बिन्दुः(त.स्रोतघटकम्, स्रोतपिन, 20);
+      const लबाह्य = this._पिन_बाह्य_बिन्दुः(त.लक्ष्यघटकम्, लक्ष्यपिन, 20);
       const ल = this._पिनस्थानगणना(त.लक्ष्यघटकम्, लक्ष्यपिन);
-      const सर्वे = (Math.abs(स.x - ल.x) > 0.5 && Math.abs(स.y - ल.y) > 0.5)
-        ? [स, { x: ल.x, y: स.y }, ल]
-        : [स, ल];
+      const सर्वे = [स, सबाह्य];
+      if (Math.abs(सबाह्य.x - लबाह्य.x) > 0.5 && Math.abs(सबाह्य.y - लबाह्य.y) > 0.5) {
+        सर्वे.push({ x: लबाह्य.x, y: सबाह्य.y });
+      }
+      if (Math.hypot(सबाह्य.x - लबाह्य.x, सबाह्य.y - लबाह्य.y) > 0.5) {
+        सर्वे.push(लबाह्य);
+      }
+      सर्वे.push(ल);
       त.रेखा.setAttribute('points', सर्वे.map(ब => `${ब.x},${ब.y}`).join(' '));
     });
+    if (तारपरत) this._सोल्डर_अद्यतन(तारपरत);
   }
 
   _घुमाओचयनित(कोणम्) {
@@ -1430,7 +2642,39 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     const ऊँ = parseFloat(चयनित.getAttribute('height'));
     चयनित.style.transformOrigin = `${चौ / 2}px ${ऊँ / 2}px`;
     चयनित.style.transform = `rotate(${नया}deg)`;
-    this._तारअपडेट();
+    const मूलX = parseInt(चयनित.style.left, 10) || 0;
+    const मूलY = parseInt(चयनित.style.top, 10) || 0;
+    const सीमा = this._घटक_सीमा(चयनित, नया, मूलX, मूलY);
+    if (सीमा.x < 40 || सीमा.y < 40 || this._अतिव्यापन_परीक्षणम्(सीमा.x, सीमा.y, सीमा.w, सीमा.h, [चयनित])) {
+      let सुरक्षित = null;
+      const न्यूनतमX = Math.max(40, Math.ceil((40 - (चौ - ऊँ) / 2) / 20) * 20);
+      const न्यूनतमY = Math.max(40, Math.ceil((40 - (ऊँ - चौ) / 2) / 20) * 20);
+      const आधारX = Math.max(न्यूनतमX, Math.round(मूलX / 20) * 20);
+      const आधारY = Math.max(न्यूनतमY, Math.round(मूलY / 20) * 20);
+      for (let चरण = 0; चरण <= 60 && !सुरक्षित; चरण++) {
+        const अन्तर = चरण * 20;
+        const विकल्प = [
+          { x: आधारX + अन्तर, y: आधारY },
+          { x: आधारX, y: आधारY + अन्तर },
+          { x: Math.max(न्यूनतमX, आधारX - अन्तर), y: आधारY },
+          { x: आधारX, y: Math.max(न्यूनतमY, आधारY - अन्तर) },
+          { x: आधारX + अन्तर, y: आधारY + अन्तर }
+        ];
+        for (const वि of विकल्प) {
+          const स = this._घटक_सीमा(चयनित, नया, वि.x, वि.y);
+          if (स.x >= 40 && स.y >= 40 && !this._अतिव्यापन_परीक्षणम्(स.x, स.y, स.w, स.h, [चयनित])) {
+            सुरक्षित = { x: वि.x, y: वि.y, सीमा: स };
+            break;
+          }
+        }
+      }
+      if (सुरक्षित) {
+        चयनित.style.left = `${सुरक्षित.x}px`;
+        चयनित.style.top = `${सुरक्षित.y}px`;
+        this._कैनवास_विस्तारः(सुरक्षित.सीमा.x + सुरक्षित.सीमा.w, सुरक्षित.सीमा.y + सुरक्षित.सीमा.h);
+      }
+    }
+    this._तारअपडेट([चयनित]);
   }
 
   _षोडशाङ्क_परिवर्तनम्(संहिता) {
@@ -1466,12 +2710,17 @@ class अनुप्रयोगकवचम् extends HTMLElement {
   _हटाओघटक(घटकम्) {
     this._सम्बन्धाः = this._सम्बन्धाः.filter(त => {
       if (त.स्रोतघटकम् === घटकम् || त.लक्ष्यघटकम् === घटकम्) {
+        if (त.रेखा._नामपट्टिकाः) {
+          त.रेखा._नामपट्टिकाः.forEach(ग => ग.remove());
+          त.रेखा._नामपट्टिकाः = [];
+        }
         त.रेखा.remove();
         return false;
       }
       return true;
     });
     घटकम्.remove();
+    this._सम्पर्क_रेखा_अद्यतन(this.querySelector('#wire-layer'));
   }
 
   _makeDraggableOnCanvas(घटकम्) {
@@ -1481,9 +2730,12 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       घटना.preventDefault();
       if (घटना.shiftKey) {
         घटकम्.classList.toggle('चयनित');
-      } else if (!घटकम्.classList.contains('चयनित')) {
-        this.querySelectorAll('.कैनवास-घटकम्').forEach(el => el.classList.remove('चयनित'));
-        घटकम्.classList.add('चयनित');
+      } else {
+        this.querySelectorAll('#wire-layer .चयनित-तार').forEach(l => l.classList.remove('चयनित-तार'));
+        if (!घटकम्.classList.contains('चयनित')) {
+          this.querySelectorAll('.कैनवास-घटकम्').forEach(el => el.classList.remove('चयनित'));
+          घटकम्.classList.add('चयनित');
+        }
       }
       खींच = true;
       प्रारम्भX = घटना.clientX;
@@ -1497,13 +2749,22 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     document.addEventListener('mousemove', (घटना) => {
       if (!खींच) return;
       const गुणक = this._ज़ूमस्तर || 1;
-      const dx = (घटना.clientX - प्रारम्भX) / गुणक;
-      const dy = (घटना.clientY - प्रारम्भY) / गुणक;
-      for (const मदः of चयनित_सूचि) {
-        मदः.el.style.left = `${Math.max(0, मदः.x + dx)}px`;
-        मदः.el.style.top = `${Math.max(0, मदः.y + dy)}px`;
+      const dx = Math.round(((घटना.clientX - प्रारम्भX) / गुणक) / 20) * 20;
+      const dy = Math.round(((घटना.clientY - प्रारम्भY) / गुणक) / 20) * 20;
+      const चयनित_तत्त्वानि = चयनित_सूचि.map(म => म.el);
+      const प्रस्तावित = चयनित_सूचि.map(मदः => ({
+        मदः,
+        nx: Math.max(40, Math.round((मदः.x + dx) / 20) * 20),
+        ny: Math.max(40, Math.round((मदः.y + dy) / 20) * 20),
+        w: parseFloat(मदः.el.getAttribute('width')) || 0,
+        h: parseFloat(मदः.el.getAttribute('height')) || 0
+      }));
+      if (प्रस्तावित.some(प => this._अतिव्यापन_परीक्षणम्(प.nx, प.ny, प.w, प.h, चयनित_तत्त्वानि))) return;
+      for (const प of प्रस्तावित) {
+        प.मदः.el.style.left = `${प.nx}px`;
+        प.मदः.el.style.top = `${प.ny}px`;
       }
-      this._तारअपडेट();
+      this._तारअपडेट(चयनित_तत्त्वानि);
     });
     document.addEventListener('mouseup', () => { खींच = false; });
   }

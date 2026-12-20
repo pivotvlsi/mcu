@@ -6,3 +6,4 @@
 -All contexts must be documented properly
 -Donot commit or push without explicit instructions.
 -Design docs/Arch docs understanding docs shall be in english with devanagari variable names used if required
+-All user prompts must be recorded in appropriate docs (e.g., docs/gui_architecture/gui_architecture.md for GUI prompts).
