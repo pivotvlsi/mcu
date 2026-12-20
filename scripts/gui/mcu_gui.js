@@ -1,3 +1,5 @@
+import { परिपथ_जालकम् } from '../sim/netlist_solver.js';
+
 /**
  * <app-shell> — top-level layout element.
  * Renders toolbar, sim-controls, sidebar + canvas, serial-monitor, status-bar.
@@ -6,43 +8,26 @@ class अनुप्रयोगकवचम् extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <div class="अनुप्रयोग-आवरणम्">
-        <header class="उपकरणपट्टी">
-          <div class="शीर्षक-समूहः">
-            <span class="लोगो">⚡ PivotVLSI</span>
+        <header class="उपकरणपट्टी" id="शीर्षपट्टिका">
+          <div class="शीर्षक-समूहः" id="चिह्नपात्रम्">
+            <a href="https://pivotvlsi.in/index.html" target="_blank" rel="noopener noreferrer" class="लोगो-कडी">
+              <img src="https://pivotvlsi.in/home_page/company_logo.png" alt="PIVOT VLSI Institute Logo" id="चिह्नम्" onerror="this.style.display='none'" />
+              <span class="लोगो">PIVOT VLSI</span>
+            </a>
             <span class="योजना-नाम">Arduino Simulator</span>
           </div>
-          <div class="उपकरण-क्रियाः">
-            <button class="उपकरण-बटन् hex-upload-btn" title="Upload Firmware (.hex)">
-              📁 Upload .hex
-            </button>
-            <input type="file" class="hex-file-input" accept=".hex" hidden />
-            <button class="उपकरण-बटन्" title="Help">❓ Help</button>
-          </div>
+          <nav aria-label="PIVOT VLSI Navigation">
+            <ul class="मार्गसञ्चारकडी" id="मार्गसञ्चारकडी">
+              <li><a href="https://pivotvlsi.in/index.html" target="_blank" rel="noopener noreferrer">Home</a></li>
+              <li><a href="https://pivotvlsi.in/educational_program/educational_program.html" target="_blank" rel="noopener noreferrer">Courses</a></li>
+              <li><a href="https://pivotvlsi.in/educational_program/educational_program.html" target="_blank" rel="noopener noreferrer">Codelabs</a></li>
+              <li><a href="https://pivotvlsi.in/workshop/registration/workshop.html" target="_blank" rel="noopener noreferrer">Workshops</a></li>
+              <li><a href="https://pivotvlsi.in/about_us/about_us.html" target="_blank" rel="noopener noreferrer">About</a></li>
+              <li><a href="https://pivotvlsi.in/careers/careers.html" target="_blank" rel="noopener noreferrer">Careers</a></li>
+              <li><a href="https://pivotvlsi.in/home_page/contact.html" target="_blank" rel="noopener noreferrer">Contact</a></li>
+            </ul>
+          </nav>
         </header>
-
-        <div class="नियन्त्रण-पट्टी">
-          <button class="नियन्त्रण-बटन् आरम्भ-बटन्" title="Start Simulation" aria-label="Start Simulation" disabled>
-            ▶ Start
-          </button>
-          <button class="नियन्त्रण-बटन् विराम-बटन्" title="Stop Simulation" aria-label="Stop Simulation" disabled hidden>
-            ⏹ Stop
-          </button>
-          <button class="नियन्त्रण-बटन् एकपद-बटन्" title="Single Step" aria-label="Single Step" disabled>
-            ↷ Step
-          </button>
-          <button class="नियन्त्रण-बटन् पुनःस्थापन-बटन्" title="Reset Simulation" aria-label="Reset Simulation">
-            ↺ Reset
-          </button>
-          <div class="गति-नियन्त्रणम्">
-            <label for="speed-select">Speed:</label>
-            <select id="speed-select" class="गति-चयनम्">
-              <option value="0.5">0.5x</option>
-              <option value="1" selected>1x</option>
-              <option value="2">2x</option>
-              <option value="4">4x</option>
-            </select>
-          </div>
-        </div>
 
         <div class="कार्यक्षेत्र-पटलम्" role="tablist" aria-label="Workspace tabs">
           <button class="पटल-बटन् सक्रिय-पटलम्" role="tab" aria-selected="true" data-tab="circuit">Circuit</button>
@@ -103,6 +88,19 @@ class अनुप्रयोगकवचम् extends HTMLElement {
                     <rect x="21" y="26" width="2" height="16" rx="0.5" fill="#9E9E9E"/>
                     <circle cx="14" cy="44" r="2" fill="#C8A415" stroke="#7A6300" stroke-width="0.8"/>
                     <circle cx="22" cy="44" r="2" fill="#C8A415" stroke="#7A6300" stroke-width="0.8"/>
+                  </svg>
+                </div>
+                <div class="घटक-कार्ड" draggable="true" data-type="wokwi-7segment" data-tooltip="8-Segment LED Display — 7 segments (A-G) + DP + COM (Common Cathode)">
+                  <svg viewBox="0 0 36 48" width="30" height="40" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="4" width="28" height="40" rx="2" fill="#212121" stroke="#424242" stroke-width="1"/>
+                    <rect x="11" y="9" width="12" height="3" rx="1" fill="#FF1744"/>
+                    <rect x="23" y="12" width="3" height="10" rx="1" fill="#FF1744"/>
+                    <rect x="23" y="25" width="3" height="10" rx="1" fill="#FF1744"/>
+                    <rect x="11" y="35" width="12" height="3" rx="1" fill="#FF1744"/>
+                    <rect x="8" y="25" width="3" height="10" rx="1" fill="#FF1744"/>
+                    <rect x="8" y="12" width="3" height="10" rx="1" fill="#FF1744"/>
+                    <rect x="11" y="22" width="12" height="3" rx="1" fill="#FF1744"/>
+                    <circle cx="29" cy="36" r="1.8" fill="#FF1744"/>
                   </svg>
                 </div>
               </div>
@@ -218,6 +216,8 @@ class अनुप्रयोगकवचम् extends HTMLElement {
                   <option value="uno1">uno1</option>
                 </select>
               </label>
+              <button class="छोटा-बटन् hex-upload-btn" type="button" title="Upload Firmware (.asm or .hex)">📁 Upload .asm / .hex</button>
+              <input type="file" class="hex-file-input" accept=".asm,.hex" hidden />
               <button class="छोटा-बटन्" id="convert-hex-btn" type="button">Convert to HEX</button>
               <button class="छोटा-बटन्" id="firmware-apply-btn" type="button">Load into Simulator</button>
             </div>
@@ -228,8 +228,18 @@ class अनुप्रयोगकवचम् extends HTMLElement {
               <textarea id="c-code-editor" class="सम्पादक-क्षेत्रम्" spellcheck="false" placeholder="#include &lt;avr/io.h&gt;&#10;&#10;int main(void) {&#10;  DDRB |= (1 &lt;&lt; PB5);&#10;  while (1) {&#10;    PORTB ^= (1 &lt;&lt; PB5);&#10;  }&#10;}"></textarea>
             </div>
             <div class="सम्पादक-पट्टिका">
-              <label for="hex-viewer-output">Converted Intel HEX Viewer (.hex)</label>
-              <textarea id="hex-viewer-output" class="सम्पादक-क्षेत्रम् षोडशाङ्क-दर्शकः" readonly spellcheck="false" placeholder=":10000000... (Click 'Convert to HEX' or upload a .hex file)"></textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <label for="asm-hex-editor">ASM / HEX Editor</label>
+                <select id="asm-hex-mode-select" class="नवपङ्क्ति-चयनम्" aria-label="ASM or HEX mode">
+                  <option value="asm" selected>.asm (AVR Assembly)</option>
+                  <option value="hex">.hex (Intel HEX)</option>
+                </select>
+              </div>
+              <div class="रङ्ग-सम्पादक-आवरणम्">
+                <pre id="asm-hex-highlight" class="रङ्ग-पटलम्" aria-hidden="true"></pre>
+                <textarea id="asm-hex-editor" class="सम्पादक-क्षेत्रम् रङ्ग-निवेशः" spellcheck="false" placeholder="; AVR Assembly (.asm) or Intel HEX (.hex)&#10;main:&#10;  SBI DDRB, 5&#10;  SBI PORTB, 5&#10;  RJMP main"></textarea>
+              </div>
+              <textarea id="hex-viewer-output" class="सम्पादक-क्षेत्रम् षोडशाङ्क-दर्शकः" readonly spellcheck="false" style="max-height:110px;" placeholder=":10000000... (Click 'Convert to HEX' or upload a .hex file)"></textarea>
             </div>
           </div>
         </section>
@@ -237,6 +247,29 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         <section class="दोषनिवारण-पटलम्" id="debug-tab-panel" hidden>
           <div class="सम्पादक-शीर्षम्">
             <span>Debug Window</span>
+            <div class="नियन्त्रण-पट्टी दोषनिवारण-नियन्त्रणम्">
+              <button class="नियन्त्रण-बटन् आरम्भ-बटन्" title="Start Simulation" aria-label="Start Simulation" disabled>
+                ▶ Start
+              </button>
+              <button class="नियन्त्रण-बटन् विराम-बटन्" title="Stop Simulation" aria-label="Stop Simulation" disabled hidden>
+                ⏹ Stop
+              </button>
+              <button class="नियन्त्रण-बटन् एकपद-बटन्" title="Single Step" aria-label="Single Step" disabled>
+                ↷ Step
+              </button>
+              <button class="नियन्त्रण-बटन् पुनःस्थापन-बटन्" title="Reset Simulation" aria-label="Reset Simulation">
+                ↺ Reset
+              </button>
+              <div class="गति-नियन्त्रणम्">
+                <label for="speed-select">Speed:</label>
+                <select id="speed-select" class="गति-चयनम्">
+                  <option value="0.5">0.5x</option>
+                  <option value="1" selected>1x</option>
+                  <option value="2">2x</option>
+                  <option value="4">4x</option>
+                </select>
+              </div>
+            </div>
             <label for="debug-board-select">Board:
               <select id="debug-board-select" class="नवपङ्क्ति-चयनम्">
                 <option value="uno1">uno1</option>
@@ -250,6 +283,15 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           <div class="दोषनिवारण-खण्डः">
             <h3>GPIO Pin States</h3>
             <pre id="debug-gpio" class="दोषनिवारण-पाठः">D13: LOW (INPUT) | D2: HIGH (INPUT_PULLUP)</pre>
+          </div>
+          <div class="दोषनिवारण-खण्डः">
+            <h3>Breakpoints (Flash PC)</h3>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+              <input type="text" id="bp-pc-input" placeholder="0x0002" value="0x0002" style="width:110px;padding:4px 8px;font-family:var(--font-mono);border:1px solid var(--panel-border);border-radius:4px;" />
+              <button class="छोटा-बटन्" id="bp-add-btn" type="button">Add Breakpoint</button>
+              <button class="छोटा-बटन्" id="bp-clear-btn" type="button">Clear</button>
+            </div>
+            <pre id="bp-list" class="दोषनिवारण-पाठः">No breakpoints set.</pre>
           </div>
           <div class="दोषनिवारण-खण्डः">
             <h3>Execution &amp; Event Log</h3>
@@ -281,7 +323,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           </div>
         </div>
 
-        <footer class="स्थितिपट्टी" aria-live="polite">
+        <div class="स्थितिपट्टी" aria-live="polite">
           <span class="स्थिति-खण्डः" id="status-mode">Mode: Select</span>
           <span class="स्थिति-विभाजकः">│</span>
           <span class="स्थिति-खण्डः" id="status-coords">X: 0, Y: 0</span>
@@ -297,6 +339,37 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           <span class="स्थिति-खण्डः" id="connection-status">Disconnected</span>
           <span class="स्थिति-विभाजकः">│</span>
           <span class="स्थिति-खण्डः" id="firmware-info">No firmware</span>
+        </div>
+
+        <footer class="स्थल-पादपट्टिका">
+          <div class="पाद-सामग्री">
+            <div class="पाद-खण्डः">
+              <h4>PIVOT VLSI</h4>
+              <p>Elevating your potential through premier educational programs.</p>
+            </div>
+            <div class="पाद-खण्डः">
+              <h4>Quick Links</h4>
+              <div class="पाद-कडयः">
+                <a href="https://pivotvlsi.in/index.html" target="_blank" rel="noopener noreferrer">Home</a>
+                <a href="https://pivotvlsi.in/educational_program/educational_program.html" target="_blank" rel="noopener noreferrer">Courses</a>
+                <a href="https://pivotvlsi.in/educational_program/educational_program.html" target="_blank" rel="noopener noreferrer">Codelabs</a>
+                <a href="https://pivotvlsi.in/workshop/registration/workshop.html" target="_blank" rel="noopener noreferrer">Workshops</a>
+                <a href="https://pivotvlsi.in/about_us/about_us.html" target="_blank" rel="noopener noreferrer">About</a>
+                <a href="https://pivotvlsi.in/home_page/contact.html" target="_blank" rel="noopener noreferrer">Contact</a>
+              </div>
+            </div>
+            <div class="पाद-खण्डः">
+              <h4>Legal &amp; Policies</h4>
+              <div class="पाद-कडयः">
+                <a href="https://pivotvlsi.in/policies/terms_of_service.html" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+                <a href="https://pivotvlsi.in/policies/refund_and_cancellation_policy.html" target="_blank" rel="noopener noreferrer">Refund &amp; Cancellation Policy</a>
+              </div>
+            </div>
+            <div class="पाद-खण्डः">
+              <h4>Contact Info</h4>
+              <p>Email: <a href="mailto:info@pivotvlsi.in">info@pivotvlsi.in</a></p>
+            </div>
+          </div>
         </footer>
 
         <div class="सूचना-पट्टिका" id="erc-toast" role="status" hidden></div>
@@ -368,8 +441,8 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       .अनुप्रयोग-आवरणम् {
         display: flex;
         flex-direction: column;
-        height: 100vh;
-        width: 100vw;
+        min-height: 100vh;
+        width: 100%;
       }
 
       /* Toolbar */
@@ -468,7 +541,8 @@ class अनुप्रयोगकवचम् extends HTMLElement {
 
       /* Main area: sidebar + canvas */
       .मुख्य-क्षेत्रम् {
-        flex: 1;
+        height: 100vh;
+        min-height: 100vh;
         display: flex;
         flex-direction: row;
         overflow: hidden;
@@ -687,6 +761,143 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       }
       .सूचना-पट्टिका.चेतावनी {
         background: #F57C00;
+      }
+      .लोगो-कडी {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: inherit;
+      }
+      #चिह्नम् {
+        height: 28px;
+        width: auto;
+      }
+      .मार्गसञ्चारकडी {
+        list-style: none;
+        display: flex;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        font-size: 13px;
+      }
+      .मार्गसञ्चारकडी a {
+        color: #E0E0E0;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .मार्गसञ्चारकडी a:hover {
+        color: #FFFFFF;
+        text-decoration: underline;
+      }
+      .दोषनिवारण-नियन्त्रणम् {
+        border-bottom: none;
+        background: transparent;
+        padding: 0;
+      }
+      .स्थल-पादपट्टिका {
+        background: #1B1F2A;
+        color: #CBD5E1;
+        padding: 10px 20px;
+        font-size: 11px;
+        border-top: 1px solid #2D3748;
+      }
+      .पाद-सामग्री {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .पाद-खण्डः h4 {
+        margin: 0 0 4px 0;
+        color: #FFFFFF;
+        font-size: 12px;
+      }
+      .पाद-खण्डः p {
+        margin: 0;
+        color: #94A3B8;
+      }
+      .पाद-कडयः {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .स्थल-पादपट्टिका a {
+        color: #93C5FD;
+        text-decoration: none;
+      }
+      .स्थल-पादपट्टिका a:hover {
+        text-decoration: underline;
+      }
+      .रङ्ग-सम्पादक-आवरणम् {
+        position: relative;
+        flex: 1;
+        min-height: 180px;
+        border: 1px solid var(--panel-border);
+        border-radius: 4px;
+        background: #FAFAFA;
+        overflow: hidden;
+      }
+      .रङ्ग-पटलम्, .रङ्ग-निवेशः {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        padding: 10px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow: auto;
+      }
+      .रङ्ग-पटलम् {
+        pointer-events: none;
+        color: #212121;
+      }
+      .रङ्ग-निवेशः {
+        background: transparent !important;
+        color: transparent !important;
+        caret-color: #212121;
+        border: none !important;
+        resize: none;
+        outline: none;
+      }
+      .रङ्ग-शब्दः { color: #1565C0; font-weight: 700; }
+      .रङ्ग-पञ्जिका { color: #6A1B9A; font-weight: 600; }
+      .रङ्ग-निर्देशः { color: #00695C; font-weight: 600; }
+      .रङ्ग-नाम { color: #E65100; font-weight: 700; }
+      .रङ्ग-संख्या { color: #2E7D32; }
+      .रङ्ग-टिप्पणी { color: #757575; font-style: italic; }
+      .रङ्ग-जाँच { color: #C62828; font-weight: 700; }
+      .कैनवास-घटकम्[data-type="wokwi-led"] ellipse {
+        fill: #7F1D1D;
+        opacity: 0.75;
+        transition: fill 0.1s ease, filter 0.1s ease;
+      }
+      .कैनवास-घटकम्[data-type="wokwi-led"].प्रकाशित,
+      .कैनवास-घटकम्[data-type="led"].प्रकाशित {
+        filter: drop-shadow(0 0 10px #FF1744) drop-shadow(0 0 22px #FF5252) brightness(1.3);
+      }
+      .कैनवास-घटकम्[data-type="wokwi-led"].प्रकाशित ellipse:nth-of-type(1) {
+        fill: #FF1744;
+        opacity: 1;
+      }
+      .कैनवास-घटकम्[data-type="wokwi-led"].प्रकाशित ellipse:nth-of-type(2) {
+        fill: #FF8A80;
+        opacity: 0.95;
+      }
+      .कैनवास-घटकम्[data-type="wokwi-led"].प्रकाशित ellipse:nth-of-type(3) {
+        fill: #FFFFFF;
+        opacity: 1;
+      }
+      .कैनवास-घटकम्[data-type="wokwi-7segment"] [data-seg] {
+        fill: #3A1010;
+        transition: fill 0.08s ease, filter 0.08s ease;
+      }
+      .कैनवास-घटकम्[data-type="wokwi-7segment"] [data-seg].प्रकाशित-खण्ड {
+        fill: #FF1744;
+        filter: drop-shadow(0 0 6px #FF1744) drop-shadow(0 0 12px #FF5252);
       }
       .निर्माण-सूचि {
         position: absolute;
@@ -1139,6 +1350,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         for (const [नाम, पैनल] of Object.entries(पटल_मानचित्रम्)) {
           if (पैनल) पैनल.hidden = नाम !== लक्ष्य;
         }
+        window.scrollTo(0, 0);
       });
     });
 
@@ -1152,6 +1364,48 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         षोडशाङ्क_क्षेत्रम्.value = this._षोडशाङ्क_परिवर्तनम्(संहिता_क्षेत्रम्.value || '');
       });
     }
+
+    // .asm / .hex syntax-highlighted editor
+    const असम्_हेक्स_चयनम् = this.querySelector('#asm-hex-mode-select');
+    const असम्_हेक्स_सम्पादकः = this.querySelector('#asm-hex-editor');
+    const असम्_हेक्स_रङ्गः = this.querySelector('#asm-hex-highlight');
+    const रङ्ग_अद्यतनम् = () => {
+      if (!असम्_हेक्स_सम्पादकः || !असम्_हेक्स_रङ्गः) return;
+      const प्रकारः = असम्_हेक्स_चयनम् ? असम्_हेक्स_चयनम्.value : 'asm';
+      const पाठः = असम्_हेक्स_सम्पादकः.value || '';
+      const सुरक्षित = (स) => स.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      if (प्रकारः === 'hex') {
+        असम्_हेक्स_रङ्गः.innerHTML = पाठः.split('\n').map((प) => {
+          const म = प.match(/^(:?)([0-9A-Fa-f]{2})([0-9A-Fa-f]{4})([0-9A-Fa-f]{2})([0-9A-Fa-f]*)([0-9A-Fa-f]{2})(\s*)$/);
+          if (!म) return सुरक्षित(प);
+          return `${सुरक्षित(म[1])}<span class="रङ्ग-शब्दः">${म[2]}</span><span class="रङ्ग-पञ्जिका">${म[3]}</span><span class="रङ्ग-नाम">${म[4]}</span><span class="रङ्ग-संख्या">${म[5]}</span><span class="रङ्ग-जाँच">${म[6]}</span>${म[7]}`;
+        }).join('\n') + '\n';
+      } else {
+        असम्_हेक्स_रङ्गः.innerHTML = पाठः.split('\n').map((प) => {
+          const टि = प.indexOf(';');
+          const मुख्य = टि >= 0 ? प.slice(0, टि) : प;
+          const टिप्पणी = टि >= 0 ? `<span class="रङ्ग-टिप्पणी">${सुरक्षित(प.slice(टि))}</span>` : '';
+          let र = सुरक्षित(मुख्य);
+          र = र.replace(/^(\s*)([A-Za-z_]\w*:)/, '$1<span class="रङ्ग-नाम">$2</span>');
+          र = र.replace(/\b(\.(?:org|equ|def|byte|word|db|dw|include))\b/gi, '<span class="रङ्ग-निर्देशः">$1</span>');
+          र = र.replace(/\b(LDI|MOV|MOVW|ADD|ADC|SUB|SUBI|SBC|AND|ANDI|OR|ORI|EOR|COM|NEG|INC|DEC|IN|OUT|SBI|CBI|SBIC|SBIS|RJMP|JMP|RCALL|CALL|RET|RETI|BREQ|BRNE|BRLT|BRGE|BRSH|BRLO|PUSH|POP|LDS|STS|LD|ST|LDD|STD|CP|CPI|CPC|NOP|CLI|SEI)\b/gi, '<span class="रङ्ग-शब्दः">$1</span>');
+          र = र.replace(/\b(R(?:3[01]|[12]\d|\d)|DDR[BCD]|PORT[BCD]|PIN[BCD]|SREG|SPL|SPH|TCNT0|TCCR0[AB]|UDR0|UCSR0[ABC]|UBRR0[LH])\b/gi, '<span class="रङ्ग-पञ्जिका">$1</span>');
+          र = र.replace(/\b(0x[0-9A-Fa-f]+|0b[01]+|\d+)\b/g, '<span class="रङ्ग-संख्या">$1</span>');
+          return र + टिप्पणी;
+        }).join('\n') + '\n';
+      }
+    };
+    if (असम्_हेक्स_सम्पादकः) {
+      असम्_हेक्स_सम्पादकः.addEventListener('input', रङ्ग_अद्यतनम्);
+      असम्_हेक्स_सम्पादकः.addEventListener('scroll', () => {
+        if (असम्_हेक्स_रङ्गः) {
+          असम्_हेक्स_रङ्गः.scrollTop = असम्_हेक्स_सम्पादकः.scrollTop;
+          असम्_हेक्स_रङ्गः.scrollLeft = असम्_हेक्स_सम्पादकः.scrollLeft;
+        }
+      });
+    }
+    if (असम्_हेक्स_चयनम्) असम्_हेक्स_चयनम्.addEventListener('change', रङ्ग_अद्यतनम्);
+    रङ्ग_अद्यतनम्();
     if (स्थापन_बटन् && षोडशाङ्क_क्षेत्रम्) {
       स्थापन_बटन्.addEventListener('click', () => {
         const षोडशाङ्कः = षोडशाङ्क_क्षेत्रम्.value.trim();
@@ -1164,19 +1418,41 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         if (एकपद) एकपद.disabled = false;
         const अभिलेखः = this.querySelector('#debug-log');
         if (अभिलेखः) अभिलेखः.textContent += `\nLoaded main.hex (${षोडशाङ्कः.length} bytes) into simulator.`;
+        this._हेक्स_भारणम्(षोडशाङ्कः);
       });
     }
+
+    // Initialize Web Worker simulator & control buttons (SIM-ADR-002, 004, 006)
+    this._सिमुलेशन_आरम्भः();
 
     // Upload firmware
     const uploadBtn = this.querySelector('.hex-upload-btn');
     const fileInput = this.querySelector('.hex-file-input');
     uploadBtn.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', (घटना) => {
+    fileInput.addEventListener('change', async (घटना) => {
       const सञ्चिका = घटना.target.files[0];
       if (!सञ्चिका) return;
-      if (!सञ्चिका.name.endsWith('.hex')) {
-        alert('Only .hex files are supported');
+      const asmअस्ति = सञ्चिका.name.toLowerCase().endsWith('.asm');
+      const hexअस्ति = सञ्चिका.name.toLowerCase().endsWith('.hex');
+      if (!asmअस्ति && !hexअस्ति) {
+        alert('Only .asm and .hex files are supported');
         return;
+      }
+      const पाठः = await सञ्चिका.text();
+      if (असम्_हेक्स_चयनम्) असम्_हेक्स_चयनम्.value = asmअस्ति ? 'asm' : 'hex';
+      if (असम्_हेक्स_सम्पादकः) {
+        असम्_हेक्स_सम्पादकः.value = पाठः;
+        रङ्ग_अद्यतनम्();
+      }
+      const सूचना = this.querySelector('#firmware-info');
+      if (सूचना) सूचना.textContent = `${सञ्चिका.name} (${पाठः.length} bytes)`;
+      if (hexअस्ति) {
+        if (षोडशाङ्क_क्षेत्रम्) षोडशाङ्क_क्षेत्रम्.value = पाठः;
+        const आरम्भ = this.querySelector('.आरम्भ-बटन्');
+        const एकपद = this.querySelector('.एकपद-बटन्');
+        if (आरम्भ) आरम्भ.disabled = false;
+        if (एकपद) एकपद.disabled = false;
+        this._हेक्स_भारणम्(पाठः);
       }
       this.dispatchEvent(new CustomEvent('firmware-selected', {
         detail: { सञ्चिका },
@@ -1295,6 +1571,32 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         <!-- Pins (10px half-dot aligned) -->
         ${पिन('A', 10, ledH)}
         ${पिन('K', 30, ledH)}
+      `},
+      'wokwi-7segment': { चौड़ाई: 200, ऊँचाई: 140, svg: `
+        <rect x="10" y="14" width="180" height="112" rx="6" fill="#1C1C1C" stroke="#424242" stroke-width="2"/>
+        <!-- 8 Segments: A, B, C, D, E, F, G + DP -->
+        <polygon data-seg="A" points="68,26 116,26 110,34 74,34"/>
+        <polygon data-seg="B" points="118,28 124,34 120,66 112,62 115,35"/>
+        <polygon data-seg="C" points="112,74 119,70 115,104 109,110 107,102"/>
+        <polygon data-seg="D" points="62,112 108,112 104,104 68,104"/>
+        <polygon data-seg="E" points="62,70 69,74 66,102 58,108 59,74"/>
+        <polygon data-seg="F" points="66,28 73,35 70,62 62,66 64,34"/>
+        <polygon data-seg="G" points="66,68 72,64 112,64 116,68 110,72 70,72"/>
+        <circle data-seg="DP" cx="136" cy="108" r="5"/>
+        <!-- Top pin labels & pins (40px equidistant, 20px aligned) -->
+        <text x="16" y="26" font-size="9" fill="#BDBDBD" font-family="monospace">G</text>
+        <text x="56" y="26" font-size="9" fill="#BDBDBD" font-family="monospace">F</text>
+        <text x="90" y="26" font-size="9" fill="#BDBDBD" font-family="monospace">COM</text>
+        <text x="136" y="26" font-size="9" fill="#BDBDBD" font-family="monospace">A</text>
+        <text x="176" y="26" font-size="9" fill="#BDBDBD" font-family="monospace">B</text>
+        ${पिन('G', 20, 0)}${पिन('F', 60, 0)}${पिन('COM', 100, 0)}${पिन('A', 140, 0)}${पिन('B', 180, 0)}
+        <!-- Bottom pin labels & pins -->
+        <text x="16" y="122" font-size="9" fill="#BDBDBD" font-family="monospace">E</text>
+        <text x="56" y="122" font-size="9" fill="#BDBDBD" font-family="monospace">D</text>
+        <text x="88" y="122" font-size="9" fill="#BDBDBD" font-family="monospace">COM2</text>
+        <text x="136" y="122" font-size="9" fill="#BDBDBD" font-family="monospace">C</text>
+        <text x="173" y="122" font-size="9" fill="#BDBDBD" font-family="monospace">DP</text>
+        ${पिन('E', 20, 140)}${पिन('D', 60, 140)}${पिन('COM2', 100, 140)}${पिन('C', 140, 140)}${पिन('DP', 180, 140)}
       `},
       'wokwi-pushbutton': { चौड़ाई: btnW, ऊँचाई: btnH, svg: `
         <!-- Top pin (20px dot aligned) -->
@@ -2057,6 +2359,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     const उपसर्गः = {
       'wokwi-arduino-uno': 'uno',
       'wokwi-led': 'led',
+      'wokwi-7segment': 'seg',
       'wokwi-pushbutton': 'btn',
       'wokwi-vcc': 'vcc',
       'wokwi-gnd': 'gnd',
@@ -2869,6 +3172,249 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       this._तारअपडेट(चयनित_तत्त्वानि);
     });
     document.addEventListener('mouseup', () => { खींच = false; });
+  }
+
+  _सिमुलेशन_आरम्भः() {
+    this._पिन_अवस्था = {};
+    try {
+      this._कर्मकरः = new Worker(new URL('../sim/sim_worker.js', import.meta.url), { type: 'module' });
+    } catch (_) {
+      this._कर्मकरः = null;
+      return;
+    }
+
+    const आरम्भ = this.querySelector('.आरम्भ-बटन्');
+    const विराम = this.querySelector('.विराम-बटन्');
+    const एकपद = this.querySelector('.एकपद-बटन्');
+    const पुनःस्थापन = this.querySelector('.पुनःस्थापन-बटन्');
+    const गति = this.querySelector('#speed-select');
+
+    this._कर्मकरः.onmessage = (घटना) => {
+      const स = घटना.data || {};
+      if (स.type === 'HEX_LOADED') {
+        const अभिलेखः = this.querySelector('#debug-log');
+        if (स.ok) {
+          if (अभिलेखः) अभिलेखः.textContent += `\n[${स.boardId}] Flash loaded (${स.byteCount} bytes).`;
+        } else {
+          if (अभिलेखः) अभिलेखः.textContent += `\n[${स.boardId}] HEX Error: ${स.error}`;
+        }
+      } else if (स.type === 'GPIO_CHANGE') {
+        this._पिन_अवस्था[स.boardId] = स.pins || {};
+        this._परिपथ_अद्यतनम्();
+        const अभिलेखः = this.querySelector('#debug-log');
+        if (अभिलेखः && स.pins && स.pins.D13) {
+          const पङ्क्तयः = अभिलेखः.textContent.split('\n').slice(-20);
+          पङ्क्तयः.push(`[${स.cycles} cyc] ${स.boardId} D13: ${स.pins.D13}`);
+          अभिलेखः.textContent = पङ्क्तयः.join('\n');
+        }
+      } else if (स.type === 'STATE_UPDATE') {
+        const रेज = this.querySelector('#debug-registers');
+        if (रेज) {
+          const स्रेग = स.sreg || 0;
+          const ध्वजाः = ['I','T','H','S','V','N','Z','C'].map((अ, इ) => `${अ}:${(स्रेग >> (7 - इ)) & 1}`).join(' ');
+          const pcHex = '0x' + (स.pc || 0).toString(16).padStart(4, '0').toUpperCase();
+          const spHex = '0x' + (स.sp || 0).toString(16).padStart(4, '0').toUpperCase();
+          const rLine1 = (स.regs || []).slice(0, 16).map((v, i) => `R${i}:${v.toString(16).padStart(2, '0')}`).join(' ');
+          const rLine2 = (स.regs || []).slice(16, 32).map((v, i) => `R${i + 16}:${v.toString(16).padStart(2, '0')}`).join(' ');
+          रेज.textContent = `PC: ${pcHex}  SP: ${spHex}  SREG: 0x${स्रेग.toString(16).padStart(2, '0')} (${ध्वजाः})  Cycles: ${स.cycles}\n${rLine1}\n${rLine2}`;
+        }
+        const पिन_दृश्य = this.querySelector('#debug-gpio');
+        if (पिन_दृश्य && स.pins) {
+          const सारांश = Object.entries(स.pins).map(([k, v]) => `${k}: ${v}`).join(' | ');
+          if (सारांश) पिन_दृश्य.textContent = सारांश;
+        }
+      } else if (स.type === 'BREAKPOINT_HIT') {
+        if (आरम्भ) आरम्भ.hidden = false;
+        if (विराम) { विराम.hidden = true; विराम.disabled = true; }
+        const अभिलेखः = this.querySelector('#debug-log');
+        if (अभिलेखः) अभिलेखः.textContent += `\n[${स.boardId}] Breakpoint hit at PC=0x${(स.pc || 0).toString(16).padStart(4, '0')}`;
+      } else if (स.type === 'SERIAL_OUT') {
+        const क्रम_क्षेत्र = this.querySelector('#serial-area');
+        const क्रम_निर्गम = this.querySelector('#serial-output');
+        if (क्रम_क्षेत्र && क्रम_क्षेत्र.style.display === 'none') क्रम_क्षेत्र.style.display = 'flex';
+        if (क्रम_निर्गम) क्रम_निर्गम.textContent += (स.char || '');
+      }
+    };
+
+    // Serial Monitor Send & Clear buttons (Phase 2)
+    const क्रम_निवेश = this.querySelector('#serial-input');
+    const क्रम_प्रेषण = this.querySelector('.क्रम-निवेश-पट्टी .छोटा-बटन्');
+    const क्रम_स्वच्छ = this.querySelector('.क्रमदर्शक-क्रियाः .छोटा-बटन्[title="Clear"]');
+    const नवपङ्क्ति = this.querySelector('#newline-select');
+    if (क्रम_प्रेषण && क्रम_निवेश) {
+      क्रम_प्रेषण.addEventListener('click', () => {
+        if (!this._कर्मकरः) return;
+        const अन्त = नवपङ्क्ति ? ({ lf: '\n', cr: '\r', crlf: '\r\n', none: '' }[नवपङ्क्ति.value] || '') : '\n';
+        const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
+        const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
+        this._कर्मकरः.postMessage({ type: 'SERIAL_IN', boardId: परिचयः, text: (क्रम_निवेश.value || '') + अन्त });
+        क्रम_निवेश.value = '';
+      });
+    }
+    if (क्रम_स्वच्छ) {
+      क्रम_स्वच्छ.addEventListener('click', () => {
+        const क्रम_निर्गम = this.querySelector('#serial-output');
+        if (क्रम_निर्गम) क्रम_निर्गम.textContent = '';
+      });
+    }
+
+    // Push Button press/release interaction on canvas (Phase 2)
+    const कैनवास_तत्त्व = this.querySelector('#circuit-canvas');
+    if (कैनवास_तत्त्व) {
+      कैनवास_तत्त्व.addEventListener('mousedown', (घटना) => {
+        const बटन् = घटना.target.closest('.कैनवास-घटकम्[data-type="wokwi-pushbutton"], .कैनवास-घटकम्[data-type="push-button"]');
+        if (बटन्) { बटन्.dataset.pressed = '1'; this._परिपथ_अद्यतनम्(); }
+      });
+      document.addEventListener('mouseup', () => {
+        const दबाया = कैनवास_तत्त्व.querySelectorAll('.कैनवास-घटकम्[data-pressed="1"]');
+        if (दबाया.length > 0) {
+          दबाया.forEach(ब => delete ब.dataset.pressed);
+          this._परिपथ_अद्यतनम्();
+        }
+      });
+    }
+
+    // Breakpoints UI (SIM-ADR-006)
+    this._विराम_सूचिः = new Set();
+    const bpInput = this.querySelector('#bp-pc-input');
+    const bpAdd = this.querySelector('#bp-add-btn');
+    const bpClear = this.querySelector('#bp-clear-btn');
+    const bpList = this.querySelector('#bp-list');
+    const bpअद्यतनम् = () => {
+      if (!bpList) return;
+      bpList.textContent = this._विराम_सूचिः.size
+        ? [...this._विराम_सूचिः].map(p => '0x' + p.toString(16).padStart(4, '0').toUpperCase()).join(', ')
+        : 'No breakpoints set.';
+    };
+    if (bpAdd && bpInput) {
+      bpAdd.addEventListener('click', () => {
+        if (!this._कर्मकरः) return;
+        const pc = parseInt((bpInput.value || '').trim(), 16);
+        if (Number.isNaN(pc) || pc < 0) return;
+        const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
+        const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
+        this._विराम_सूचिः.add(pc);
+        this._कर्मकरः.postMessage({ type: 'SET_BREAKPOINT', boardId: परिचयः, pc, enabled: true });
+        bpअद्यतनम्();
+      });
+    }
+    if (bpClear) {
+      bpClear.addEventListener('click', () => {
+        if (!this._कर्मकरः) return;
+        const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
+        const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
+        for (const pc of this._विराम_सूचिः) {
+          this._कर्मकरः.postMessage({ type: 'SET_BREAKPOINT', boardId: परिचयः, pc, enabled: false });
+        }
+        this._विराम_सूचिः.clear();
+        bpअद्यतनम्();
+      });
+    }
+
+    if (आरम्भ) {
+      आरम्भ.addEventListener('click', () => {
+        if (!this._कर्मकरः) return;
+        const मानम् = गति ? parseFloat(गति.value) || 1 : 1;
+        this._कर्मकरः.postMessage({ type: 'START', speed: मानम् });
+        आरम्भ.hidden = true;
+        if (विराम) { विराम.hidden = false; विराम.disabled = false; }
+      });
+    }
+    if (विराम) {
+      विराम.addEventListener('click', () => {
+        if (!this._कर्मकरः) return;
+        this._कर्मकरः.postMessage({ type: 'PAUSE' });
+        विराम.hidden = true;
+        विराम.disabled = true;
+        if (आरम्भ) आरम्भ.hidden = false;
+      });
+    }
+    if (एकपद) {
+      एकपद.addEventListener('click', () => {
+        if (!this._कर्मकरः) return;
+        const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
+        const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
+        this._कर्मकरः.postMessage({ type: 'STEP', boardId: परिचयः });
+      });
+    }
+    if (पुनःस्थापन) {
+      पुनःस्थापन.addEventListener('click', () => {
+        if (!this._कर्मकरः) return;
+        this._कर्मकरः.postMessage({ type: 'RESET' });
+        if (विराम) { विराम.hidden = true; विराम.disabled = true; }
+        if (आरम्भ) आरम्भ.hidden = false;
+        this._पिन_अवस्था = {};
+        this._परिपथ_अद्यतनम्();
+      });
+    }
+    if (गति) {
+      गति.addEventListener('change', () => {
+        if (this._कर्मकरः) this._कर्मकरः.postMessage({ type: 'SET_SPEED', speed: parseFloat(गति.value) || 1 });
+      });
+    }
+  }
+
+  _हेक्स_भारणम्(हेक्स_पाठः) {
+    if (!this._कर्मकरः || !हेक्स_पाठः) return;
+    const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
+    const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
+    this._कर्मकरः.postMessage({ type: 'LOAD_HEX', boardId: परिचयः, hexText: हेक्स_पाठः });
+  }
+
+  _परिपथ_अद्यतनम्() {
+    const कैनवास = this.querySelector('#circuit-canvas');
+    const तारपरत = this.querySelector('#wire-layer');
+    if (!कैनवास || !तारपरत) return;
+    const सीमा = कैनवास.getBoundingClientRect();
+    const गुणक = this._ज़ूमस्तर || 1;
+    const घटकानि = [...कैनवास.querySelectorAll('.कैनवास-घटकम्')].map((घ) => {
+      const pins = [...घ.querySelectorAll('.पिन')].map((पि) => {
+        const पसी = पि.getBoundingClientRect();
+        const नाम = (पि.dataset.pin || '').replace(/^(RX|TX)\//, '').replace(/~$/, '');
+        return {
+          name: नाम,
+          x: (पसी.left + पसी.width / 2 - सीमा.left) / गुणक,
+          y: (पसी.top + पसी.height / 2 - सीमा.top) / गुणक
+        };
+      });
+      return {
+        id: घ.dataset.id || '',
+        type: घ.dataset.type || '',
+        voltage: parseFloat(घ.dataset.voltage || '5'),
+        pressed: घ.dataset.pressed === '1',
+        pins
+      };
+    });
+    const ताराः = [...तारपरत.querySelectorAll('polyline:not(.तार-पूर्वावलोकन)')].map((र) => ({
+      id: र.dataset.wireId || '',
+      label: र.dataset.label || '',
+      points: (र.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).map(p => p.split(',').map(Number))
+    }));
+    const { एलईडी_फलम्, खण्ड_फलम्, इनपुट_पिन_फलम् } = परिपथ_जालकम्.मूल्याङ्कनम्({
+      घटकानि,
+      ताराः,
+      पिन_स्थितिः: this._पिन_अवस्था || {}
+    });
+    for (const घ of कैनवास.querySelectorAll('.कैनवास-घटकम्[data-type="wokwi-led"], .कैनवास-घटकम्[data-type="led"]')) {
+      घ.classList.toggle('प्रकाशित', !!एलईडी_फलम्[घ.dataset.id]);
+    }
+    if (खण्ड_फलम्) {
+      for (const घ of कैनवास.querySelectorAll('.कैनवास-घटकम्[data-type="wokwi-7segment"]')) {
+        const मानम् = खण्ड_फलम्[घ.dataset.id] || {};
+        for (const ख of घ.querySelectorAll('[data-seg]')) {
+          ख.classList.toggle('प्रकाशित-खण्ड', !!मानम्[ख.dataset.seg]);
+        }
+      }
+    }
+    if (this._कर्मकरः && इनपुट_पिन_फलम्) {
+      for (const [फलक_परिचयः, पिन_मानम्] of Object.entries(इनपुट_पिन_फलम्)) {
+        for (const [पिन, स्तरः] of Object.entries(पिन_मानम्)) {
+          if (स्तरः === 'HIGH' || स्तरः === 'LOW') {
+            this._कर्मकरः.postMessage({ type: 'SET_PIN', boardId: फलक_परिचयः, pin: पिन, level: स्तरः });
+          }
+        }
+      }
+    }
   }
 }
 
