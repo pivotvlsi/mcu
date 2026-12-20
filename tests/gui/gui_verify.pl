@@ -155,14 +155,27 @@ like($चालकः->execute_script('return document.querySelector(".तार
 ok($चालकः->execute_script('const c = document.querySelector(".घटक-कार्ड"); return c.children.length === 1 && c.children[0].tagName.toLowerCase() === "svg";'), 'GUI-TC-88: Sidebar cards are SVG-only (no text)');
 is(scalar(@{$चालकः->find_elements('#canvas-toolbar > .कैनवास-बटन्', 'css')}), 6, 'GUI-TC-90: Canvas toolbar shows 6 editing buttons (Select + Rotate CW/CCW + Zoom In/Out + Delete)');
 ok($चालकः->execute_script(q{
-  const sv = document.querySelector("#save-ped-btn").getBoundingClientRect();
   const im = document.querySelector("#import-ped-btn").getBoundingClientRect();
+  const sv = document.querySelector("#save-ped-btn").getBoundingClientRect();
+  const cs = document.querySelector("#check-save-btn").getBoundingClientRect();
   const v = document.querySelector("#view-menu-btn").getBoundingClientRect();
   const c = document.querySelector("#create-menu-btn").getBoundingClientRect();
   const s = document.querySelector("#select-btn").getBoundingClientRect();
-  return sv.width > 0 && im.width > 0 && v.width > 0 && c.width > 0 &&
-         sv.left < im.left && im.left < v.left && v.left < c.left && c.left < s.left;
-}), 'GUI-TC-183: Save and Import appear before View, Create, and Select in #canvas-toolbar');
+  return im.width > 0 && sv.width > 0 && cs.width > 0 && v.width > 0 && c.width > 0 &&
+         im.left < sv.left && sv.left < cs.left && cs.left < v.left && v.left < c.left && c.left < s.left;
+}), 'GUI-TC-183: Import, Save, and Check & Save appear in order before View, Create, and Select in #canvas-toolbar');
+
+# GUI-TC-195: Icon-only Check & Save, Save, Import buttons with tooltips & ERC check
+ok($चालकः->execute_script(q{
+  const btns = ["#check-save-btn", "#save-ped-btn", "#import-ped-btn"].map(id => document.querySelector(id));
+  const iconOnly = btns.every(b => b && b.textContent.trim() === "" && b.querySelector("svg") && b.dataset.tooltip && b.title);
+  btns[0].click();
+  const toast = document.querySelector("#erc-toast");
+  const dlg = document.querySelector("#save-ped-dialog");
+  const checkRan = toast && !toast.hidden && /Check & Save:/i.test(toast.textContent) && !dlg.hidden;
+  document.querySelector("#ped-cancel-btn").click();
+  return iconOnly && checkRan && dlg.hidden;
+}), 'GUI-TC-195: Check & Save, Save, and Import are icon-only with tooltips and Check & Save runs ERC check + opens Save dialog');
 
 # GUI-TC-184 & GUI-TC-185: View menu Toolbar (default checked) and Highlight connectivity (default unchecked) checkboxes
 ok($चालकः->execute_script(q{

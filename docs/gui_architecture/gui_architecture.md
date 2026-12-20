@@ -124,8 +124,9 @@ Wokwi's "Add a new part" button opens a **dark overlay modal** with:
 │   └── Tab 3: Debug            (<debug-panel>: CPU registers R0–R31, PC/SP/SREG, GPIO states, breakpoints, event log)
 │
 ├── <canvas-toolbar>             (Sticky canvas editing toolbar — above canvas, below sim-controls)
-│   ├── [💾 Save]        Open Save Circuit (.ped) dialog
-│   ├── [📂 Import]      Open .ped file picker and restore circuit losslessly
+│   ├── [📂]             Import (.ped) — icon-only with tooltip
+│   ├── [💾]             Save (.ped) — icon-only with tooltip
+│   ├── [✓💾]           Check and Save (.ped) — icon-only with tooltip, runs ERC rule check & opens Save dialog
 │   ├── [View ▾]         Dropdown menu (Toolbar ☑, Highlight connectivity ☐, Zoom In, Zoom Out, Reset Zoom 100%)
 │   ├── [Create ▾]       Dropdown menu (Label (L), Wire (W))
 │   ├── [↖ Select]       Exit Wire/Label/Delete mode into Select mode (Esc)
@@ -662,7 +663,7 @@ Wires are drawn as solid black (`#000000`) orthogonal `<polyline>` elements **on
 ### GUI-ADR-023: `.ped` (PivotVLSI Electronic Design) Schematic Format & Save Dialog
 - **Decision**:
   1. **Unique IDs for All Schematic Entities (`_नवीन_परिचयः`)**: Every placed component (`uno1`, `led1`, `btn1`, `vcc1`, `gnd1`), wire (`w1`, `w2`, …), and wire label (`lbl1`, `lbl2`, …) receives a unique persistent `dataset.id`.
-  2. **Toolbar Save Button (`#save-ped-btn`) & Save Dialog (`#save-ped-dialog`)**: Add a **💾 Save** button in `<toolbar>` that opens an English modal dialog prompting for **Name** (default `circuit`), **Author** (optional), and **Description** (optional), with **Cancel** and green **Save** (`#ped-save-confirm-btn`).
+  2. **Icon-Only File Buttons with Tooltips (`#import-ped-btn`, `#save-ped-btn`, `#check-save-btn`)**: Placed in `#canvas-toolbar` in order (**Import** → **Save** → **Check and Save**) before **View ▾** as compact icon-only SVG buttons with hover tooltips (`Import (.ped)`, `Save (.ped)`, `Check and Save (.ped)`). **Check and Save** runs `_परिपथ_परीक्षणम्()` (checking clearance and wire orthogonality), displays a status toast (`#erc-toast`), and opens `#save-ped-dialog` prompting for **Name**, **Author**, and **Description** with **Cancel** and green **Save** (`#ped-save-confirm-btn`).
   3. **`.ped` JSON File Schema (`_ped_निर्माणम्`)**: Serializes `format: "ped"`, `version: "1.0"`, `metadata` (`name`, `author`, `description`, `savedAt`), `canvas` (`width`, `height`, `zoom`), `objects[]` (`id`, `type`, `x`, `y`, `width`, `height`, `rotation`, `properties`), `wires[]` (`id`, `from`, `to`, `points`, `labels[]`), and `solderDots[]`, then downloads `<name>.ped` and updates the toolbar title.
   4. **Import `.ped` (`#import-ped-btn`, `#ped-file-input` with `accept=".ped"`, `_ped_आयातम्`)**: Clicking **📂 Import** opens a `.ped`-filtered file picker, parses the `.ped` JSON, clears the canvas, and reconstructs every object (exact `id`, `x`, `y`, `rotation`, `properties`), wire (exact `id`, `from`/`to`, `points`, `labels[]`), and T-junction solder dot losslessly so exporting → importing → re-exporting produces identical schematic data.
 - **Rationale**: Provides a portable, human-readable, self-contained schematic file format capturing exact canvas coordinates, unique IDs, properties, wires, labels, and junctions.

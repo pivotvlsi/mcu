@@ -155,8 +155,15 @@ class अनुप्रयोगकवचम् extends HTMLElement {
 
           <div class="कैनवास-आवरणम्">
             <div class="कैनवास-उपकरणपट्टी" id="canvas-toolbar">
-              <button class="कैनवास-सूचि-बटन्" id="save-ped-btn" title="Save Circuit (.ped)">💾 Save</button>
-              <button class="कैनवास-सूचि-बटन्" id="import-ped-btn" title="Import Circuit (.ped)">📂 Import</button>
+              <button class="कैनवास-सञ्चिका-बटन्" id="import-ped-btn" title="Import (.ped)" data-tooltip="Import (.ped)" aria-label="Import">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><polyline points="12 11 12 17"/><polyline points="9 14 12 11 15 14"/></svg>
+              </button>
+              <button class="कैनवास-सञ्चिका-बटन्" id="save-ped-btn" title="Save (.ped)" data-tooltip="Save (.ped)" aria-label="Save">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              </button>
+              <button class="कैनवास-सञ्चिका-बटन्" id="check-save-btn" title="Check and Save (.ped)" data-tooltip="Check and Save (.ped)" aria-label="Check and Save">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="9 13 11.5 15.5 16 10.5"/></svg>
+              </button>
               <input type="file" id="ped-file-input" accept=".ped" hidden />
               <div class="निर्माण-सूचि-आवरणम्">
                 <button class="कैनवास-सूचि-बटन्" id="view-menu-btn" title="View Options">View ▾</button>
@@ -291,6 +298,8 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           <span class="स्थिति-विभाजकः">│</span>
           <span class="स्थिति-खण्डः" id="firmware-info">No firmware</span>
         </footer>
+
+        <div class="सूचना-पट्टिका" id="erc-toast" role="status" hidden></div>
 
         <div class="सन्दर्भ-सूचि" id="context-menu" role="menu" hidden>
           <button class="सन्दर्भ-विकल्पः" id="ctx-details-btn" role="menuitem">Details (Q)</button>
@@ -627,6 +636,57 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         background: #E3F2FD;
         border-color: var(--accent-blue);
         color: #1565C0;
+      }
+      .कैनवास-सञ्चिका-बटन् {
+        position: relative;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid #d0d0d0;
+        border-radius: 4px;
+        background: #ffffff;
+        color: #212121;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .कैनवास-सञ्चिका-बटन्:hover {
+        background: #E3F2FD;
+        border-color: var(--accent-blue);
+        color: #1565C0;
+      }
+      .कैनवास-सञ्चिका-बटन्[data-tooltip]:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 6px;
+        background: #212121;
+        color: #FFFFFF;
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        white-space: nowrap;
+        z-index: 1200;
+        pointer-events: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      }
+      .सूचना-पट्टिका {
+        position: fixed;
+        top: 56px;
+        right: 16px;
+        z-index: 1200;
+        background: #2E7D32;
+        color: #FFFFFF;
+        padding: 8px 14px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      }
+      .सूचना-पट्टिका.चेतावनी {
+        background: #F57C00;
       }
       .निर्माण-सूचि {
         position: absolute;
@@ -1792,12 +1852,28 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       });
     }
 
-    // Save (.ped) button & dialog (GUI-ADR-023)
+    // Check and Save + Save (.ped) buttons & dialog (GUI-ADR-023)
+    const जाँच_संग्रह_बटन् = this.querySelector('#check-save-btn');
     const संग्रह_बटन् = this.querySelector('#save-ped-btn');
     const संग्रह_संवाद = this.querySelector('#save-ped-dialog');
     const नाम_ped = this.querySelector('#ped-name-input');
     const लेखक_ped = this.querySelector('#ped-author-input');
     const विवरण_ped = this.querySelector('#ped-desc-input');
+    if (जाँच_संग्रह_बटन् && संग्रह_संवाद) {
+      जाँच_संग्रह_बटन्.addEventListener('click', () => {
+        const परिणामः = this._परिपथ_परीक्षणम्();
+        const सूचना = this.querySelector('#erc-toast');
+        if (सूचना) {
+          सूचना.textContent = परिणामः.सन्देशः;
+          सूचना.classList.toggle('चेतावनी', परिणामः.त्रुटयः > 0);
+          सूचना.hidden = false;
+          clearTimeout(this._सूचना_समय);
+          this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, 4000);
+        }
+        संग्रह_संवाद.hidden = false;
+        if (नाम_ped) { नाम_ped.focus(); नाम_ped.select(); }
+      });
+    }
     if (संग्रह_बटन् && संग्रह_संवाद) {
       संग्रह_बटन्.addEventListener('click', () => {
         संग्रह_संवाद.hidden = false;
@@ -1948,6 +2024,32 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     }
     this._सोल्डर_अद्यतन(तारपरत);
     return true;
+  }
+
+  _परिपथ_परीक्षणम्() {
+    const कैनवास = this.querySelector('#circuit-canvas');
+    const तारपरत = this.querySelector('#wire-layer');
+    let त्रुटयः = 0;
+    const घटकानि = [...कैनवास.querySelectorAll('.कैनवास-घटकम्')];
+    for (let i = 0; i < घटकानि.length; i++) {
+      for (let j = i + 1; j < घटकानि.length; j++) {
+        const अ = this._घटक_सीमा(घटकानि[i]), ब = this._घटक_सीमा(घटकानि[j]);
+        if (अ.x < ब.x + ब.w + 50 && अ.x + अ.w + 50 > ब.x && अ.y < ब.y + ब.h + 50 && अ.y + अ.h + 50 > ब.y) त्रुटयः++;
+      }
+    }
+    const ताराः = [...तारपरत.querySelectorAll('polyline:not(.तार-पूर्वावलोकन)')];
+    for (const र of ताराः) {
+      const बि = (र.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).map(p => p.split(',').map(Number));
+      for (let k = 1; k < बि.length; k++) {
+        if (Math.abs(बि[k][0] - बि[k - 1][0]) > 1 && Math.abs(बि[k][1] - बि[k - 1][1]) > 1) त्रुटयः++;
+      }
+    }
+    return {
+      त्रुटयः,
+      सन्देशः: त्रुटयः === 0
+        ? `Check & Save: 0 errors (${घटकानि.length} objects, ${ताराः.length} wires)`
+        : `Check & Save: ${त्रुटयः} rule issue(s) found`
+    };
   }
 
   _नवीन_परिचयः(प्रकारः) {
