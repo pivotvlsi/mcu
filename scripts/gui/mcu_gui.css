@@ -62,3 +62,42 @@ html, body {
   overflow-y: auto;
   overflow-x: hidden;
 }
+
+/* Simulator Embedded C line gutter & breakpoints (GUI-ADR-028) */
+.संहिता-पङ्क्ति-दृश्यम् {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre;
+}
+.संहिता-पङ्क्तिः {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.संहिता-पङ्क्तिः.विराम-सक्रिय {
+  background: rgba(211, 47, 47, 0.12);
+}
+.पङ्क्ति-संख्या {
+  min-width: 34px;
+  text-align: right;
+  color: #78909C;
+  cursor: pointer;
+  user-select: none;
+  padding-right: 6px;
+  border-right: 1px solid #CFD8DC;
+}
+.पङ्क्ति-संख्या:hover {
+  color: #D32F2F;
+  font-weight: 700;
+}
+.संहिता-पङ्क्तिः.विराम-सक्रिय .पङ्क्ति-संख्या::before {
+  content: '● ';
+  color: #D32F2F;
+}
+.पङ्क्ति-पाठः {
+  flex: 1;
+  white-space: pre;
+}

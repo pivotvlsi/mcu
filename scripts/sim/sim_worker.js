@@ -61,6 +61,19 @@ export class सिमुलेशन_कर्मकरः {
     const स्थितिः = this._फलकानि.get(फलक_परिचयः);
     if (!स्थितिः) return;
     const सी = स्थितिः.सीपीयू;
+    const निगरानी_फलम् = (स्थितिः.निगरानी_सूचिः || []).map((व) => {
+      const पता = व.addr & 0xFFFF;
+      const निम्न = सी.data[पता] ?? 0;
+      const उच्च = सी.data[पता + 1] ?? 0;
+      let मानम् = निम्न;
+      if (व.dataType === 'uint16') मानम् = (उच्च << 8) | निम्न;
+      else if (व.dataType === 'int8') मानम् = निम्न > 127 ? निम्न - 256 : निम्न;
+      else if (व.dataType === 'int16') {
+        const अचिह्न16 = (उच्च << 8) | निम्न;
+        मानम् = अचिह्न16 > 32767 ? अचिह्न16 - 65536 : अचिह्न16;
+      }
+      return { name: व.name, addr: पता, dataType: व.dataType, value: मानम् };
+    });
     this._प्रेषकः({
       type: 'STATE_UPDATE',
       boardId: फलक_परिचयः,
@@ -69,7 +82,8 @@ export class सिमुलेशन_कर्मकरः {
       sreg: सी.SREG,
       cycles: सी.cycles,
       regs: Array.from(सी.data.slice(0, 32)),
-      pins: { ...स्थितिः.पिन_स्थितिः }
+      pins: { ...स्थितिः.पिन_स्थितिः },
+      watches: निगरानी_फलम्
     });
   }
 
@@ -90,6 +104,7 @@ export class सिमुलेशन_कर्मकरः {
       क्रम_सञ्चारः.onByteTransmit = (बाइटः) => {
         this._प्रेषकः({ type: 'SERIAL_OUT', boardId, char: String.fromCharCode(बाइटः) });
       };
+      const पूर्व_निगरानी = this._फलकानि.get(boardId)?.निगरानी_सूचिः || [];
       const स्थितिः = {
         हेक्स_पाठः: सन्देशः.hexText,
         सीपीयू,
@@ -99,7 +114,8 @@ export class सिमुलेशन_कर्मकरः {
         कालगणक0,
         क्रम_सञ्चारः,
         पिन_स्थितिः: {},
-        विरामबिन्दवः: new Set()
+        विरामबिन्दवः: new Set(),
+        निगरानी_सूचिः: [...पूर्व_निगरानी]
       };
       this._फलकानि.set(boardId, स्थितिः);
       पोर्टB.addListener(() => this._पिन_अद्यतनम्(boardId, पोर्टB, पिन_नाम_B));
@@ -141,6 +157,23 @@ export class सिमुलेशन_कर्मकरः {
       if (स्थितिः) {
         if (सन्देशः.enabled) स्थितिः.विरामबिन्दवः.add(सन्देशः.pc);
         else स्थितिः.विरामबिन्दवः.delete(सन्देशः.pc);
+      }
+    } else if (type === 'ADD_WATCH') {
+      const लक्ष्यः = boardId || this._फलकानि.keys().next().value;
+      const स्थितिः = this._फलकानि.get(लक्ष्यः);
+      if (स्थितिः && typeof सन्देशः.addr === 'number' && सन्देशः.addr >= 0) {
+        const नाम = (सन्देशः.name || `mem_0x${सन्देशः.addr.toString(16)}`).trim();
+        const प्रकारः = सन्देशः.dataType || 'uint8';
+        स्थितिः.निगरानी_सूचिः = स्थितिः.निगरानी_सूचिः.filter(व => व.name !== नाम && व.addr !== सन्देशः.addr);
+        स्थितिः.निगरानी_सूचिः.push({ name: नाम, addr: सन्देशः.addr, dataType: प्रकारः });
+        this._स्थिति_प्रेषणम्(लक्ष्यः);
+      }
+    } else if (type === 'CLEAR_WATCH') {
+      const लक्ष्यः = boardId || this._फलकानि.keys().next().value;
+      const स्थितिः = this._फलकानि.get(लक्ष्यः);
+      if (स्थितिः) {
+        स्थितिः.निगरानी_सूचिः = [];
+        this._स्थिति_प्रेषणम्(लक्ष्यः);
       }
     } else if (type === 'SET_PIN') {
       const स्थितिः = this._फलकानि.get(boardId);

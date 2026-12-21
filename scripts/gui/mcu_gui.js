@@ -32,7 +32,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         <div class="कार्यक्षेत्र-पटलम्" role="tablist" aria-label="Workspace tabs">
           <button class="पटल-बटन् सक्रिय-पटलम्" role="tab" aria-selected="true" data-tab="circuit">Circuit</button>
           <button class="पटल-बटन्" role="tab" aria-selected="false" data-tab="firmware">Firmware</button>
-          <button class="पटल-बटन्" role="tab" aria-selected="false" data-tab="debug">Debug</button>
+          <button class="पटल-बटन्" role="tab" aria-selected="false" data-tab="debug">Simulator</button>
         </div>
 
         <main class="मुख्य-क्षेत्रम्" id="circuit-tab-panel">
@@ -153,6 +153,9 @@ class अनुप्रयोगकवचम् extends HTMLElement {
 
           <div class="कैनवास-आवरणम्">
             <div class="कैनवास-उपकरणपट्टी" id="canvas-toolbar">
+              <button class="कैनवास-सञ्चिका-बटन्" id="new-ped-btn" title="New / Clear Workspace" data-tooltip="New / Clear" aria-label="New / Clear">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </button>
               <button class="कैनवास-सञ्चिका-बटन्" id="import-ped-btn" title="Import (.ped)" data-tooltip="Import (.ped)" aria-label="Import">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><polyline points="12 11 12 17"/><polyline points="9 14 12 11 15 14"/></svg>
               </button>
@@ -179,6 +182,14 @@ class अनुप्रयोगकवचम् extends HTMLElement {
                 <div class="निर्माण-सूचि" id="create-menu" role="menu" hidden>
                   <button class="सन्दर्भ-विकल्पः" id="create-label-btn" role="menuitem"><strong>A</strong> &nbsp;Label (L)</button>
                   <button class="सन्दर्भ-विकल्पः" id="create-wire-btn" role="menuitem">Wire (W)</button>
+                </div>
+              </div>
+              <div class="निर्माण-सूचि-आवरणम्">
+                <button class="कैनवास-सूचि-बटन्" id="examples-menu-btn" title="Load Built-in Examples">Examples ▾</button>
+                <div class="निर्माण-सूचि" id="examples-menu" role="menu" hidden>
+                  <button class="सन्दर्भ-विकल्पः" id="example-led-blink-btn" role="menuitem">LED Blink (D13)</button>
+                  <button class="सन्दर्भ-विकल्पः" id="example-button-led-btn" role="menuitem">Push Button → LED (D2 → D13)</button>
+                  <button class="सन्दर्भ-विकल्पः" id="example-seg8-counter-btn" role="menuitem">8-Segment Counter (0–9)</button>
                 </div>
               </div>
               <button class="कैनवास-बटन् सक्रिय-चयनम्" id="select-btn" title="Select Mode (Esc)">
@@ -216,8 +227,8 @@ class अनुप्रयोगकवचम् extends HTMLElement {
                   <option value="uno1">uno1</option>
                 </select>
               </label>
-              <button class="छोटा-बटन् hex-upload-btn" type="button" title="Upload Firmware (.asm or .hex)">📁 Upload .asm / .hex</button>
-              <input type="file" class="hex-file-input" accept=".asm,.hex" hidden />
+              <button class="छोटा-बटन् hex-upload-btn" type="button" title="Upload Firmware (.c, .asm, or .hex)">📁 Upload .c / .asm / .hex</button>
+              <input type="file" class="hex-file-input" accept=".c,.asm,.hex" hidden />
               <button class="छोटा-बटन्" id="convert-hex-btn" type="button">Convert to HEX</button>
               <button class="छोटा-बटन्" id="firmware-apply-btn" type="button">Load into Simulator</button>
             </div>
@@ -246,23 +257,26 @@ class अनुप्रयोगकवचम् extends HTMLElement {
 
         <section class="दोषनिवारण-पटलम्" id="debug-tab-panel" hidden>
           <div class="सम्पादक-शीर्षम्">
-            <span>Debug Window</span>
+            <span>Simulator</span>
             <div class="नियन्त्रण-पट्टी दोषनिवारण-नियन्त्रणम्">
               <button class="नियन्त्रण-बटन् आरम्भ-बटन्" title="Start Simulation" aria-label="Start Simulation" disabled>
                 ▶ Start
               </button>
-              <button class="नियन्त्रण-बटन् विराम-बटन्" title="Stop Simulation" aria-label="Stop Simulation" disabled hidden>
+              <button class="नियन्त्रण-बटन् विराम-बटन्" title="Pause Simulation" aria-label="Pause Simulation" disabled>
+                ⏸ Pause
+              </button>
+              <button class="नियन्त्रण-बटन् रोक-बटन्" title="Stop Simulation" aria-label="Stop Simulation" disabled>
                 ⏹ Stop
               </button>
               <button class="नियन्त्रण-बटन् एकपद-बटन्" title="Single Step" aria-label="Single Step" disabled>
                 ↷ Step
               </button>
-              <button class="नियन्त्रण-बटन् पुनःस्थापन-बटन्" title="Reset Simulation" aria-label="Reset Simulation">
+              <button class="नियन्त्रण-बटन् पुनःस्थापन-बटन्" title="Reset Simulation" aria-label="Reset Simulation" disabled>
                 ↺ Reset
               </button>
               <div class="गति-नियन्त्रणम्">
                 <label for="speed-select">Speed:</label>
-                <select id="speed-select" class="गति-चयनम्">
+                <select id="speed-select" class="गति-चयनम्" disabled>
                   <option value="0.5">0.5x</option>
                   <option value="1" selected>1x</option>
                   <option value="2">2x</option>
@@ -276,26 +290,47 @@ class अनुप्रयोगकवचम् extends HTMLElement {
               </select>
             </label>
           </div>
-          <div class="दोषनिवारण-खण्डः">
-            <h3>CPU Registers (ATmega328P)</h3>
-            <pre id="debug-registers" class="दोषनिवारण-पाठः">PC: 0x0000  SP: 0x08FF  SREG: 0x00 (I:0 T:0 H:0 S:0 V:0 N:0 Z:0 C:0)</pre>
-          </div>
-          <div class="दोषनिवारण-खण्डः">
-            <h3>GPIO Pin States</h3>
-            <pre id="debug-gpio" class="दोषनिवारण-पाठः">D13: LOW (INPUT) | D2: HIGH (INPUT_PULLUP)</pre>
-          </div>
-          <div class="दोषनिवारण-खण्डः">
-            <h3>Breakpoints (Flash PC)</h3>
-            <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
-              <input type="text" id="bp-pc-input" placeholder="0x0002" value="0x0002" style="width:110px;padding:4px 8px;font-family:var(--font-mono);border:1px solid var(--panel-border);border-radius:4px;" />
-              <button class="छोटा-बटन्" id="bp-add-btn" type="button">Add Breakpoint</button>
-              <button class="छोटा-बटन्" id="bp-clear-btn" type="button">Clear</button>
+          <div class="दोषनिवारण-त्रिपट्टिका">
+            <div class="दोषनिवारण-संहिता-पट्टिका">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <h3 style="margin:0;">Embedded C Code (main.c)</h3>
+                <button class="छोटा-बटन्" id="sim-edit-firmware-btn" type="button" title="Edit code in Firmware tab">Edit in Firmware</button>
+              </div>
+              <div id="debug-script-view" class="दोषनिवारण-पाठः संहिता-पङ्क्ति-दृश्यम्" style="flex:1;min-height:240px;overflow:auto;"></div>
             </div>
-            <pre id="bp-list" class="दोषनिवारण-पाठः">No breakpoints set.</pre>
-          </div>
-          <div class="दोषनिवारण-खण्डः">
-            <h3>Execution &amp; Event Log</h3>
-            <pre id="debug-log" class="दोषनिवारण-पाठः">Simulator ready. Load firmware and press Start or Step.</pre>
+            <div class="दोषनिवारण-परिपथ-पट्टिका">
+              <h3>Circuit (Live)</h3>
+              <div id="debug-circuit-host" class="दोषनिवारण-परिपथ-आधारः"></div>
+            </div>
+            <div class="दोषनिवारण-विवरण-पट्टिका">
+              <div class="दोषनिवारण-खण्डः">
+                <h3>Watch Variables</h3>
+                <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+                  <select id="watch-var-dropdown" class="नवपङ्क्ति-चयनम्" aria-label="Select variable to watch" style="flex:1;">
+                    <option value="">-- Select variable --</option>
+                  </select>
+                  <button class="छोटा-बटन्" id="watch-clear-btn" type="button">Clear</button>
+                </div>
+                <pre id="watch-list" class="दोषनिवारण-पाठः" style="max-height:110px;overflow-y:auto;">Select a variable from the dropdown to watch.</pre>
+              </div>
+              <div class="दोषनिवारण-खण्डः">
+                <h3>GPIO Pin States (D0–D13)</h3>
+                <pre id="debug-gpio" class="दोषनिवारण-पाठः" style="max-height:140px;overflow-y:auto;">D0: LOW
+D1: LOW
+D2: LOW
+D3: LOW
+D4: LOW
+D5: LOW
+D6: LOW
+D7: LOW
+D8: LOW
+D9: LOW
+D10: LOW
+D11: LOW
+D12: LOW
+D13: LOW</pre>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -748,16 +783,18 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       }
       .सूचना-पट्टिका {
         position: fixed;
-        top: 56px;
-        right: 16px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
         z-index: 1200;
         background: #2E7D32;
         color: #FFFFFF;
-        padding: 8px 14px;
-        border-radius: 4px;
-        font-size: 12px;
-        font-weight: 500;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        padding: 12px 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+        text-align: center;
       }
       .सूचना-पट्टिका.चेतावनी {
         background: #F57C00;
@@ -794,6 +831,42 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         border-bottom: none;
         background: transparent;
         padding: 0;
+      }
+      .दोषनिवारण-त्रिपट्टिका {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr 1.2fr;
+        gap: 12px;
+        flex: 1;
+        min-height: calc(100vh - 140px);
+        overflow: hidden;
+      }
+      .दोषनिवारण-संहिता-पट्टिका,
+      .दोषनिवारण-परिपथ-पट्टिका,
+      .दोषनिवारण-विवरण-पट्टिका {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        min-height: 0;
+        overflow: auto;
+        border: 1px solid var(--panel-border);
+        border-radius: 4px;
+        padding: 8px;
+        background: #FFFFFF;
+      }
+      .दोषनिवारण-संहिता-पट्टिका h3,
+      .दोषनिवारण-परिपथ-पट्टिका h3 {
+        margin: 0;
+        font-size: 13px;
+        color: #1565C0;
+      }
+      .दोषनिवारण-परिपथ-आधारः {
+        flex: 1;
+        display: flex;
+        min-height: 360px;
+        overflow: hidden;
+        border: 1px solid #E0E0E0;
+        border-radius: 4px;
       }
       .स्थल-पादपट्टिका {
         background: #1B1F2A;
@@ -1350,18 +1423,72 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         for (const [नाम, पैनल] of Object.entries(पटल_मानचित्रम्)) {
           if (पैनल) पैनल.hidden = नाम !== लक्ष्य;
         }
+        // 3-pane Debug view: host live Circuit canvas & synced Script inside Debug tab
+        const कैनवास_आवरण = this.querySelector('.कैनवास-आवरणम्');
+        const दोष_परिपथ = this.querySelector('#debug-circuit-host');
+        const मुख्य_परिपथ = this.querySelector('#circuit-tab-panel');
+        if (लक्ष्य === 'debug') {
+          if (कैनवास_आवरण && दोष_परिपथ && कैनवास_आवरण.parentElement !== दोष_परिपथ) {
+            दोष_परिपथ.appendChild(कैनवास_आवरण);
+          }
+          const उपकरणपट्टी = this.querySelector('#canvas-toolbar');
+          if (उपकरणपट्टी) { उपकरणपट्टी.hidden = true; उपकरणपट्टी.style.display = 'none'; }
+          const जाँच_बटन् = this.querySelector('#check-save-btn');
+          if (जाँच_बटन्) जाँच_बटन्.hidden = true;
+          this._संहिता_दृश्य_अद्यतनम्();
+        } else if (लक्ष्य === 'circuit') {
+          if (कैनवास_आवरण && मुख्य_परिपथ && कैनवास_आवरण.parentElement !== मुख्य_परिपथ) {
+            मुख्य_परिपथ.appendChild(कैनवास_आवरण);
+          }
+          const उपकरणपट्टी = this.querySelector('#canvas-toolbar');
+          if (उपकरणपट्टी) { उपकरणपट्टी.hidden = false; उपकरणपट्टी.style.display = ''; }
+          const जाँच_बटन् = this.querySelector('#check-save-btn');
+          if (जाँच_बटन्) जाँच_बटन्.hidden = false;
+        }
         window.scrollTo(0, 0);
       });
     });
+
+    // Redirect from Simulator Embedded C pane to Firmware tab for editing (GUI-ADR-028)
+    const फर्मवेयर_सम्पादन_बटन् = this.querySelector('#sim-edit-firmware-btn');
+    const फर्मवेयर_गच्छ = () => {
+      const फर्मवेयर_पटल_बटन् = this.querySelector('.पटल-बटन्[data-tab="firmware"]');
+      if (फर्मवेयर_पटल_बटन्) फर्मवेयर_पटल_बटन्.click();
+      const संहिता_क्षेत्र = this.querySelector('#c-code-editor');
+      if (संहिता_क्षेत्र) संहिता_क्षेत्र.focus();
+    };
+    if (फर्मवेयर_सम्पादन_बटन्) फर्मवेयर_सम्पादन_बटन्.addEventListener('click', फर्मवेयर_गच्छ);
+    const संहिता_दृश्य_क्षेत्रम् = this.querySelector('#debug-script-view');
+    if (संहिता_दृश्य_क्षेत्रम्) {
+      संहिता_दृश्य_क्षेत्रम्.addEventListener('click', (घटना) => {
+        const गटर = घटना.target.closest('.पङ्क्ति-संख्या');
+        if (!गटर) return;
+        const पङ्क्तिः = Number(गटर.parentElement?.dataset?.line);
+        if (!पङ्क्तिः) return;
+        if (!this._पङ्क्ति_विरामबिन्दवः) this._पङ्क्ति_विरामबिन्दवः = new Set();
+        if (this._पङ्क्ति_विरामबिन्दवः.has(पङ्क्तिः)) this._पङ्क्ति_विरामबिन्दवः.delete(पङ्क्तिः);
+        else this._पङ्क्ति_विरामबिन्दवः.add(पङ्क्तिः);
+        गटर.parentElement.classList.toggle('विराम-सक्रिय', this._पङ्क्ति_विरामबिन्दवः.has(पङ्क्तिः));
+        if (this._विराम_अद्यतनम्) this._विराम_अद्यतनम्();
+      });
+      संहिता_दृश्य_क्षेत्रम्.addEventListener('dblclick', (घटना) => {
+        if (घटना.target.closest('.पङ्क्ति-संख्या')) return;
+        फर्मवेयर_गच्छ();
+      });
+    }
 
     // Embedded C -> Intel HEX conversion & Load into Simulator
     const परिवर्तन_बटन् = this.querySelector('#convert-hex-btn');
     const स्थापन_बटन् = this.querySelector('#firmware-apply-btn');
     const संहिता_क्षेत्रम् = this.querySelector('#c-code-editor');
     const षोडशाङ्क_क्षेत्रम् = this.querySelector('#hex-viewer-output');
+    if (संहिता_क्षेत्रम्) {
+      संहिता_क्षेत्रम्.addEventListener('input', () => this._परिवर्तन_अङ्कनम्());
+    }
     if (परिवर्तन_बटन् && संहिता_क्षेत्रम् && षोडशाङ्क_क्षेत्रम्) {
       परिवर्तन_बटन्.addEventListener('click', () => {
         षोडशाङ्क_क्षेत्रम्.value = this._षोडशाङ्क_परिवर्तनम्(संहिता_क्षेत्रम्.value || '');
+        this._परिवर्तन_अङ्कनम्();
       });
     }
 
@@ -1396,7 +1523,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       }
     };
     if (असम्_हेक्स_सम्पादकः) {
-      असम्_हेक्स_सम्पादकः.addEventListener('input', रङ्ग_अद्यतनम्);
+      असम्_हेक्स_सम्पादकः.addEventListener('input', () => { रङ्ग_अद्यतनम्(); this._परिवर्तन_अङ्कनम्(); });
       असम्_हेक्स_सम्पादकः.addEventListener('scroll', () => {
         if (असम्_हेक्स_रङ्गः) {
           असम्_हेक्स_रङ्गः.scrollTop = असम्_हेक्स_सम्पादकः.scrollTop;
@@ -1412,18 +1539,27 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         if (!षोडशाङ्कः) return;
         const सूचना = this.querySelector('#firmware-info');
         if (सूचना) सूचना.textContent = `main.hex (${षोडशाङ्कः.length} bytes)`;
-        const आरम्भ = this.querySelector('.आरम्भ-बटन्');
-        const एकपद = this.querySelector('.एकपद-बटन्');
-        if (आरम्भ) आरम्भ.disabled = false;
-        if (एकपद) एकपद.disabled = false;
         const अभिलेखः = this.querySelector('#debug-log');
         if (अभिलेखः) अभिलेखः.textContent += `\nLoaded main.hex (${षोडशाङ्कः.length} bytes) into simulator.`;
+        this._परिवर्तन_अङ्कनम्();
         this._हेक्स_भारणम्(षोडशाङ्कः);
       });
     }
 
     // Initialize Web Worker simulator & control buttons (SIM-ADR-002, 004, 006)
     this._सिमुलेशन_आरम्भः();
+
+    // Restore last saved .ped across Live Server / page reloads
+    try {
+      const संचित = sessionStorage.getItem('mcu_gui_last_ped');
+      if (संचित) {
+        this._ped_आयातम्(JSON.parse(संचित));
+        if (sessionStorage.getItem('mcu_gui_last_checked') === '1') {
+          this._जाँच_पूर्णम् = true;
+          this._सिमुलेटर_नियन्त्रण_अद्यतनम्();
+        }
+      }
+    } catch (_) {}
 
     // Upload firmware
     const uploadBtn = this.querySelector('.hex-upload-btn');
@@ -1432,27 +1568,31 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     fileInput.addEventListener('change', async (घटना) => {
       const सञ्चिका = घटना.target.files[0];
       if (!सञ्चिका) return;
+      const cअस्ति = सञ्चिका.name.toLowerCase().endsWith('.c');
       const asmअस्ति = सञ्चिका.name.toLowerCase().endsWith('.asm');
       const hexअस्ति = सञ्चिका.name.toLowerCase().endsWith('.hex');
-      if (!asmअस्ति && !hexअस्ति) {
-        alert('Only .asm and .hex files are supported');
+      if (!cअस्ति && !asmअस्ति && !hexअस्ति) {
+        alert('Only .c, .asm, and .hex files are supported');
         return;
       }
       const पाठः = await सञ्चिका.text();
-      if (असम्_हेक्स_चयनम्) असम्_हेक्स_चयनम्.value = asmअस्ति ? 'asm' : 'hex';
-      if (असम्_हेक्स_सम्पादकः) {
-        असम्_हेक्स_सम्पादकः.value = पाठः;
-        रङ्ग_अद्यतनम्();
+      if (cअस्ति) {
+        if (संहिता_क्षेत्रम्) संहिता_क्षेत्रम्.value = पाठः;
+      } else {
+        if (असम्_हेक्स_चयनम्) असम्_हेक्स_चयनम्.value = asmअस्ति ? 'asm' : 'hex';
+        if (असम्_हेक्स_सम्पादकः) {
+          असम्_हेक्स_सम्पादकः.value = पाठः;
+          रङ्ग_अद्यतनम्();
+        }
       }
       const सूचना = this.querySelector('#firmware-info');
       if (सूचना) सूचना.textContent = `${सञ्चिका.name} (${पाठः.length} bytes)`;
       if (hexअस्ति) {
         if (षोडशाङ्क_क्षेत्रम्) षोडशाङ्क_क्षेत्रम्.value = पाठः;
-        const आरम्भ = this.querySelector('.आरम्भ-बटन्');
-        const एकपद = this.querySelector('.एकपद-बटन्');
-        if (आरम्भ) आरम्भ.disabled = false;
-        if (एकपद) एकपद.disabled = false;
+        this._परिवर्तन_अङ्कनम्();
         this._हेक्स_भारणम्(पाठः);
+      } else {
+        this._परिवर्तन_अङ्कनम्();
       }
       this.dispatchEvent(new CustomEvent('firmware-selected', {
         detail: { सञ्चिका },
@@ -1752,6 +1892,8 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         if (निसूचि) निसूचि.hidden = true;
         const दसूचि = this.querySelector('#view-menu');
         if (दसूचि) दसूचि.hidden = true;
+        const उसूचि = this.querySelector('#examples-menu');
+        if (उसूचि) उसूचि.hidden = true;
         this._तारमोडबन्द(कैनवास);
         this._हटाओमोडबन्द(कैनवास);
       }
@@ -2059,17 +2201,20 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       });
     }
 
-    // View & Create menus + Wire Label dialog (GUI-ADR-022)
+    // View, Create & Examples menus + Wire Label dialog (GUI-ADR-022)
     const दृश्य_बटन् = this.querySelector('#view-menu-btn');
     const दृश्य_सूचि = this.querySelector('#view-menu');
     const निर्माण_बटन् = this.querySelector('#create-menu-btn');
     const निर्माण_सूचि = this.querySelector('#create-menu');
+    const उदाहरण_बटन् = this.querySelector('#examples-menu-btn');
+    const उदाहरण_सूचि = this.querySelector('#examples-menu');
     const नाम_संवाद = this.querySelector('#label-dialog');
     const नाम_निवेश = this.querySelector('#label-name-input');
     if (दृश्य_बटन् && दृश्य_सूचि) {
       दृश्य_बटन्.addEventListener('click', (घटना) => {
         घटना.stopPropagation();
         if (निर्माण_सूचि) निर्माण_सूचि.hidden = true;
+        if (उदाहरण_सूचि) उदाहरण_सूचि.hidden = true;
         दृश्य_सूचि.hidden = !दृश्य_सूचि.hidden;
       });
       document.addEventListener('click', (घटना) => {
@@ -2108,6 +2253,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       निर्माण_बटन्.addEventListener('click', (घटना) => {
         घटना.stopPropagation();
         if (दृश्य_सूचि) दृश्य_सूचि.hidden = true;
+        if (उदाहरण_सूचि) उदाहरण_सूचि.hidden = true;
         निर्माण_सूचि.hidden = !निर्माण_सूचि.hidden;
       });
       document.addEventListener('click', (घटना) => {
@@ -2115,6 +2261,33 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           निर्माण_सूचि.hidden = true;
         }
       });
+    }
+    if (उदाहरण_बटन् && उदाहरण_सूचि) {
+      उदाहरण_बटन्.addEventListener('click', (घटना) => {
+        घटना.stopPropagation();
+        if (दृश्य_सूचि) दृश्य_सूचि.hidden = true;
+        if (निर्माण_सूचि) निर्माण_सूचि.hidden = true;
+        उदाहरण_सूचि.hidden = !उदाहरण_सूचि.hidden;
+      });
+      document.addEventListener('click', (घटना) => {
+        if (!उदाहरण_सूचि.hidden && !उदाहरण_सूचि.contains(घटना.target) && घटना.target !== उदाहरण_बटन्) {
+          उदाहरण_सूचि.hidden = true;
+        }
+      });
+      const उदाहरण_बटन्_सूचि = [
+        ['#example-led-blink-btn', 'led_blink'],
+        ['#example-button-led-btn', 'button_led'],
+        ['#example-seg8-counter-btn', 'seg8_counter']
+      ];
+      for (const [चयनकः, उदाहरण_नाम] of उदाहरण_बटन्_सूचि) {
+        const बटन् = this.querySelector(चयनकः);
+        if (बटन्) {
+          बटन्.addEventListener('click', () => {
+            उदाहरण_सूचि.hidden = true;
+            this._उदाहरण_भारणम्(उदाहरण_नाम);
+          });
+        }
+      }
     }
     this.querySelector('#create-label-btn').addEventListener('click', (घटना) => {
       घटना.stopPropagation();
@@ -2154,6 +2327,47 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       });
     }
 
+    // New / Clear Workspace button
+    const नवीन_बटन् = this.querySelector('#new-ped-btn');
+    if (नवीन_बटन्) {
+      नवीन_बटन्.addEventListener('click', () => {
+        कैनवास.querySelectorAll('.कैनवास-घटकम्').forEach(घ => घ.remove());
+        तारपरत.innerHTML = '';
+        this._सम्बन्धाः = [];
+        this._तारस्रोत = null;
+        this._तारबिन्दवः = [];
+        this._सक्रिय_रेखा = null;
+        this._सञ्चिका_हस्तकः = null;
+        this._अन्तिम_ped = null;
+        this._अन्तिम_सञ्चिका_नाम = null;
+        this._जाँच_पूर्णम् = false;
+        this._फर्मवेयर_भारितम् = false;
+        this._पिन_अवस्था = {};
+        try {
+          sessionStorage.removeItem('mcu_gui_last_ped');
+          sessionStorage.removeItem('mcu_gui_last_checked');
+        } catch (_) {}
+        if (!कैनवास.querySelector('.स्थानधारक-सन्देशः')) {
+          const पा = document.createElement('p');
+          पा.className = 'स्थानधारक-सन्देशः';
+          पा.textContent = 'Drag components here to build a circuit';
+          कैनवास.appendChild(पा);
+        }
+        const शीर्षनाम = this.querySelector('.योजना-नाम');
+        if (शीर्षनाम) शीर्षनाम.textContent = 'Arduino Simulator';
+        const cEd = this.querySelector('#c-code-editor');
+        const aEd = this.querySelector('#asm-hex-editor');
+        const hEd = this.querySelector('#hex-viewer-output');
+        if (cEd) cEd.value = '';
+        if (aEd) { aEd.value = ''; aEd.dispatchEvent(new Event('input')); }
+        if (hEd) hEd.value = '';
+        const सूचना = this.querySelector('#firmware-info');
+        if (सूचना) सूचना.textContent = 'No firmware loaded';
+        this._संहिता_दृश्य_अद्यतनम्();
+        this._सिमुलेटर_नियन्त्रण_अद्यतनम्();
+      });
+    }
+
     // Check and Save + Save (.ped) buttons & dialog (GUI-ADR-023)
     const जाँच_संग्रह_बटन् = this.querySelector('#check-save-btn');
     const संग्रह_बटन् = this.querySelector('#save-ped-btn');
@@ -2161,48 +2375,123 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     const नाम_ped = this.querySelector('#ped-name-input');
     const लेखक_ped = this.querySelector('#ped-author-input');
     const विवरण_ped = this.querySelector('#ped-desc-input');
+    const समान_सञ्चिका_लेखनम् = async (दत्तः) => {
+      if (!this._सञ्चिका_हस्तकः) return false;
+      try {
+        if (typeof this._सञ्चिका_हस्तकः.queryPermission === 'function') {
+          let अनुमतिः = await this._सञ्चिका_हस्तकः.queryPermission({ mode: 'readwrite' });
+          if (अनुमतिः !== 'granted' && typeof this._सञ्चिका_हस्तकः.requestPermission === 'function') {
+            अनुमतिः = await this._सञ्चिका_हस्तकः.requestPermission({ mode: 'readwrite' });
+          }
+          if (अनुमतिः !== 'granted') return false;
+        }
+        const लेखकः = await this._सञ्चिका_हस्तकः.createWritable({ keepExistingData: false });
+        await लेखकः.write(JSON.stringify(दत्तः, null, 2));
+        await लेखकः.close();
+        return true;
+      } catch (त्रुटिः) {
+        const अभिलेखः = this.querySelector('#debug-log');
+        if (अभिलेखः) अभिलेखः.textContent += `\nSave error: ${त्रुटिः?.message || त्रुटिः}`;
+        return false;
+      }
+    };
+    const ब्लॉब_डाउनलोड = (नाम, दत्तः) => {
+      const खण्ड = new Blob([JSON.stringify(दत्तः, null, 2)], { type: 'application/json' });
+      const कडी = document.createElement('a');
+      कडी.href = URL.createObjectURL(खण्ड);
+      कडी.download = `${नाम}.ped`;
+      document.body.appendChild(कडी);
+      कडी.click();
+      कडी.remove();
+      setTimeout(() => URL.revokeObjectURL(कडी.href), 1000);
+    };
+    const संग्रह_निष्पादनम् = async () => {
+      const नाम = ((नाम_ped ? नाम_ped.value : '').trim() || this._अन्तिम_सञ्चिका_नाम || 'circuit').replace(/\.ped$/i, '');
+      const दत्तः = this._ped_निर्माणम्({
+        name: नाम,
+        author: (लेखक_ped ? लेखक_ped.value : '').trim(),
+        description: (विवरण_ped ? विवरण_ped.value : '').trim()
+      });
+      this._अन्तिम_ped = दत्तः;
+      this._अन्तिम_सञ्चिका_नाम = नाम;
+      try {
+        sessionStorage.setItem('mcu_gui_last_ped', JSON.stringify(दत्तः));
+        sessionStorage.setItem('mcu_gui_last_checked', this._जाँच_पूर्णम् ? '1' : '0');
+      } catch (_) {}
+      const शीर्षनाम = this.querySelector('.योजना-नाम');
+      if (शीर्षनाम) शीर्षनाम.textContent = `${नाम}.ped`;
+      संग्रह_संवाद.hidden = true;
+      if (this._सञ्चिका_हस्तकः) {
+        const सफल = await समान_सञ्चिका_लेखनम्(दत्तः);
+        if (!सफल) ब्लॉब_डाउनलोड(नाम, दत्तः);
+      } else if (typeof window.showSaveFilePicker === 'function') {
+        try {
+          this._सञ्चिका_हस्तकः = await window.showSaveFilePicker({
+            suggestedName: `${नाम}.ped`,
+            types: [{ description: 'PivotVLSI Electronic Design (.ped)', accept: { 'application/json': ['.ped'] } }]
+          });
+          if (this._सञ्चिका_हस्तकः && this._सञ्चिका_हस्तकः.name) {
+            this._अन्तिम_सञ्चिका_नाम = this._सञ्चिका_हस्तकः.name.replace(/\.ped$/i, '');
+            if (शीर्षनाम) शीर्षनाम.textContent = this._सञ्चिका_हस्तकः.name;
+          }
+          const सफल = await समान_सञ्चिका_लेखनम्(दत्तः);
+          if (!सफल) ब्लॉब_डाउनलोड(this._अन्तिम_सञ्चिका_नाम || नाम, दत्तः);
+        } catch (त्रुटिः) {
+          if (त्रुटिः && त्रुटिः.name === 'AbortError') return;
+          ब्लॉब_डाउनलोड(नाम, दत्तः);
+        }
+      } else {
+        ब्लॉब_डाउनलोड(नाम, दत्तः);
+      }
+      const सूचना = this.querySelector('#erc-toast');
+      if (सूचना && सूचना.hidden) {
+        सूचना.textContent = `Saved to ${this._अन्तिम_सञ्चिका_नाम || नाम}.ped`;
+        सूचना.className = 'सूचना-पट्टिका';
+        सूचना.hidden = false;
+        clearTimeout(this._सूचना_समय);
+        this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, 3000);
+      }
+    };
     if (जाँच_संग्रह_बटन् && संग्रह_संवाद) {
-      जाँच_संग्रह_बटन्.addEventListener('click', () => {
+      जाँच_संग्रह_बटन्.addEventListener('click', async () => {
         const परिणामः = this._परिपथ_परीक्षणम्();
         const सूचना = this.querySelector('#erc-toast');
+        if (this._सञ्चिका_हस्तकः) {
+          await संग्रह_निष्पादनम्();
+        } else {
+          संग्रह_संवाद.hidden = false;
+          if (नाम_ped) { नाम_ped.focus(); नाम_ped.select(); }
+        }
         if (सूचना) {
-          सूचना.textContent = परिणामः.सन्देशः;
+          सूचना.textContent = this._सञ्चिका_हस्तकः
+            ? `${परिणामः.सन्देशः} — Saved to ${this._अन्तिम_सञ्चिका_नाम || 'circuit'}.ped`
+            : परिणामः.सन्देशः;
           सूचना.classList.toggle('चेतावनी', परिणामः.त्रुटयः > 0);
           सूचना.hidden = false;
           clearTimeout(this._सूचना_समय);
           this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, 4000);
         }
-        संग्रह_संवाद.hidden = false;
-        if (नाम_ped) { नाम_ped.focus(); नाम_ped.select(); }
       });
     }
     if (संग्रह_बटन् && संग्रह_संवाद) {
-      संग्रह_बटन्.addEventListener('click', () => {
+      संग्रह_बटन्.addEventListener('click', async () => {
+        if (this._सञ्चिका_हस्तकः) {
+          await संग्रह_निष्पादनम्();
+          const सूचना = this.querySelector('#erc-toast');
+          if (सूचना) {
+            सूचना.textContent = `Saved to ${this._अन्तिम_सञ्चिका_नाम || 'circuit'}.ped`;
+            सूचना.classList.remove('चेतावनी');
+            सूचना.hidden = false;
+            clearTimeout(this._सूचना_समय);
+            this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, 3000);
+          }
+          return;
+        }
         संग्रह_संवाद.hidden = false;
         if (नाम_ped) { नाम_ped.focus(); नाम_ped.select(); }
       });
       this.querySelector('#ped-cancel-btn').addEventListener('click', () => { संग्रह_संवाद.hidden = true; });
       संग्रह_संवाद.addEventListener('click', (घटना) => { if (घटना.target === संग्रह_संवाद) संग्रह_संवाद.hidden = true; });
-      const संग्रह_निष्पादनम् = () => {
-        const नाम = ((नाम_ped ? नाम_ped.value : '').trim() || 'circuit').replace(/\.ped$/i, '');
-        const दत्तः = this._ped_निर्माणम्({
-          name: नाम,
-          author: (लेखक_ped ? लेखक_ped.value : '').trim(),
-          description: (विवरण_ped ? विवरण_ped.value : '').trim()
-        });
-        this._अन्तिम_ped = दत्तः;
-        const शीर्षनाम = this.querySelector('.योजना-नाम');
-        if (शीर्षनाम) शीर्षनाम.textContent = `${नाम}.ped`;
-        const खण्ड = new Blob([JSON.stringify(दत्तः, null, 2)], { type: 'application/json' });
-        const कडी = document.createElement('a');
-        कडी.href = URL.createObjectURL(खण्ड);
-        कडी.download = `${नाम}.ped`;
-        document.body.appendChild(कडी);
-        कडी.click();
-        कडी.remove();
-        setTimeout(() => URL.revokeObjectURL(कडी.href), 1000);
-        संग्रह_संवाद.hidden = true;
-      };
       this.querySelector('#ped-save-confirm-btn').addEventListener('click', संग्रह_निष्पादनम्);
       if (नाम_ped) {
         नाम_ped.addEventListener('keydown', (घटना) => {
@@ -2216,7 +2505,27 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     const आयात_बटन् = this.querySelector('#import-ped-btn');
     const आयात_निवेश = this.querySelector('#ped-file-input');
     if (आयात_बटन् && आयात_निवेश) {
-      आयात_बटन्.addEventListener('click', () => आयात_निवेश.click());
+      आयात_बटन्.addEventListener('click', async () => {
+        if (typeof window.showOpenFilePicker === 'function') {
+          try {
+            const [हस्तकः] = await window.showOpenFilePicker({
+              types: [{ description: 'PivotVLSI Electronic Design (.ped)', accept: { 'application/json': ['.ped'] } }],
+              multiple: false
+            });
+            const सञ्चिका = await हस्तकः.getFile();
+            const पाठः = await सञ्चिका.text();
+            const दत्तः = JSON.parse(पाठः);
+            this._सञ्चिका_हस्तकः = हस्तकः;
+            this._अन्तिम_सञ्चिका_नाम = (सञ्चिका.name || 'circuit').replace(/\.ped$/i, '');
+            if (नाम_ped) नाम_ped.value = this._अन्तिम_सञ्चिका_नाम;
+            this._ped_आयातम्(दत्तः);
+            return;
+          } catch (त्रुटिः) {
+            if (त्रुटिः && त्रुटिः.name === 'AbortError') return;
+          }
+        }
+        आयात_निवेश.click();
+      });
       आयात_निवेश.addEventListener('change', (घटना) => {
         const सञ्चिका = घटना.target.files[0];
         if (!सञ्चिका || !सञ्चिका.name.toLowerCase().endsWith('.ped')) return;
@@ -2224,6 +2533,9 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         पाठकः.onload = () => {
           try {
             const दत्तः = JSON.parse(पाठकः.result);
+            this._सञ्चिका_हस्तकः = null;
+            this._अन्तिम_सञ्चिका_नाम = (सञ्चिका.name || 'circuit').replace(/\.ped$/i, '');
+            if (नाम_ped) नाम_ped.value = this._अन्तिम_सञ्चिका_नाम;
             this._ped_आयातम्(दत्तः);
           } catch (_) { /* ignore malformed .ped */ }
         };
@@ -2325,32 +2637,394 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       }
     }
     this._सोल्डर_अद्यतन(तारपरत);
+    if (दत्तः.firmware && typeof दत्तः.firmware === 'object') {
+      const संहिता_क्षेत्रम् = this.querySelector('#c-code-editor');
+      const असम्_हेक्स_चयनम् = this.querySelector('#asm-hex-mode-select');
+      const असम्_हेक्स_सम्पादकः = this.querySelector('#asm-hex-editor');
+      const षोडशाङ्क_क्षेत्रम् = this.querySelector('#hex-viewer-output');
+      if (संहिता_क्षेत्रम् && typeof दत्तः.firmware.c === 'string') {
+        संहिता_क्षेत्रम्.value = दत्तः.firmware.c;
+        this._संहिता_दृश्य_अद्यतनम्();
+      }
+      if (असम्_हेक्स_सम्पादकः && typeof दत्तः.firmware.asm === 'string') {
+        if (असम्_हेक्स_चयनम्) असम्_हेक्स_चयनम्.value = 'asm';
+        असम्_हेक्स_सम्पादकः.value = दत्तः.firmware.asm;
+        असम्_हेक्स_सम्पादकः.dispatchEvent(new Event('input'));
+      }
+      if (षोडशाङ्क_क्षेत्रम् && typeof दत्तः.firmware.hex === 'string') {
+        षोडशाङ्क_क्षेत्रम्.value = दत्तः.firmware.hex;
+      }
+      const षोडशाङ्कः = (दत्तः.firmware.hex || '').trim();
+      if (षोडशाङ्कः) {
+        const सञ्चिका_नाम = (दत्तः.metadata && दत्तः.metadata.name) ? `${दत्तः.metadata.name}.hex` : 'firmware.hex';
+        const सूचना = this.querySelector('#firmware-info');
+        if (सूचना) सूचना.textContent = `${सञ्चिका_नाम} (${षोडशाङ्कः.length} bytes)`;
+        const अभिलेखः = this.querySelector('#debug-log');
+        if (अभिलेखः) अभिलेखः.textContent += `\nLoaded ${सञ्चिका_नाम} (${षोडशाङ्कः.length} bytes) from .ped.`;
+        this._हेक्स_भारणम्(षोडशाङ्कः);
+      }
+    }
+    this._परिवर्तन_अङ्कनम्();
     return true;
+  }
+
+  _उदाहरण_भारणम्(नाम) {
+    const उदाहरणानि = {
+      led_blink: {
+        format: 'ped',
+        version: '1.0',
+        metadata: { name: 'led_blink', author: 'PivotVLSI', description: 'LED Blink on D13 (PB5)' },
+        canvas: { width: 920, height: 740, zoom: 1 },
+        objects: [
+          { id: 'uno1', type: 'wokwi-arduino-uno', x: 60, y: 260, rotation: 0 },
+          { id: 'led1', type: 'wokwi-led', x: 580, y: 100, rotation: 0 },
+          { id: 'gnd1', type: 'wokwi-gnd', x: 680, y: 140, rotation: 0 },
+          { id: 'vcc_3v3', type: 'wokwi-vcc', x: 70, y: 580, rotation: 0, properties: { voltage: '3.3' } },
+          { id: 'vcc_uno', type: 'wokwi-vcc', x: 310, y: 580, rotation: 0, properties: { voltage: '5' } },
+          { id: 'gnd_uno', type: 'wokwi-gnd', x: 210, y: 640, rotation: 0 }
+        ],
+        wires: [
+          { id: 'w1', from: { objectId: 'uno1', pin: 'D13' }, to: { objectId: 'led1', pin: 'A' }, points: [[610, 260], [610, 220], [590, 220], [590, 170]] },
+          { id: 'w2', from: { objectId: 'led1', pin: 'K' }, to: { objectId: 'gnd1', pin: 'GND' }, points: [[610, 170], [610, 200], [700, 200], [700, 140]] },
+          { id: 'w_vin', from: { objectId: 'vcc_uno', pin: '+' }, to: { objectId: 'uno1', pin: 'VIN' }, points: [[330, 580], [330, 520]] },
+          { id: 'w_5v', from: { objectId: 'uno1', pin: '5V' }, to: { objectId: 'vcc_uno', pin: '+' }, points: [[210, 520], [210, 550], [330, 550]] },
+          { id: 'w_3v3', from: { objectId: 'vcc_3v3', pin: '+' }, to: { objectId: 'uno1', pin: '3.3V' }, points: [[90, 580], [90, 550], [170, 550], [170, 520]] },
+          { id: 'w_3v3_neg', from: { objectId: 'vcc_3v3', pin: '-' }, to: { objectId: 'gnd_uno', pin: 'GND' }, points: [[90, 640], [230, 640]] },
+          { id: 'w_gnd', from: { objectId: 'gnd_uno', pin: 'GND' }, to: { objectId: 'uno1', pin: 'GND' }, points: [[230, 640], [230, 560], [250, 560], [250, 520]] },
+          { id: 'w_gnd2', from: { objectId: 'uno1', pin: 'GND' }, to: { objectId: 'gnd_uno', pin: 'GND' }, points: [[290, 520], [290, 560], [250, 560]] },
+          { id: 'w_gnd_top', from: { objectId: 'uno1', pin: 'GND' }, to: { objectId: 'gnd1', pin: 'GND' }, points: [[650, 260], [650, 200], [700, 200]] },
+          { id: 'w_vneg', from: { objectId: 'vcc_uno', pin: '-' }, to: { objectId: 'gnd_uno', pin: 'GND' }, points: [[330, 640], [230, 640]] }
+        ],
+        firmware: {
+          c: [
+            '/* LED Blink on D13 (PB5) — ATmega328P / Arduino Uno */',
+            '#include <avr/io.h>',
+            '#include <stdint.h>',
+            '',
+            'int main(void) {',
+            '    DDRB |= (1 << PB5);',
+            '    while (1) {',
+            '        PORTB ^= (1 << PB5);',
+            '        for (volatile uint16_t i = 0; i < 65000; i++) { }',
+            '    }',
+            '}'
+          ].join('\n'),
+          asm: [
+            '; LED Blink on D13 (PB5)',
+            'start:',
+            '    SBI DDRB, 5',
+            '    LDI R16, 0x20',
+            'loop:',
+            '    IN  R17, PORTB',
+            '    EOR R17, R16',
+            '    OUT PORTB, R17',
+            '    LDI R18, 0xFF',
+            'd1: LDI R19, 0xFF',
+            'd2: DEC R19',
+            '    BRNE d2',
+            '    DEC R18',
+            '    BRNE d1',
+            '    RJMP loop'
+          ].join('\n'),
+          hex: [
+            ':10000000259A00E215B1102715B92FEF3FEF3A9569',
+            ':08001000F1F72A95D9F7F6CFAC',
+            ':00000001FF'
+          ].join('\n')
+        }
+      },
+      button_led: {
+        format: 'ped',
+        version: '1.0',
+        metadata: { name: 'button_led', author: 'PivotVLSI', description: 'Push Button on D2 controls LED on D13' },
+        canvas: { width: 920, height: 760, zoom: 1 },
+        objects: [
+          { id: 'uno1', type: 'wokwi-arduino-uno', x: 60, y: 280, rotation: 0 },
+          { id: 'btn1', type: 'wokwi-pushbutton', x: 150, y: 140, rotation: 0 },
+          { id: 'vcc1', type: 'wokwi-vcc', x: 260, y: 120, rotation: 0, properties: { voltage: '5' } },
+          { id: 'led1', type: 'wokwi-led', x: 580, y: 120, rotation: 0 },
+          { id: 'gnd1', type: 'wokwi-gnd', x: 680, y: 160, rotation: 0 },
+          { id: 'vcc_3v3', type: 'wokwi-vcc', x: 70, y: 600, rotation: 0, properties: { voltage: '3.3' } },
+          { id: 'vcc_uno', type: 'wokwi-vcc', x: 310, y: 600, rotation: 0, properties: { voltage: '5' } },
+          { id: 'gnd_uno', type: 'wokwi-gnd', x: 210, y: 660, rotation: 0 }
+        ],
+        wires: [
+          { id: 'w1', from: { objectId: 'vcc1', pin: '+' }, to: { objectId: 'btn1', pin: '1' }, points: [[280, 120], [280, 100], [170, 100], [170, 140]] },
+          { id: 'w2', from: { objectId: 'btn1', pin: '2' }, to: { objectId: 'uno1', pin: 'D2' }, points: [[170, 200], [170, 280]] },
+          { id: 'w3', from: { objectId: 'uno1', pin: 'D13' }, to: { objectId: 'led1', pin: 'A' }, points: [[610, 280], [610, 240], [590, 240], [590, 190]] },
+          { id: 'w4', from: { objectId: 'led1', pin: 'K' }, to: { objectId: 'gnd1', pin: 'GND' }, points: [[610, 190], [610, 220], [700, 220], [700, 160]] },
+          { id: 'w5', from: { objectId: 'vcc1', pin: '-' }, to: { objectId: 'gnd1', pin: 'GND' }, points: [[280, 180], [280, 220], [610, 220]] },
+          { id: 'w_vin', from: { objectId: 'vcc_uno', pin: '+' }, to: { objectId: 'uno1', pin: 'VIN' }, points: [[330, 600], [330, 540]] },
+          { id: 'w_5v', from: { objectId: 'uno1', pin: '5V' }, to: { objectId: 'vcc_uno', pin: '+' }, points: [[210, 540], [210, 570], [330, 570]] },
+          { id: 'w_3v3', from: { objectId: 'vcc_3v3', pin: '+' }, to: { objectId: 'uno1', pin: '3.3V' }, points: [[90, 600], [90, 570], [170, 570], [170, 540]] },
+          { id: 'w_3v3_neg', from: { objectId: 'vcc_3v3', pin: '-' }, to: { objectId: 'gnd_uno', pin: 'GND' }, points: [[90, 660], [230, 660]] },
+          { id: 'w_gnd', from: { objectId: 'gnd_uno', pin: 'GND' }, to: { objectId: 'uno1', pin: 'GND' }, points: [[230, 660], [230, 580], [250, 580], [250, 540]] },
+          { id: 'w_gnd2', from: { objectId: 'uno1', pin: 'GND' }, to: { objectId: 'gnd_uno', pin: 'GND' }, points: [[290, 540], [290, 580], [250, 580]] },
+          { id: 'w_gnd_top', from: { objectId: 'uno1', pin: 'GND' }, to: { objectId: 'gnd1', pin: 'GND' }, points: [[650, 280], [650, 220], [700, 220]] },
+          { id: 'w_vneg', from: { objectId: 'vcc_uno', pin: '-' }, to: { objectId: 'gnd_uno', pin: 'GND' }, points: [[330, 660], [230, 660]] }
+        ],
+        firmware: {
+          c: [
+            '/* Push Button (D2 / PD2) -> LED (D13 / PB5) */',
+            '#include <avr/io.h>',
+            '',
+            'int main(void) {',
+            '    DDRB |= (1 << PB5);   /* D13 output */',
+            '    DDRD &= ~(1 << PD2);  /* D2 input */',
+            '    while (1) {',
+            '        if (PIND & (1 << PD2)) {',
+            '            PORTB |= (1 << PB5);',
+            '        } else {',
+            '            PORTB &= ~(1 << PB5);',
+            '        }',
+            '    }',
+            '}'
+          ].join('\n'),
+          asm: [
+            '; Push Button (D2) -> LED (D13)',
+            'start:',
+            '    SBI  DDRB, 5',
+            '    CBI  DDRD, 2',
+            'loop:',
+            '    SBIS PIND, 2',
+            '    RJMP led_off',
+            '    SBI  PORTB, 5',
+            '    RJMP loop',
+            'led_off:',
+            '    CBI  PORTB, 5',
+            '    RJMP loop'
+          ].join('\n'),
+          hex: [
+            ':10000000259A52984A9B02C02D9AFCCF2D98FACF80',
+            ':00000001FF'
+          ].join('\n')
+        }
+      },
+      seg8_counter: {
+        format: 'ped',
+        version: '1.0',
+        metadata: { name: 'seg8_counter', author: 'PivotVLSI', description: '8-Segment LED 0-9 Counter with UART0 logging' },
+        canvas: { width: 920, height: 820, zoom: 1 },
+        objects: [
+          { id: 'uno1', type: 'wokwi-arduino-uno', x: 60, y: 340, rotation: 0 },
+          { id: 'seg1', type: 'wokwi-7segment', x: 340, y: 100, rotation: 0 },
+          { id: 'gnd1', type: 'wokwi-gnd', x: 620, y: 180, rotation: 0 },
+          { id: 'vcc_3v3', type: 'wokwi-vcc', x: 70, y: 660, rotation: 0, properties: { voltage: '3.3' } },
+          { id: 'vcc_uno', type: 'wokwi-vcc', x: 310, y: 660, rotation: 0, properties: { voltage: '5' } },
+          { id: 'gnd_uno', type: 'wokwi-gnd', x: 210, y: 720, rotation: 0 }
+        ],
+        wires: [
+          { id: 'w1', from: { objectId: 'uno1', pin: 'RX/D0' }, to: { objectId: 'seg1', pin: 'A' }, points: [[90, 340], [90, 40], [480, 40], [480, 100]] },
+          { id: 'w2', from: { objectId: 'uno1', pin: 'TX/D1' }, to: { objectId: 'seg1', pin: 'B' }, points: [[130, 340], [130, 20], [520, 20], [520, 100]] },
+          { id: 'w3', from: { objectId: 'uno1', pin: 'D2' }, to: { objectId: 'seg1', pin: 'C' }, points: [[170, 340], [170, 280], [480, 280], [480, 240]] },
+          { id: 'w4', from: { objectId: 'uno1', pin: 'D3~' }, to: { objectId: 'seg1', pin: 'D' }, points: [[210, 340], [210, 300], [400, 300], [400, 240]] },
+          { id: 'w5', from: { objectId: 'uno1', pin: 'D4' }, to: { objectId: 'seg1', pin: 'E' }, points: [[250, 340], [250, 320], [360, 320], [360, 240]] },
+          { id: 'w6', from: { objectId: 'uno1', pin: 'D5~' }, to: { objectId: 'seg1', pin: 'F' }, points: [[290, 340], [290, 60], [400, 60], [400, 100]] },
+          { id: 'w7', from: { objectId: 'uno1', pin: 'D6~' }, to: { objectId: 'seg1', pin: 'G' }, points: [[330, 340], [330, 80], [360, 80], [360, 100]] },
+          { id: 'w8', from: { objectId: 'uno1', pin: 'D7' }, to: { objectId: 'seg1', pin: 'DP' }, points: [[370, 340], [370, 260], [520, 260], [520, 240]] },
+          { id: 'w9', from: { objectId: 'seg1', pin: 'COM' }, to: { objectId: 'gnd1', pin: 'GND' }, points: [[440, 100], [440, 60], [640, 60], [640, 180]] },
+          { id: 'w10', from: { objectId: 'seg1', pin: 'COM2' }, to: { objectId: 'gnd1', pin: 'GND' }, points: [[440, 240], [440, 330], [640, 330], [640, 180]] },
+          { id: 'w_vin', from: { objectId: 'vcc_uno', pin: '+' }, to: { objectId: 'uno1', pin: 'VIN' }, points: [[330, 660], [330, 600]] },
+          { id: 'w_5v', from: { objectId: 'uno1', pin: '5V' }, to: { objectId: 'vcc_uno', pin: '+' }, points: [[210, 600], [210, 630], [330, 630]] },
+          { id: 'w_3v3', from: { objectId: 'vcc_3v3', pin: '+' }, to: { objectId: 'uno1', pin: '3.3V' }, points: [[90, 660], [90, 630], [170, 630], [170, 600]] },
+          { id: 'w_3v3_neg', from: { objectId: 'vcc_3v3', pin: '-' }, to: { objectId: 'gnd_uno', pin: 'GND' }, points: [[90, 720], [230, 720]] },
+          { id: 'w_gnd', from: { objectId: 'gnd_uno', pin: 'GND' }, to: { objectId: 'uno1', pin: 'GND' }, points: [[230, 720], [230, 640], [250, 640], [250, 600]] },
+          { id: 'w_gnd2', from: { objectId: 'uno1', pin: 'GND' }, to: { objectId: 'gnd_uno', pin: 'GND' }, points: [[290, 600], [290, 640], [250, 640]] },
+          { id: 'w_gnd_top', from: { objectId: 'uno1', pin: 'GND' }, to: { objectId: 'gnd1', pin: 'GND' }, points: [[650, 340], [650, 330], [640, 330]] },
+          { id: 'w_vneg', from: { objectId: 'vcc_uno', pin: '-' }, to: { objectId: 'gnd_uno', pin: 'GND' }, points: [[330, 720], [230, 720]] }
+        ],
+        firmware: {
+          c: [
+            '/*',
+            ' * 8-Segment LED Display 0-9 Counter (ATmega328P / Arduino Uno)',
+            ' * Wiring: D0..D6 -> A..G, D7 -> DP, COM/COM2 -> GND',
+            ' */',
+            '#include <avr/io.h>',
+            '#include <stdint.h>',
+            '',
+            'static const uint8_t SEG_DIGITS[10] = {',
+            '    0x3F, 0x06, 0x5B, 0x4F, 0x66,',
+            '    0x6D, 0x7D, 0x07, 0x7F, 0x6F',
+            '};',
+            '',
+            'volatile uint8_t  current_digit = 0;',
+            'volatile uint16_t step_count    = 0;',
+            '',
+            'static void uart_init(void) {',
+            '    UBRR0H = 0;',
+            '    UBRR0L = 103;',
+            '    UCSR0B = (1 << TXEN0) | (1 << RXEN0);',
+            '    UCSR0C = (1 << UCSZ01) | (1 << UCSZ00);',
+            '}',
+            '',
+            'static void uart_tx(char c) {',
+            '    while (!(UCSR0A & (1 << UDRE0))) { }',
+            '    UDR0 = (uint8_t)c;',
+            '}',
+            '',
+            'static void uart_print_digit(uint8_t d) {',
+            '    const char *prefix = "Digit: ";',
+            '    while (*prefix) { uart_tx(*prefix++); }',
+            '    uart_tx((char)(\'0\' + d));',
+            '    uart_tx(\'\\n\');',
+            '}',
+            '',
+            'static void delay_loop(void) {',
+            '    for (volatile uint32_t t = 0; t < 60000; t++) {',
+            '        __asm__ volatile ("nop");',
+            '    }',
+            '}',
+            '',
+            'int main(void) {',
+            '    DDRD = 0xFF;',
+            '    DDRB |= (1 << PB5);',
+            '    uart_init();',
+            '    while (1) {',
+            '        uint8_t d = current_digit;',
+            '        PORTD = SEG_DIGITS[d] | ((d & 1) ? 0x80 : 0x00);',
+            '        PORTB ^= (1 << PB5);',
+            '        uart_print_digit(d);',
+            '        step_count++;',
+            '        current_digit = (d + 1) % 10;',
+            '        delay_loop();',
+            '    }',
+            '}'
+          ].join('\n'),
+          asm: [
+            '; 8-Segment 0-9 Counter (ATmega328P) — summary; full avr-objdump listing in examples/seg8_counter/seg8_counter.asm',
+            'main:',
+            '    LDI  R24, 0xFF',
+            '    OUT  DDRD, R24      ; D0..D7 output (A..G + DP)',
+            '    SBI  DDRB, 5        ; D13 heartbeat LED output',
+            '    ; UART0 9600 baud @ 16 MHz',
+            '    LDI  R24, 103',
+            '    STS  UBRR0L, R24',
+            '    LDI  R24, 0x18      ; TXEN0 | RXEN0',
+            '    STS  UCSR0B, R24',
+            'loop:',
+            '    ; Output SEG_DIGITS[current_digit] to PORTD, toggle PB5, log UART0',
+            '    RJMP loop'
+          ].join('\n'),
+          hex: [
+            ':100000000C9434000C9451000C9451000C94510049',
+            ':100010000C9451000C9451000C9451000C9451001C',
+            ':100020000C9451000C9451000C9451000C9451000C',
+            ':100030000C9451000C9451000C9451000C945100FC',
+            ':100040000C9451000C9451000C9451000C945100EC',
+            ':100050000C9451000C9451000C9451000C945100DC',
+            ':100060000C9451000C94510011241FBECFEFD8E026',
+            ':10007000DEBFCDBF11E0A0E0B1E0ECEDF1E002C0E9',
+            ':1000800005900D92A231B107D9F721E0A2E1B1E0CC',
+            ':1000900001C01D92A531B207E1F70E945A000C94ED',
+            ':1000A000EC000C9400009091C00095FFFCCF809371',
+            ':1000B000C6000895CF93DF9300D000D0CDB7DEB750',
+            ':1000C0008FEF8AB9259A1092C50087E68093C40005',
+            ':1000D00088E18093C10086E08093C20020E2D22EA6',
+            ':1000E0003AE0E32EF12CC09014010C2D10E0F80141',
+            ':1000F000E050FF4F98013695322F222737952795EC',
+            ':100100008081822B8BB985B18D2585B99AE0A92E86',
+            ':1001100091E0B92EF50181915F01811132C080E338',
+            ':100120008C0D0E9453008AE00E94530080911201BE',
+            ':100130009091130101969093130180931201C801CD',
+            ':100140000196B7010E94C4008093140119821A829B',
+            ':100150001B821C8289819A81AB81BC8180369A4E38',
+            ':10016000A105B10508F0BFCF000089819A81AB815C',
+            ':10017000BC810196A11DB11D89839A83AB83BC8389',
+            ':10018000E9CF0E945300C6CF97FB072E16F40094C8',
+            ':1001900007D077FD09D00E94D80007FC05D03EF4B7',
+            ':1001A000909581959F4F0895709561957F4F089523',
+            ':1001B000AA1BBB1B51E107C0AA1FBB1FA617B7078D',
+            ':1001C00010F0A61BB70B881F991F5A95A9F78095A9',
+            ':0C01D0009095BC01CD010895F894FFCF7C',
+            ':1001DC003F065B4F666D7D077F6F44696769743AB4',
+            ':0201EC002000F1',
+            ':00000001FF'
+          ].join('\n')
+        }
+      }
+    };
+    const दत्तः = उदाहरणानि[नाम];
+    if (!दत्तः) return false;
+    return this._ped_आयातम्(दत्तः);
   }
 
   _परिपथ_परीक्षणम्() {
     const कैनवास = this.querySelector('#circuit-canvas');
     const तारपरत = this.querySelector('#wire-layer');
+    const विवरणम् = [];
     let त्रुटयः = 0;
     const घटकानि = [...कैनवास.querySelectorAll('.कैनवास-घटकम्')];
     for (let i = 0; i < घटकानि.length; i++) {
       for (let j = i + 1; j < घटकानि.length; j++) {
         const अ = this._घटक_सीमा(घटकानि[i]), ब = this._घटक_सीमा(घटकानि[j]);
-        if (अ.x < ब.x + ब.w + 50 && अ.x + अ.w + 50 > ब.x && अ.y < ब.y + ब.h + 50 && अ.y + अ.h + 50 > ब.y) त्रुटयः++;
+        if (अ.x < ब.x + ब.w + 50 && अ.x + अ.w + 50 > ब.x && अ.y < ब.y + ब.h + 50 && अ.y + अ.h + 50 > ब.y) {
+          त्रुटयः++;
+          विवरणम्.push({ code: 'DRC-001', severity: 'error', message: `DRC-001: Clearance < 50px between ${घटकानि[i].dataset.id} and ${घटकानि[j].dataset.id}` });
+        }
       }
     }
     const ताराः = [...तारपरत.querySelectorAll('polyline:not(.तार-पूर्वावलोकन)')];
     for (const र of ताराः) {
       const बि = (र.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).map(p => p.split(',').map(Number));
       for (let k = 1; k < बि.length; k++) {
-        if (Math.abs(बि[k][0] - बि[k - 1][0]) > 1 && Math.abs(बि[k][1] - बि[k - 1][1]) > 1) त्रुटयः++;
+        if (Math.abs(बि[k][0] - बि[k - 1][0]) > 1 && Math.abs(बि[k][1] - बि[k - 1][1]) > 1) {
+          त्रुटयः++;
+          विवरणम्.push({ code: 'DRC-002', severity: 'error', message: `DRC-002: Non-orthogonal segment on wire ${र.dataset.id || ''}` });
+        }
       }
     }
+    // Build & verify electrical netlist (परिपथ_जालकम् — GUI-ADR-025)
+    const जाल_घटकानि = घटकानि.map((घ) => {
+      const x = parseFloat(घ.style.left) || 0;
+      const y = parseFloat(घ.style.top) || 0;
+      const पिनः = [...घ.querySelectorAll('circle.पिन')].map((प) => ({
+        name: प.dataset.pin,
+        x: x + (parseFloat(प.getAttribute('cx')) || 0),
+        y: y + (parseFloat(प.getAttribute('cy')) || 0)
+      }));
+      return {
+        id: घ.dataset.id,
+        type: घ.dataset.type,
+        voltage: घ.dataset.voltage !== undefined ? Number(घ.dataset.voltage) : 5,
+        pressed: घ.classList.contains('दबाया-गया'),
+        pins: पिनः
+      };
+    });
+    const जाल_ताराः = ताराः.map((र) => ({
+      id: र.dataset.wireId || र.dataset.id || '',
+      label: र.dataset.label || '',
+      labels: (र._नामपट्टिकाः || []).map(ग => ग.dataset.label).filter(Boolean),
+      points: (र.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).map(p => p.split(',').map(Number))
+    }));
+    const जाल_फलम् = परिपथ_जालकम्.मूल्याङ्कनम्({
+      घटकानि: जाल_घटकानि,
+      ताराः: जाल_ताराः,
+      पिन_स्थितिः: this._पिन_अवस्था || {}
+    });
+    const जाल_संख्या = जाल_फलम्.जाल_संख्या || 0;
+    const लघुपथः = जाल_फलम्.लघुपथः || 0;
+    const नियम_त्रुटयः = जाल_फलम्.नियम_त्रुटयः || [];
+    const नियम_चेतावन्यः = जाल_फलम्.नियम_चेतावन्यः || [];
+    त्रुटयः += नियम_त्रुटयः.length;
+    const चेतावन्यः = नियम_चेतावन्यः.length;
+    विवरणम्.push(...नियम_त्रुटयः, ...नियम_चेतावन्यः);
+    this._परिपथ_अद्यतनम्();
+    const अभिलेखः = this.querySelector('#debug-log');
+    if (अभिलेखः) {
+      अभिलेखः.textContent += `\nCheck & Save ERC/DRC: ${त्रुटयः} error(s), ${चेतावन्यः} warning(s) (${घटकानि.length} objects, ${ताराः.length} wires, ${जाल_संख्या} nets).`;
+      for (const व of विवरणम्) अभिलेखः.textContent += `\n  [${व.severity.toUpperCase()}] ${व.message}`;
+    }
+    this._जाँच_पूर्णम् = (त्रुटयः === 0);
+    this._सिमुलेटर_नियन्त्रण_अद्यतनम्();
     return {
       त्रुटयः,
-      सन्देशः: त्रुटयः === 0
-        ? `Check & Save: 0 errors (${घटकानि.length} objects, ${ताराः.length} wires)`
-        : `Check & Save: ${त्रुटयः} rule issue(s) found`
+      चेतावन्यः,
+      जाल_संख्या,
+      लघुपथः,
+      विवरणम्,
+      सन्देशः: त्रुटयः === 0 && चेतावन्यः === 0
+        ? `Check & Save: 0 errors (${घटकानि.length} objects, ${ताराः.length} wires, ${जाल_संख्या} nets)`
+        : `Check & Save: ${त्रुटयः} error(s), ${चेतावन्यः} warning(s) (${जाल_संख्या} nets)`
     };
   }
 
@@ -2429,7 +3103,12 @@ class अनुप्रयोगकवचम् extends HTMLElement {
       },
       objects: वस्तुनि,
       wires: ताराः,
-      solderDots: बिन्दवः_सोल्डर
+      solderDots: बिन्दवः_सोल्डर,
+      firmware: {
+        c: (this.querySelector('#c-code-editor')?.value || ''),
+        asm: (this.querySelector('#asm-hex-editor')?.value || ''),
+        hex: (this.querySelector('#hex-viewer-output')?.value || '')
+      }
     };
   }
 
@@ -3112,6 +3791,100 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     if (ज़ूम_पट्टिका) ज़ूम_पट्टिका.textContent = `Zoom: ${Math.round(this._ज़ूमस्तर * 100)}%`;
   }
 
+  _सिमुलेटर_नियन्त्रण_अद्यतनम्() {
+    const भारितम् = Boolean(this._फर्मवेयर_भारितम्);
+    const जाँच = Boolean(this._जाँच_पूर्णम्);
+    for (const चयनकः of ['.आरम्भ-बटन्', '.एकपद-बटन्', '.पुनःस्थापन-बटन्', '#speed-select', '#bp-add-btn', '#watch-add-btn']) {
+      const तत्व = this.querySelector(चयनकः);
+      if (!तत्व) continue;
+      तत्व.disabled = !भारितम्;
+      तत्व.classList.toggle('जाँच-अपेक्षितम्', भारितम् && !जाँच);
+    }
+  }
+
+  _जाँच_आवश्यक_मार्गदर्शनम्() {
+    if (this._जाँच_पूर्णम्) return true;
+    const परिपथ_पटल_बटन् = this.querySelector('.पटल-बटन्[data-tab="circuit"]');
+    if (परिपथ_पटल_बटन्) परिपथ_पटल_बटन्.click();
+    const टोस्ट = this.querySelector('#erc-toast');
+    if (टोस्ट) {
+      टोस्ट.textContent = 'Check & Save required (0 errors) before running simulator.';
+      टोस्ट.className = 'सूचना-पट्टिका चेतावनी';
+      टोस्ट.hidden = false;
+      clearTimeout(this._टोस्ट_समय);
+      this._टोस्ट_समय = setTimeout(() => { टोस्ट.hidden = true; }, 10000);
+    }
+    return false;
+  }
+
+  _परिवर्तन_अङ्कनम्() {
+    this._जाँच_पूर्णम् = false;
+    this._सिमुलेटर_नियन्त्रण_अद्यतनम्();
+  }
+
+  _संहिता_दृश्य_अद्यतनम्() {
+    const संहिता_दृश्य = this.querySelector('#debug-script-view');
+    if (!संहिता_दृश्य) return;
+    const cTxt = (this.querySelector('#c-code-editor')?.value || '').trim();
+    const aTxt = (this.querySelector('#asm-hex-editor')?.value || '').trim();
+    const hTxt = (this.querySelector('#hex-viewer-output')?.value || '').trim();
+    const पाठः = cTxt || aTxt || hTxt || '// Load or type Embedded C code in the Firmware tab.';
+    const सुरक्षित = (स) => स.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const विरामः = this._पङ्क्ति_विरामबिन्दवः || new Set();
+    संहिता_दृश्य.innerHTML = पाठः.split('\n').map((प, अ) => {
+      const क्र = अ + 1;
+      const सक्रिय = विरामः.has(क्र) ? ' विराम-सक्रिय' : '';
+      return `<div class="संहिता-पङ्क्तिः${सक्रिय}" data-line="${क्र}"><span class="पङ्क्ति-संख्या" title="Toggle breakpoint on line ${क्र}">${क्र}</span><span class="पङ्क्ति-पाठः">${सुरक्षित(प)}</span></div>`;
+    }).join('');
+    this._निगरानी_विकल्प_अद्यतनम्(cTxt);
+  }
+
+  _निगरानी_विकल्प_अद्यतनम्(संहिता = '') {
+    const चयनम् = this.querySelector('#watch-var-dropdown');
+    if (!चयनम्) return;
+    const ज्ञात_पता = {
+      current_digit: { addr: 0x0114, dataType: 'uint8' },
+      step_count: { addr: 0x0112, dataType: 'uint16' }
+    };
+    const चर_सूचिः = [];
+    const दृष्टम् = new Set();
+    const रेग = /\b(?:volatile\s+)?(uint8_t|uint16_t|int8_t|int16_t|int|char)\s+([A-Za-z_]\w*)\b/g;
+    let म;
+    let पता_अनुमान = 0x0100;
+    while ((म = रेग.exec(संहिता || '')) !== null) {
+      const प्रकार_शब्द = म[1], नाम = म[2];
+      if (नाम === 'main' || दृष्टम्.has(नाम)) continue;
+      दृष्टम्.add(नाम);
+      const ज्ञात = ज्ञात_पता[नाम];
+      const dataType = ज्ञात ? ज्ञात.dataType : (प्रकार_शब्द.includes('16') || प्रकार_शब्द === 'int' ? 'uint16' : 'uint8');
+      const addr = ज्ञात ? ज्ञात.addr : पता_अनुमान;
+      if (!ज्ञात) पता_अनुमान += dataType.includes('16') ? 2 : 1;
+      चर_सूचिः.push({ name: नाम, addr, dataType });
+    }
+    this._निगरानी_चर_मानचित्रम् = new Map(चर_सूचिः.map(च => [च.name, च]));
+    चयनम्.innerHTML = '<option value="">-- Select variable to watch --</option>' +
+      चर_सूचिः.map(च => `<option value="${च.name}">${च.name} (${च.dataType})</option>`).join('');
+    if (!चयनम्.dataset.bound) {
+      चयनम्.dataset.bound = '1';
+      चयनम्.addEventListener('change', () => {
+        const नाम = चयनम्.value;
+        if (!नाम || !this._कर्मकरः) return;
+        const विवरण = this._निगरानी_चर_मानचित्रम्?.get(नाम);
+        if (!विवरण) return;
+        const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
+        const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
+        this._कर्मकरः.postMessage({
+          type: 'ADD_WATCH',
+          boardId: परिचयः,
+          name: विवरण.name,
+          addr: विवरण.addr,
+          dataType: विवरण.dataType
+        });
+        चयनम्.value = '';
+      });
+    }
+  }
+
   _हटाओघटक(घटकम्) {
     this._सम्बन्धाः = this._सम्बन्धाः.filter(त => {
       if (त.स्रोतघटकम् === घटकम् || त.लक्ष्यघटकम् === घटकम्) {
@@ -3126,6 +3899,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     });
     घटकम्.remove();
     this._सम्पर्क_रेखा_अद्यतन(this.querySelector('#wire-layer'));
+    this._परिवर्तन_अङ्कनम्();
   }
 
   _makeDraggableOnCanvas(घटकम्) {
@@ -3185,6 +3959,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
 
     const आरम्भ = this.querySelector('.आरम्भ-बटन्');
     const विराम = this.querySelector('.विराम-बटन्');
+    const रोक = this.querySelector('.रोक-बटन्');
     const एकपद = this.querySelector('.एकपद-बटन्');
     const पुनःस्थापन = this.querySelector('.पुनःस्थापन-बटन्');
     const गति = this.querySelector('#speed-select');
@@ -3220,12 +3995,21 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         }
         const पिन_दृश्य = this.querySelector('#debug-gpio');
         if (पिन_दृश्य && स.pins) {
-          const सारांश = Object.entries(स.pins).map(([k, v]) => `${k}: ${v}`).join(' | ');
-          if (सारांश) पिन_दृश्य.textContent = सारांश;
+          पिन_दृश्य.textContent = Array.from({ length: 14 }, (_, अ) => `D${अ}: ${स.pins[`D${अ}`] || 'LOW'}`).join('\n');
+        }
+        const निगरानी_दृश्य = this.querySelector('#watch-list');
+        if (निगरानी_दृश्य && Array.isArray(स.watches)) {
+          निगरानी_दृश्य.textContent = स.watches.length
+            ? स.watches.map((व) => {
+                const षोडश = '0x' + (व.value & (व.dataType.includes('16') ? 0xFFFF : 0xFF)).toString(16).toUpperCase().padStart(व.dataType.includes('16') ? 4 : 2, '0');
+                return `${व.name} = ${व.value} (${षोडश})`;
+              }).join('\n')
+            : 'Select variables above to watch.';
         }
       } else if (स.type === 'BREAKPOINT_HIT') {
-        if (आरम्भ) आरम्भ.hidden = false;
-        if (विराम) { विराम.hidden = true; विराम.disabled = true; }
+        if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
+        if (विराम) { विराम.disabled = true; }
+        if (रोक) { रोक.disabled = false; }
         const अभिलेखः = this.querySelector('#debug-log');
         if (अभिलेखः) अभिलेखः.textContent += `\n[${स.boardId}] Breakpoint hit at PC=0x${(स.pc || 0).toString(16).padStart(4, '0')}`;
       } else if (स.type === 'SERIAL_OUT') {
@@ -3282,13 +4066,15 @@ class अनुप्रयोगकवचम् extends HTMLElement {
     const bpList = this.querySelector('#bp-list');
     const bpअद्यतनम् = () => {
       if (!bpList) return;
-      bpList.textContent = this._विराम_सूचिः.size
-        ? [...this._विराम_सूचिः].map(p => '0x' + p.toString(16).padStart(4, '0').toUpperCase()).join(', ')
-        : 'No breakpoints set.';
+      const pcसूचि = [...this._विराम_सूचिः].map(p => '0x' + p.toString(16).padStart(4, '0').toUpperCase());
+      const पङ्क्तिसूचि = [...(this._पङ्क्ति_विरामबिन्दवः || [])].sort((a, b) => a - b).map(l => `main.c:${l}`);
+      const कुल = [...pcसूचि, ...पङ्क्तिसूचि];
+      bpList.textContent = कुल.length ? कुल.join(', ') : 'No breakpoints set.';
     };
+    this._विराम_अद्यतनम् = bpअद्यतनम्;
     if (bpAdd && bpInput) {
       bpAdd.addEventListener('click', () => {
-        if (!this._कर्मकरः) return;
+        if (!this._कर्मकरः || !this._जाँच_आवश्यक_मार्गदर्शनम्()) return;
         const pc = parseInt((bpInput.value || '').trim(), 16);
         if (Number.isNaN(pc) || pc < 0) return;
         const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
@@ -3307,42 +4093,87 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           this._कर्मकरः.postMessage({ type: 'SET_BREAKPOINT', boardId: परिचयः, pc, enabled: false });
         }
         this._विराम_सूचिः.clear();
+        if (this._पङ्क्ति_विरामबिन्दवः) this._पङ्क्ति_विरामबिन्दवः.clear();
+        this.querySelectorAll('#debug-script-view .विराम-सक्रिय').forEach(el => el.classList.remove('विराम-सक्रिय'));
         bpअद्यतनम्();
+      });
+    }
+
+    const निगरानी_नाम = this.querySelector('#watch-name-input');
+    const निगरानी_पता = this.querySelector('#watch-addr-input');
+    const निगरानी_प्रकार = this.querySelector('#watch-type-select');
+    const निगरानी_योजय = this.querySelector('#watch-add-btn');
+    const निगरानी_शोधय = this.querySelector('#watch-clear-btn');
+    if (निगरानी_योजय && निगरानी_पता) {
+      निगरानी_योजय.addEventListener('click', () => {
+        if (!this._कर्मकरः || !this._जाँच_आवश्यक_मार्गदर्शनम्()) return;
+        const पता = parseInt((निगरानी_पता.value || '').trim(), 16);
+        if (Number.isNaN(पता) || पता < 0) return;
+        const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
+        const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
+        this._कर्मकरः.postMessage({
+          type: 'ADD_WATCH',
+          boardId: परिचयः,
+          name: (निगरानी_नाम?.value || '').trim() || `mem_0x${पता.toString(16)}`,
+          addr: पता,
+          dataType: निगरानी_प्रकार?.value || 'uint8'
+        });
+      });
+    }
+    if (निगरानी_शोधय) {
+      निगरानी_शोधय.addEventListener('click', () => {
+        if (!this._कर्मकरः) return;
+        const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
+        const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
+        this._कर्मकरः.postMessage({ type: 'CLEAR_WATCH', boardId: परिचयः });
       });
     }
 
     if (आरम्भ) {
       आरम्भ.addEventListener('click', () => {
-        if (!this._कर्मकरः) return;
+        if (!this._कर्मकरः || !this._जाँच_आवश्यक_मार्गदर्शनम्()) return;
         const मानम् = गति ? parseFloat(गति.value) || 1 : 1;
         this._कर्मकरः.postMessage({ type: 'START', speed: मानम् });
-        आरम्भ.hidden = true;
+        आरम्भ.disabled = true;
         if (विराम) { विराम.hidden = false; विराम.disabled = false; }
+        if (रोक) { रोक.hidden = false; रोक.disabled = false; }
       });
     }
     if (विराम) {
       विराम.addEventListener('click', () => {
         if (!this._कर्मकरः) return;
         this._कर्मकरः.postMessage({ type: 'PAUSE' });
-        विराम.hidden = true;
         विराम.disabled = true;
-        if (आरम्भ) आरम्भ.hidden = false;
+        if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
+      });
+    }
+    if (रोक) {
+      रोक.addEventListener('click', () => {
+        if (!this._कर्मकरः) return;
+        this._कर्मकरः.postMessage({ type: 'RESET' });
+        रोक.disabled = true;
+        if (विराम) { विराम.disabled = true; }
+        if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
+        this._पिन_अवस्था = {};
+        this._परिपथ_अद्यतनम्();
       });
     }
     if (एकपद) {
       एकपद.addEventListener('click', () => {
-        if (!this._कर्मकरः) return;
+        if (!this._कर्मकरः || !this._जाँच_आवश्यक_मार्गदर्शनम्()) return;
         const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
         const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
+        if (विराम) { विराम.disabled = true; }
+        if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
         this._कर्मकरः.postMessage({ type: 'STEP', boardId: परिचयः });
       });
     }
     if (पुनःस्थापन) {
       पुनःस्थापन.addEventListener('click', () => {
-        if (!this._कर्मकरः) return;
+        if (!this._कर्मकरः || !this._जाँच_आवश्यक_मार्गदर्शनम्()) return;
         this._कर्मकरः.postMessage({ type: 'RESET' });
-        if (विराम) { विराम.hidden = true; विराम.disabled = true; }
-        if (आरम्भ) आरम्भ.hidden = false;
+        if (विराम) { विराम.disabled = true; }
+        if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
         this._पिन_अवस्था = {};
         this._परिपथ_अद्यतनम्();
       });
@@ -3356,6 +4187,8 @@ class अनुप्रयोगकवचम् extends HTMLElement {
 
   _हेक्स_भारणम्(हेक्स_पाठः) {
     if (!this._कर्मकरः || !हेक्स_पाठः) return;
+    this._फर्मवेयर_भारितम् = true;
+    this._सिमुलेटर_नियन्त्रण_अद्यतनम्();
     const फलकः = this.querySelector('#circuit-canvas .कैनवास-घटकम्[data-type="wokwi-arduino-uno"], #circuit-canvas .कैनवास-घटकम्[data-type="arduino-uno"]');
     const परिचयः = (फलकः && फलकः.dataset.id) || 'UNO_1';
     this._कर्मकरः.postMessage({ type: 'LOAD_HEX', boardId: परिचयः, hexText: हेक्स_पाठः });

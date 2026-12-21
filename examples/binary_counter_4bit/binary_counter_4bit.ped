@@ -1,0 +1,492 @@
+{
+  "format": "ped",
+  "version": "1.0",
+  "metadata": {
+    "name": "binary_counter_4bit",
+    "author": "PivotVLSI",
+    "description": "4-Bit Binary Counter on 4 LEDs (D8..D11 / PB0..PB3)"
+  },
+  "canvas": {
+    "width": 920,
+    "height": 760,
+    "zoom": 1
+  },
+  "objects": [
+    {
+      "id": "uno1",
+      "type": "wokwi-arduino-uno",
+      "x": 60,
+      "y": 280,
+      "rotation": 0
+    },
+    {
+      "id": "led1",
+      "type": "wokwi-led",
+      "x": 340,
+      "y": 100,
+      "rotation": 0
+    },
+    {
+      "id": "led2",
+      "type": "wokwi-led",
+      "x": 440,
+      "y": 100,
+      "rotation": 0
+    },
+    {
+      "id": "led3",
+      "type": "wokwi-led",
+      "x": 540,
+      "y": 100,
+      "rotation": 0
+    },
+    {
+      "id": "led4",
+      "type": "wokwi-led",
+      "x": 640,
+      "y": 100,
+      "rotation": 0
+    },
+    {
+      "id": "gnd1",
+      "type": "wokwi-gnd",
+      "x": 740,
+      "y": 140,
+      "rotation": 0
+    },
+    {
+      "id": "vcc_uno",
+      "type": "wokwi-vcc",
+      "x": 310,
+      "y": 600,
+      "rotation": 0,
+      "properties": {
+        "voltage": "5"
+      }
+    },
+    {
+      "id": "gnd_uno",
+      "type": "wokwi-gnd",
+      "x": 210,
+      "y": 660,
+      "rotation": 0
+    },
+    {
+      "id": "vcc_3v3",
+      "type": "wokwi-vcc",
+      "x": 70,
+      "y": 600,
+      "rotation": 0,
+      "properties": {
+        "voltage": "3.3"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D8"
+      },
+      "to": {
+        "objectId": "led1",
+        "pin": "A"
+      },
+      "points": [
+        [
+          410,
+          280
+        ],
+        [
+          410,
+          240
+        ],
+        [
+          350,
+          240
+        ],
+        [
+          350,
+          170
+        ]
+      ]
+    },
+    {
+      "id": "w2",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D9~"
+      },
+      "to": {
+        "objectId": "led2",
+        "pin": "A"
+      },
+      "points": [
+        [
+          450,
+          280
+        ],
+        [
+          450,
+          170
+        ]
+      ]
+    },
+    {
+      "id": "w3",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D10~"
+      },
+      "to": {
+        "objectId": "led3",
+        "pin": "A"
+      },
+      "points": [
+        [
+          490,
+          280
+        ],
+        [
+          490,
+          240
+        ],
+        [
+          550,
+          240
+        ],
+        [
+          550,
+          170
+        ]
+      ]
+    },
+    {
+      "id": "w4",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D11~"
+      },
+      "to": {
+        "objectId": "led4",
+        "pin": "A"
+      },
+      "points": [
+        [
+          530,
+          280
+        ],
+        [
+          530,
+          220
+        ],
+        [
+          650,
+          220
+        ],
+        [
+          650,
+          170
+        ]
+      ]
+    },
+    {
+      "id": "w5",
+      "from": {
+        "objectId": "led1",
+        "pin": "K"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          370,
+          170
+        ],
+        [
+          370,
+          200
+        ],
+        [
+          760,
+          200
+        ],
+        [
+          760,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "w6",
+      "from": {
+        "objectId": "led2",
+        "pin": "K"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          470,
+          170
+        ],
+        [
+          470,
+          200
+        ]
+      ]
+    },
+    {
+      "id": "w7",
+      "from": {
+        "objectId": "led3",
+        "pin": "K"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          570,
+          170
+        ],
+        [
+          570,
+          200
+        ]
+      ]
+    },
+    {
+      "id": "w8",
+      "from": {
+        "objectId": "led4",
+        "pin": "K"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          670,
+          170
+        ],
+        [
+          670,
+          200
+        ]
+      ]
+    },
+    {
+      "id": "w_vin",
+      "from": {
+        "objectId": "vcc_uno",
+        "pin": "+"
+      },
+      "to": {
+        "objectId": "uno1",
+        "pin": "VIN"
+      },
+      "points": [
+        [
+          330,
+          600
+        ],
+        [
+          330,
+          540
+        ]
+      ]
+    },
+    {
+      "id": "w_5v",
+      "from": {
+        "objectId": "uno1",
+        "pin": "5V"
+      },
+      "to": {
+        "objectId": "vcc_uno",
+        "pin": "+"
+      },
+      "points": [
+        [
+          210,
+          540
+        ],
+        [
+          210,
+          570
+        ],
+        [
+          330,
+          570
+        ]
+      ]
+    },
+    {
+      "id": "w_gnd",
+      "from": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "to": {
+        "objectId": "uno1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          230,
+          660
+        ],
+        [
+          230,
+          580
+        ],
+        [
+          250,
+          580
+        ],
+        [
+          250,
+          540
+        ]
+      ]
+    },
+    {
+      "id": "w_gnd2",
+      "from": {
+        "objectId": "uno1",
+        "pin": "GND"
+      },
+      "to": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          290,
+          540
+        ],
+        [
+          290,
+          580
+        ],
+        [
+          250,
+          580
+        ]
+      ]
+    },
+    {
+      "id": "w_gnd_top",
+      "from": {
+        "objectId": "uno1",
+        "pin": "GND"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          650,
+          280
+        ],
+        [
+          650,
+          260
+        ],
+        [
+          760,
+          260
+        ],
+        [
+          760,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "w_vneg",
+      "from": {
+        "objectId": "vcc_uno",
+        "pin": "-"
+      },
+      "to": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          330,
+          660
+        ],
+        [
+          230,
+          660
+        ]
+      ]
+    },
+    {
+      "id": "w_3v3",
+      "from": {
+        "objectId": "vcc_3v3",
+        "pin": "+"
+      },
+      "to": {
+        "objectId": "uno1",
+        "pin": "3.3V"
+      },
+      "points": [
+        [
+          90,
+          600
+        ],
+        [
+          90,
+          570
+        ],
+        [
+          170,
+          570
+        ],
+        [
+          170,
+          540
+        ]
+      ]
+    },
+    {
+      "id": "w_3v3_neg",
+      "from": {
+        "objectId": "vcc_3v3",
+        "pin": "-"
+      },
+      "to": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          90,
+          660
+        ],
+        [
+          230,
+          660
+        ]
+      ]
+    }
+  ],
+  "firmware": {
+    "c": "/* 4-Bit Binary Counter on D8..D11 (PB0..PB3) */\n#include <avr/io.h>\n#include <stdint.h>\n\nint main(void) {\n    DDRB |= 0x0F; /* PB0..PB3 outputs */\n    uint8_t count = 0;\n    while (1) {\n        PORTB = count & 0x0F;\n        count = (count + 1) & 0x0F;\n        for (volatile uint16_t i = 0; i < 65000; i++) { }\n    }\n}",
+    "asm": "; 4-Bit Binary Counter on PB0..PB3\nstart:\n    LDI  R16, 0x0F\n    OUT  DDRB, R16\n    LDI  R16, 0x00\nloop:\n    OUT  PORTB, R16\n    INC  R16\n    ANDI R16, 0x0F\n    LDI  R18, 0xFF\nd1: LDI  R19, 0xFF\nd2: DEC  R19\n    BRNE d2\n    DEC  R18\n    BRNE d1\n    RJMP loop",
+    "hex": ":100000000FE004B900E005B903950F702FEF3FEF43\n:0A0010003A95F1F72A95D9F7F6CFDB\n:00000001FF"
+  }
+}

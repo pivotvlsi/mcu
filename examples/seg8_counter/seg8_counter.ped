@@ -1,0 +1,610 @@
+{
+  "format": "ped",
+  "version": "1.0",
+  "metadata": {
+    "name": "seg8_counter",
+    "author": "",
+    "description": "",
+    "savedAt": "2026-12-21T16:28:25.701Z"
+  },
+  "canvas": {
+    "width": 2400,
+    "height": 1600,
+    "zoom": 1
+  },
+  "objects": [
+    {
+      "id": "uno1",
+      "type": "wokwi-arduino-uno",
+      "x": 60,
+      "y": 340,
+      "width": 740,
+      "height": 260,
+      "rotation": 0,
+      "properties": {}
+    },
+    {
+      "id": "seg1",
+      "type": "wokwi-7segment",
+      "x": 340,
+      "y": 100,
+      "width": 200,
+      "height": 140,
+      "rotation": 0,
+      "properties": {}
+    },
+    {
+      "id": "gnd1",
+      "type": "wokwi-gnd",
+      "x": 620,
+      "y": 180,
+      "width": 40,
+      "height": 40,
+      "rotation": 0,
+      "properties": {}
+    },
+    {
+      "id": "vcc_uno",
+      "type": "wokwi-vcc",
+      "x": 310,
+      "y": 660,
+      "width": 80,
+      "height": 60,
+      "rotation": 0,
+      "properties": {
+        "voltage": "5"
+      }
+    },
+    {
+      "id": "gnd_uno",
+      "type": "wokwi-gnd",
+      "x": 210,
+      "y": 720,
+      "width": 40,
+      "height": 40,
+      "rotation": 0,
+      "properties": {}
+    },
+    {
+      "id": "vcc_3v3",
+      "type": "wokwi-vcc",
+      "x": 70,
+      "y": 660,
+      "width": 80,
+      "height": 60,
+      "rotation": 0,
+      "properties": {
+        "voltage": "3.3"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "from": {
+        "objectId": "uno1",
+        "pin": "RX/D0"
+      },
+      "to": {
+        "objectId": "seg1",
+        "pin": "A"
+      },
+      "points": [
+        [
+          90,
+          340
+        ],
+        [
+          90,
+          40
+        ],
+        [
+          480,
+          40
+        ],
+        [
+          480,
+          100
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w2",
+      "from": {
+        "objectId": "uno1",
+        "pin": "TX/D1"
+      },
+      "to": {
+        "objectId": "seg1",
+        "pin": "B"
+      },
+      "points": [
+        [
+          130,
+          340
+        ],
+        [
+          130,
+          20
+        ],
+        [
+          520,
+          20
+        ],
+        [
+          520,
+          100
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w3",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D2"
+      },
+      "to": {
+        "objectId": "seg1",
+        "pin": "C"
+      },
+      "points": [
+        [
+          170,
+          340
+        ],
+        [
+          170,
+          280
+        ],
+        [
+          480,
+          280
+        ],
+        [
+          480,
+          240
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w4",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D3~"
+      },
+      "to": {
+        "objectId": "seg1",
+        "pin": "D"
+      },
+      "points": [
+        [
+          210,
+          340
+        ],
+        [
+          210,
+          300
+        ],
+        [
+          400,
+          300
+        ],
+        [
+          400,
+          240
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w5",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D4"
+      },
+      "to": {
+        "objectId": "seg1",
+        "pin": "E"
+      },
+      "points": [
+        [
+          250,
+          340
+        ],
+        [
+          250,
+          320
+        ],
+        [
+          360,
+          320
+        ],
+        [
+          360,
+          240
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w6",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D5~"
+      },
+      "to": {
+        "objectId": "seg1",
+        "pin": "F"
+      },
+      "points": [
+        [
+          290,
+          340
+        ],
+        [
+          290,
+          60
+        ],
+        [
+          400,
+          60
+        ],
+        [
+          400,
+          100
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w7",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D6~"
+      },
+      "to": {
+        "objectId": "seg1",
+        "pin": "G"
+      },
+      "points": [
+        [
+          330,
+          340
+        ],
+        [
+          330,
+          80
+        ],
+        [
+          360,
+          80
+        ],
+        [
+          360,
+          100
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w8",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D7"
+      },
+      "to": {
+        "objectId": "seg1",
+        "pin": "DP"
+      },
+      "points": [
+        [
+          370,
+          340
+        ],
+        [
+          370,
+          260
+        ],
+        [
+          520,
+          260
+        ],
+        [
+          520,
+          240
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w9",
+      "from": {
+        "objectId": "seg1",
+        "pin": "COM"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          440,
+          100
+        ],
+        [
+          440,
+          60
+        ],
+        [
+          640,
+          60
+        ],
+        [
+          640,
+          180
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w10",
+      "from": {
+        "objectId": "seg1",
+        "pin": "COM2"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          440,
+          240
+        ],
+        [
+          440,
+          330
+        ],
+        [
+          640,
+          330
+        ],
+        [
+          640,
+          180
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w_vin",
+      "from": {
+        "objectId": "vcc_uno",
+        "pin": "+"
+      },
+      "to": {
+        "objectId": "uno1",
+        "pin": "VIN"
+      },
+      "points": [
+        [
+          330,
+          660
+        ],
+        [
+          330,
+          600
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w_5v",
+      "from": {
+        "objectId": "uno1",
+        "pin": "5V"
+      },
+      "to": {
+        "objectId": "vcc_uno",
+        "pin": "+"
+      },
+      "points": [
+        [
+          210,
+          600
+        ],
+        [
+          210,
+          630
+        ],
+        [
+          330,
+          630
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w_gnd",
+      "from": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "to": {
+        "objectId": "uno1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          230,
+          720
+        ],
+        [
+          230,
+          640
+        ],
+        [
+          250,
+          640
+        ],
+        [
+          250,
+          600
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w_gnd2",
+      "from": {
+        "objectId": "uno1",
+        "pin": "GND"
+      },
+      "to": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          290,
+          600
+        ],
+        [
+          290,
+          640
+        ],
+        [
+          250,
+          640
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w_gnd_top",
+      "from": {
+        "objectId": "uno1",
+        "pin": "GND"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          650,
+          340
+        ],
+        [
+          650,
+          240
+        ],
+        [
+          640,
+          240
+        ],
+        [
+          640,
+          180
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w_vneg",
+      "from": {
+        "objectId": "vcc_uno",
+        "pin": "-"
+      },
+      "to": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          330,
+          720
+        ],
+        [
+          230,
+          720
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w_3v3",
+      "from": {
+        "objectId": "vcc_3v3",
+        "pin": "+"
+      },
+      "to": {
+        "objectId": "uno1",
+        "pin": "3.3V"
+      },
+      "points": [
+        [
+          90,
+          660
+        ],
+        [
+          90,
+          630
+        ],
+        [
+          170,
+          630
+        ],
+        [
+          170,
+          600
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "id": "w_3v3_neg",
+      "from": {
+        "objectId": "vcc_3v3",
+        "pin": "-"
+      },
+      "to": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          90,
+          720
+        ],
+        [
+          230,
+          720
+        ]
+      ],
+      "labels": []
+    }
+  ],
+  "solderDots": [
+    {
+      "x": 330,
+      "y": 630
+    },
+    {
+      "x": 250,
+      "y": 640
+    },
+    {
+      "x": 640,
+      "y": 240
+    }
+  ],
+  "firmware": {
+    "c": "/*\n * 8-Segment LED Display 0-9 Counter (ATmega328P / Arduino Uno)\n * Wiring: D0..D6 -> A..G, D7 -> DP, COM/COM2 -> GND\n */\n#include <avr/io.h>\n#include <stdint.h>\n\nstatic const uint8_t SEG_DIGITS[10] = {\n    0x3F, 0x06, 0x5B, 0x4F, 0x66,\n    0x6D, 0x7D, 0x07, 0x7F, 0x6F\n};\n\nvolatile uint8_t  current_digit = 0;\nvolatile uint16_t step_count    = 0;\n\nstatic void uart_init(void) {\n    UBRR0H = 0;\n    UBRR0L = 103;\n    UCSR0B = (1 << TXEN0) | (1 << RXEN0);\n    UCSR0C = (1 << UCSZ01) | (1 << UCSZ00);\n}\n\nstatic void uart_tx(char c) {\n    while (!(UCSR0A & (1 << UDRE0))) { }\n    UDR0 = (uint8_t)c;\n}\n\nstatic void uart_print_digit(uint8_t d) {\n    const char *prefix = \"Digit: \";\n    while (*prefix) { uart_tx(*prefix++); }\n    uart_tx((char)('0' + d));\n    uart_tx('\\n');\n}\n\nstatic void delay_loop(void) {\n    for (volatile uint32_t t = 0; t < 60000; t++) {\n        __asm__ volatile (\"nop\");\n    }\n}\n\nint main(void) {\n    DDRD = 0xFF;\n    DDRB |= (1 << PB5);\n    uart_init();\n    while (1) {\n        uint8_t d = current_digit;\n        PORTD = SEG_DIGITS[d] | ((d & 1) ? 0x80 : 0x00);\n        PORTB ^= (1 << PB5);\n        uart_print_digit(d);\n        step_count++;\n        current_digit = (d + 1) % 10;\n        delay_loop();\n    }\n}",
+    "asm": "examples\\seg8_counter\\seg8_counter.elf:     file format elf32-avr\n\n\nDisassembly of section .text:\n\n00000000 <__vectors>:\n   0:\t0c 94 34 00 \tjmp\t0x68\t; 0x68 <__ctors_end>\n   4:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n   8:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n   c:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  10:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  14:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  18:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  1c:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  20:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  24:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  28:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  2c:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  30:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  34:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  38:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  3c:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  40:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  44:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  48:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  4c:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  50:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  54:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  58:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  5c:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  60:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n  64:\t0c 94 51 00 \tjmp\t0xa2\t; 0xa2 <__bad_interrupt>\n\n00000068 <__ctors_end>:\n  68:\t11 24       \teor\tr1, r1\n  6a:\t1f be       \tout\t0x3f, r1\t; 63\n  6c:\tcf ef       \tldi\tr28, 0xFF\t; 255\n  6e:\td8 e0       \tldi\tr29, 0x08\t; 8\n  70:\tde bf       \tout\t0x3e, r29\t; 62\n  72:\tcd bf       \tout\t0x3d, r28\t; 61\n\n00000074 <__do_copy_data>:\n  74:\t11 e0       \tldi\tr17, 0x01\t; 1\n  76:\ta0 e0       \tldi\tr26, 0x00\t; 0\n  78:\tb1 e0       \tldi\tr27, 0x01\t; 1\n  7a:\tec ed       \tldi\tr30, 0xDC\t; 220\n  7c:\tf1 e0       \tldi\tr31, 0x01\t; 1\n  7e:\t02 c0       \trjmp\t.+4      \t; 0x84 <__do_copy_data+0x10>\n  80:\t05 90       \tlpm\tr0, Z+\n  82:\t0d 92       \tst\tX+, r0\n  84:\ta2 31       \tcpi\tr26, 0x12\t; 18\n  86:\tb1 07       \tcpc\tr27, r17\n  88:\td9 f7       \tbrne\t.-10     \t; 0x80 <__do_copy_data+0xc>\n\n0000008a <__do_clear_bss>:\n  8a:\t21 e0       \tldi\tr18, 0x01\t; 1\n  8c:\ta2 e1       \tldi\tr26, 0x12\t; 18\n  8e:\tb1 e0       \tldi\tr27, 0x01\t; 1\n  90:\t01 c0       \trjmp\t.+2      \t; 0x94 <.do_clear_bss_start>\n\n00000092 <.do_clear_bss_loop>:\n  92:\t1d 92       \tst\tX+, r1\n\n00000094 <.do_clear_bss_start>:\n  94:\ta5 31       \tcpi\tr26, 0x15\t; 21\n  96:\tb2 07       \tcpc\tr27, r18\n  98:\te1 f7       \tbrne\t.-8      \t; 0x92 <.do_clear_bss_loop>\n  9a:\t0e 94 5a 00 \tcall\t0xb4\t; 0xb4 <main>\n  9e:\t0c 94 ec 00 \tjmp\t0x1d8\t; 0x1d8 <_exit>\n\n000000a2 <__bad_interrupt>:\n  a2:\t0c 94 00 00 \tjmp\t0\t; 0x0 <__vectors>\n\n000000a6 <uart_tx>:\n    UCSR0B = (1 << TXEN0) | (1 << RXEN0);\n    UCSR0C = (1 << UCSZ01) | (1 << UCSZ00); /* 8N1 */\n}\n\nstatic void uart_tx(char c) {\n    while (!(UCSR0A & (1 << UDRE0))) { }\n  a6:\t90 91 c0 00 \tlds\tr25, 0x00C0\t; 0x8000c0 <__DATA_REGION_ORIGIN__+0x60>\n  aa:\t95 ff       \tsbrs\tr25, 5\n  ac:\tfc cf       \trjmp\t.-8      \t; 0xa6 <uart_tx>\n    UDR0 = (uint8_t)c;\n  ae:\t80 93 c6 00 \tsts\t0x00C6, r24\t; 0x8000c6 <__DATA_REGION_ORIGIN__+0x66>\n}\n  b2:\t08 95       \tret\n\n000000b4 <main>:\n    for (volatile uint32_t t = 0; t < 60000; t++) {\n        __asm__ volatile (\"nop\");\n    }\n}\n\nint main(void) {\n  b4:\tcf 93       \tpush\tr28\n  b6:\tdf 93       \tpush\tr29\n  b8:\t00 d0       \trcall\t.+0      \t; 0xba <main+0x6>\n  ba:\t00 d0       \trcall\t.+0      \t; 0xbc <main+0x8>\n  bc:\tcd b7       \tin\tr28, 0x3d\t; 61\n  be:\tde b7       \tin\tr29, 0x3e\t; 62\n    DDRD = 0xFF;        /* D0..D7 as outputs for 8-segment (A..G + DP) */\n  c0:\t8f ef       \tldi\tr24, 0xFF\t; 255\n  c2:\t8a b9       \tout\t0x0a, r24\t; 10\n    DDRB |= (1 << PB5); /* D13 heartbeat LED output */\n  c4:\t25 9a       \tsbi\t0x04, 5\t; 4\n/* Debug-inspectable global state in SRAM */\nvolatile uint8_t  current_digit = 0;\nvolatile uint16_t step_count    = 0;\n\nstatic void uart_init(void) {\n    UBRR0H = 0;\n  c6:\t10 92 c5 00 \tsts\t0x00C5, r1\t; 0x8000c5 <__DATA_REGION_ORIGIN__+0x65>\n    UBRR0L = 103;                       /* 9600 baud @ 16 MHz */\n  ca:\t87 e6       \tldi\tr24, 0x67\t; 103\n  cc:\t80 93 c4 00 \tsts\t0x00C4, r24\t; 0x8000c4 <__DATA_REGION_ORIGIN__+0x64>\n    UCSR0B = (1 << TXEN0) | (1 << RXEN0);\n  d0:\t88 e1       \tldi\tr24, 0x18\t; 24\n  d2:\t80 93 c1 00 \tsts\t0x00C1, r24\t; 0x8000c1 <__DATA_REGION_ORIGIN__+0x61>\n    UCSR0C = (1 << UCSZ01) | (1 << UCSZ00); /* 8N1 */\n  d6:\t86 e0       \tldi\tr24, 0x06\t; 6\n  d8:\t80 93 c2 00 \tsts\t0x00C2, r24\t; 0x8000c2 <__DATA_REGION_ORIGIN__+0x62>\n\n    while (1) {\n        uint8_t d = current_digit;\n        /* Light segments A..G, plus DP (bit 7) on odd digits */\n        PORTD = SEG_DIGITS[d] | ((d & 1) ? 0x80 : 0x00);\n        PORTB ^= (1 << PB5);            /* Toggle D13 heartbeat */\n  dc:\t20 e2       \tldi\tr18, 0x20\t; 32\n  de:\td2 2e       \tmov\tr13, r18\n        uart_print_digit(d);            /* Log to Serial Monitor */\n\n        step_count++;\n        current_digit = (d + 1) % 10;\n  e0:\t3a e0       \tldi\tr19, 0x0A\t; 10\n  e2:\te3 2e       \tmov\tr14, r19\n  e4:\tf1 2c       \tmov\tr15, r1\n    DDRD = 0xFF;        /* D0..D7 as outputs for 8-segment (A..G + DP) */\n    DDRB |= (1 << PB5); /* D13 heartbeat LED output */\n    uart_init();\n\n    while (1) {\n        uint8_t d = current_digit;\n  e6:\tc0 90 14 01 \tlds\tr12, 0x0114\t; 0x800114 <current_digit>\n        /* Light segments A..G, plus DP (bit 7) on odd digits */\n        PORTD = SEG_DIGITS[d] | ((d & 1) ? 0x80 : 0x00);\n  ea:\t0c 2d       \tmov\tr16, r12\n  ec:\t10 e0       \tldi\tr17, 0x00\t; 0\n  ee:\tf8 01       \tmovw\tr30, r16\n  f0:\te0 50       \tsubi\tr30, 0x00\t; 0\n  f2:\tff 4f       \tsbci\tr31, 0xFF\t; 255\n  f4:\t98 01       \tmovw\tr18, r16\n  f6:\t36 95       \tlsr\tr19\n  f8:\t32 2f       \tmov\tr19, r18\n  fa:\t22 27       \teor\tr18, r18\n  fc:\t37 95       \tror\tr19\n  fe:\t27 95       \tror\tr18\n 100:\t80 81       \tld\tr24, Z\n 102:\t82 2b       \tor\tr24, r18\n 104:\t8b b9       \tout\t0x0b, r24\t; 11\n        PORTB ^= (1 << PB5);            /* Toggle D13 heartbeat */\n 106:\t85 b1       \tin\tr24, 0x05\t; 5\n 108:\t8d 25       \teor\tr24, r13\n 10a:\t85 b9       \tout\t0x05, r24\t; 5\n 10c:\t9a e0       \tldi\tr25, 0x0A\t; 10\n 10e:\ta9 2e       \tmov\tr10, r25\n 110:\t91 e0       \tldi\tr25, 0x01\t; 1\n 112:\tb9 2e       \tmov\tr11, r25\n    UDR0 = (uint8_t)c;\n}\n\nstatic void uart_print_digit(uint8_t d) {\n    const char *prefix = \"Digit: \";\n    while (*prefix) {\n 114:\tf5 01       \tmovw\tr30, r10\n 116:\t81 91       \tld\tr24, Z+\n 118:\t5f 01       \tmovw\tr10, r30\n 11a:\t81 11       \tcpse\tr24, r1\n 11c:\t32 c0       \trjmp\t.+100    \t; 0x182 <main+0xce>\n        uart_tx(*prefix++);\n    }\n    uart_tx((char)('0' + d));\n 11e:\t80 e3       \tldi\tr24, 0x30\t; 48\n 120:\t8c 0d       \tadd\tr24, r12\n 122:\t0e 94 53 00 \tcall\t0xa6\t; 0xa6 <uart_tx>\n    uart_tx('\\n');\n 126:\t8a e0       \tldi\tr24, 0x0A\t; 10\n 128:\t0e 94 53 00 \tcall\t0xa6\t; 0xa6 <uart_tx>\n        /* Light segments A..G, plus DP (bit 7) on odd digits */\n        PORTD = SEG_DIGITS[d] | ((d & 1) ? 0x80 : 0x00);\n        PORTB ^= (1 << PB5);            /* Toggle D13 heartbeat */\n        uart_print_digit(d);            /* Log to Serial Monitor */\n\n        step_count++;\n 12c:\t80 91 12 01 \tlds\tr24, 0x0112\t; 0x800112 <__data_end>\n 130:\t90 91 13 01 \tlds\tr25, 0x0113\t; 0x800113 <__data_end+0x1>\n 134:\t01 96       \tadiw\tr24, 0x01\t; 1\n 136:\t90 93 13 01 \tsts\t0x0113, r25\t; 0x800113 <__data_end+0x1>\n 13a:\t80 93 12 01 \tsts\t0x0112, r24\t; 0x800112 <__data_end>\n        current_digit = (d + 1) % 10;\n 13e:\tc8 01       \tmovw\tr24, r16\n 140:\t01 96       \tadiw\tr24, 0x01\t; 1\n 142:\tb7 01       \tmovw\tr22, r14\n 144:\t0e 94 c4 00 \tcall\t0x188\t; 0x188 <__divmodhi4>\n 148:\t80 93 14 01 \tsts\t0x0114, r24\t; 0x800114 <current_digit>\n    uart_tx((char)('0' + d));\n    uart_tx('\\n');\n}\n\nstatic void delay_loop(void) {\n    for (volatile uint32_t t = 0; t < 60000; t++) {\n 14c:\t19 82       \tstd\tY+1, r1\t; 0x01\n 14e:\t1a 82       \tstd\tY+2, r1\t; 0x02\n 150:\t1b 82       \tstd\tY+3, r1\t; 0x03\n 152:\t1c 82       \tstd\tY+4, r1\t; 0x04\n 154:\t89 81       \tldd\tr24, Y+1\t; 0x01\n 156:\t9a 81       \tldd\tr25, Y+2\t; 0x02\n 158:\tab 81       \tldd\tr26, Y+3\t; 0x03\n 15a:\tbc 81       \tldd\tr27, Y+4\t; 0x04\n 15c:\t80 36       \tcpi\tr24, 0x60\t; 96\n 15e:\t9a 4e       \tsbci\tr25, 0xEA\t; 234\n 160:\ta1 05       \tcpc\tr26, r1\n 162:\tb1 05       \tcpc\tr27, r1\n 164:\t08 f0       \tbrcs\t.+2      \t; 0x168 <main+0xb4>\n 166:\tbf cf       \trjmp\t.-130    \t; 0xe6 <main+0x32>\n        __asm__ volatile (\"nop\");\n 168:\t00 00       \tnop\n    uart_tx((char)('0' + d));\n    uart_tx('\\n');\n}\n\nstatic void delay_loop(void) {\n    for (volatile uint32_t t = 0; t < 60000; t++) {\n 16a:\t89 81       \tldd\tr24, Y+1\t; 0x01\n 16c:\t9a 81       \tldd\tr25, Y+2\t; 0x02\n 16e:\tab 81       \tldd\tr26, Y+3\t; 0x03\n 170:\tbc 81       \tldd\tr27, Y+4\t; 0x04\n 172:\t01 96       \tadiw\tr24, 0x01\t; 1\n 174:\ta1 1d       \tadc\tr26, r1\n 176:\tb1 1d       \tadc\tr27, r1\n 178:\t89 83       \tstd\tY+1, r24\t; 0x01\n 17a:\t9a 83       \tstd\tY+2, r25\t; 0x02\n 17c:\tab 83       \tstd\tY+3, r26\t; 0x03\n 17e:\tbc 83       \tstd\tY+4, r27\t; 0x04\n 180:\te9 cf       \trjmp\t.-46     \t; 0x154 <main+0xa0>\n}\n\nstatic void uart_print_digit(uint8_t d) {\n    const char *prefix = \"Digit: \";\n    while (*prefix) {\n        uart_tx(*prefix++);\n 182:\t0e 94 53 00 \tcall\t0xa6\t; 0xa6 <uart_tx>\n 186:\tc6 cf       \trjmp\t.-116    \t; 0x114 <main+0x60>\n\n00000188 <__divmodhi4>:\n 188:\t97 fb       \tbst\tr25, 7\n 18a:\t07 2e       \tmov\tr0, r23\n 18c:\t16 f4       \tbrtc\t.+4      \t; 0x192 <__divmodhi4+0xa>\n 18e:\t00 94       \tcom\tr0\n 190:\t07 d0       \trcall\t.+14     \t; 0x1a0 <__divmodhi4_neg1>\n 192:\t77 fd       \tsbrc\tr23, 7\n 194:\t09 d0       \trcall\t.+18     \t; 0x1a8 <__divmodhi4_neg2>\n 196:\t0e 94 d8 00 \tcall\t0x1b0\t; 0x1b0 <__udivmodhi4>\n 19a:\t07 fc       \tsbrc\tr0, 7\n 19c:\t05 d0       \trcall\t.+10     \t; 0x1a8 <__divmodhi4_neg2>\n 19e:\t3e f4       \tbrtc\t.+14     \t; 0x1ae <__divmodhi4_exit>\n\n000001a0 <__divmodhi4_neg1>:\n 1a0:\t90 95       \tcom\tr25\n 1a2:\t81 95       \tneg\tr24\n 1a4:\t9f 4f       \tsbci\tr25, 0xFF\t; 255\n 1a6:\t08 95       \tret\n\n000001a8 <__divmodhi4_neg2>:\n 1a8:\t70 95       \tcom\tr23\n 1aa:\t61 95       \tneg\tr22\n 1ac:\t7f 4f       \tsbci\tr23, 0xFF\t; 255\n\n000001ae <__divmodhi4_exit>:\n 1ae:\t08 95       \tret\n\n000001b0 <__udivmodhi4>:\n 1b0:\taa 1b       \tsub\tr26, r26\n 1b2:\tbb 1b       \tsub\tr27, r27\n 1b4:\t51 e1       \tldi\tr21, 0x11\t; 17\n 1b6:\t07 c0       \trjmp\t.+14     \t; 0x1c6 <__udivmodhi4_ep>\n\n000001b8 <__udivmodhi4_loop>:\n 1b8:\taa 1f       \tadc\tr26, r26\n 1ba:\tbb 1f       \tadc\tr27, r27\n 1bc:\ta6 17       \tcp\tr26, r22\n 1be:\tb7 07       \tcpc\tr27, r23\n 1c0:\t10 f0       \tbrcs\t.+4      \t; 0x1c6 <__udivmodhi4_ep>\n 1c2:\ta6 1b       \tsub\tr26, r22\n 1c4:\tb7 0b       \tsbc\tr27, r23\n\n000001c6 <__udivmodhi4_ep>:\n 1c6:\t88 1f       \tadc\tr24, r24\n 1c8:\t99 1f       \tadc\tr25, r25\n 1ca:\t5a 95       \tdec\tr21\n 1cc:\ta9 f7       \tbrne\t.-22     \t; 0x1b8 <__udivmodhi4_loop>\n 1ce:\t80 95       \tcom\tr24\n 1d0:\t90 95       \tcom\tr25\n 1d2:\tbc 01       \tmovw\tr22, r24\n 1d4:\tcd 01       \tmovw\tr24, r26\n 1d6:\t08 95       \tret\n\n000001d8 <_exit>:\n 1d8:\tf8 94       \tcli\n\n000001da <__stop_program>:\n 1da:\tff cf       \trjmp\t.-2      \t; 0x1da <__stop_program>",
+    "hex": ":100000000C9434000C9451000C9451000C94510049\n:100010000C9451000C9451000C9451000C9451001C\n:100020000C9451000C9451000C9451000C9451000C\n:100030000C9451000C9451000C9451000C945100FC\n:100040000C9451000C9451000C9451000C945100EC\n:100050000C9451000C9451000C9451000C945100DC\n:100060000C9451000C94510011241FBECFEFD8E026\n:10007000DEBFCDBF11E0A0E0B1E0ECEDF1E002C0E9\n:1000800005900D92A231B107D9F721E0A2E1B1E0CC\n:1000900001C01D92A531B207E1F70E945A000C94ED\n:1000A000EC000C9400009091C00095FFFCCF809371\n:1000B000C6000895CF93DF9300D000D0CDB7DEB750\n:1000C0008FEF8AB9259A1092C50087E68093C40005\n:1000D00088E18093C10086E08093C20020E2D22EA6\n:1000E0003AE0E32EF12CC09014010C2D10E0F80141\n:1000F000E050FF4F98013695322F222737952795EC\n:100100008081822B8BB985B18D2585B99AE0A92E86\n:1001100091E0B92EF50181915F01811132C080E338\n:100120008C0D0E9453008AE00E94530080911201BE\n:100130009091130101969093130180931201C801CD\n:100140000196B7010E94C4008093140119821A829B\n:100150001B821C8289819A81AB81BC8180369A4E38\n:10016000A105B10508F0BFCF000089819A81AB815C\n:10017000BC810196A11DB11D89839A83AB83BC8389\n:10018000E9CF0E945300C6CF97FB072E16F40094C8\n:1001900007D077FD09D00E94D80007FC05D03EF4B7\n:1001A000909581959F4F0895709561957F4F089523\n:1001B000AA1BBB1B51E107C0AA1FBB1FA617B7078D\n:1001C00010F0A61BB70B881F991F5A95A9F78095A9\n:0C01D0009095BC01CD010895F894FFCF7C\n:1001DC003F065B4F666D7D077F6F44696769743AB4\n:0201EC002000F1\n:00000001FF"
+  }
+}

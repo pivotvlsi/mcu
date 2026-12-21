@@ -1,0 +1,329 @@
+{
+  "format": "ped",
+  "version": "1.0",
+  "metadata": {
+    "name": "led_blink",
+    "author": "PivotVLSI",
+    "description": "LED Blink on D13 (PB5) — ATmega328P / Arduino Uno"
+  },
+  "canvas": {
+    "width": 920,
+    "height": 740,
+    "zoom": 1
+  },
+  "objects": [
+    {
+      "id": "uno1",
+      "type": "wokwi-arduino-uno",
+      "x": 60,
+      "y": 260,
+      "rotation": 0
+    },
+    {
+      "id": "led1",
+      "type": "wokwi-led",
+      "x": 580,
+      "y": 100,
+      "rotation": 0
+    },
+    {
+      "id": "gnd1",
+      "type": "wokwi-gnd",
+      "x": 680,
+      "y": 140,
+      "rotation": 0
+    },
+    {
+      "id": "vcc_uno",
+      "type": "wokwi-vcc",
+      "x": 310,
+      "y": 580,
+      "rotation": 0,
+      "properties": {
+        "voltage": "5"
+      }
+    },
+    {
+      "id": "gnd_uno",
+      "type": "wokwi-gnd",
+      "x": 210,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "id": "vcc_3v3",
+      "type": "wokwi-vcc",
+      "x": 70,
+      "y": 580,
+      "rotation": 0,
+      "properties": {
+        "voltage": "3.3"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "from": {
+        "objectId": "uno1",
+        "pin": "D13"
+      },
+      "to": {
+        "objectId": "led1",
+        "pin": "A"
+      },
+      "points": [
+        [
+          610,
+          260
+        ],
+        [
+          610,
+          220
+        ],
+        [
+          590,
+          220
+        ],
+        [
+          590,
+          170
+        ]
+      ]
+    },
+    {
+      "id": "w2",
+      "from": {
+        "objectId": "led1",
+        "pin": "K"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          610,
+          170
+        ],
+        [
+          610,
+          200
+        ],
+        [
+          700,
+          200
+        ],
+        [
+          700,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "w_vin",
+      "from": {
+        "objectId": "vcc_uno",
+        "pin": "+"
+      },
+      "to": {
+        "objectId": "uno1",
+        "pin": "VIN"
+      },
+      "points": [
+        [
+          330,
+          580
+        ],
+        [
+          330,
+          520
+        ]
+      ]
+    },
+    {
+      "id": "w_5v",
+      "from": {
+        "objectId": "uno1",
+        "pin": "5V"
+      },
+      "to": {
+        "objectId": "vcc_uno",
+        "pin": "+"
+      },
+      "points": [
+        [
+          210,
+          520
+        ],
+        [
+          210,
+          550
+        ],
+        [
+          330,
+          550
+        ]
+      ]
+    },
+    {
+      "id": "w_gnd",
+      "from": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "to": {
+        "objectId": "uno1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          230,
+          640
+        ],
+        [
+          230,
+          560
+        ],
+        [
+          250,
+          560
+        ],
+        [
+          250,
+          520
+        ]
+      ]
+    },
+    {
+      "id": "w_gnd2",
+      "from": {
+        "objectId": "uno1",
+        "pin": "GND"
+      },
+      "to": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          290,
+          520
+        ],
+        [
+          290,
+          560
+        ],
+        [
+          250,
+          560
+        ]
+      ]
+    },
+    {
+      "id": "w_gnd_top",
+      "from": {
+        "objectId": "uno1",
+        "pin": "GND"
+      },
+      "to": {
+        "objectId": "gnd1",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          650,
+          260
+        ],
+        [
+          650,
+          200
+        ],
+        [
+          700,
+          200
+        ],
+        [
+          700,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "w_vneg",
+      "from": {
+        "objectId": "vcc_uno",
+        "pin": "-"
+      },
+      "to": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          330,
+          640
+        ],
+        [
+          230,
+          640
+        ]
+      ]
+    },
+    {
+      "id": "w_3v3",
+      "from": {
+        "objectId": "vcc_3v3",
+        "pin": "+"
+      },
+      "to": {
+        "objectId": "uno1",
+        "pin": "3.3V"
+      },
+      "points": [
+        [
+          90,
+          580
+        ],
+        [
+          90,
+          550
+        ],
+        [
+          170,
+          550
+        ],
+        [
+          170,
+          520
+        ]
+      ]
+    },
+    {
+      "id": "w_3v3_neg",
+      "from": {
+        "objectId": "vcc_3v3",
+        "pin": "-"
+      },
+      "to": {
+        "objectId": "gnd_uno",
+        "pin": "GND"
+      },
+      "points": [
+        [
+          90,
+          640
+        ],
+        [
+          230,
+          640
+        ]
+      ]
+    }
+  ],
+  "firmware": {
+    "c": "/* LED Blink on D13 (PB5) — ATmega328P / Arduino Uno */\n#include <avr/io.h>\n#include <stdint.h>\n\nint main(void) {\n    DDRB |= (1 << PB5);\n    while (1) {\n        PORTB ^= (1 << PB5);\n        for (volatile uint16_t i = 0; i < 65000; i++) { }\n    }\n}",
+    "asm": "; LED Blink on D13 (PB5)\nstart:\n    SBI DDRB, 5\n    LDI R16, 0x20\nloop:\n    IN  R17, PORTB\n    EOR R17, R16\n    OUT PORTB, R17\n    LDI R18, 0xFF\nd1: LDI R19, 0xFF\nd2: DEC R19\n    BRNE d2\n    DEC R18\n    BRNE d1\n    RJMP loop",
+    "hex": ":10000000259A00E215B1102715B92FEF3FEF3A9569\n:08001000F1F72A95D9F7F6CFAC\n:00000001FF"
+  }
+}
