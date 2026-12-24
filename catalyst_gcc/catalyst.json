@@ -1,0 +1,9 @@
+{
+  "appsail": [
+    {
+      "source": "docker://pivotvlsi-mcu-gcc:latest",
+      "name": "embedded1gcc",
+      "port": 9000
+    }
+  ]
+}

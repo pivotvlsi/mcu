@@ -1,10 +1,9 @@
-FROM alpine:3.19
+FROM alpine:3.21
 
-RUN apk add --no-cache nodejs npm avr-gcc avr-libc binutils-avr
+RUN apk add --no-cache nodejs npm gcc-avr avr-libc binutils-avr
 
 WORKDIR /app
 COPY package.json ./
-RUN npm ci --production
 COPY index.js ./
 
 EXPOSE 9000

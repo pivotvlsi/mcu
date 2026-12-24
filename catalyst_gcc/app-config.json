@@ -1,0 +1,6 @@
+{
+  "command": "node index.js",
+  "stack": "node18",
+  "port": 9000,
+  "memory": 512
+}
