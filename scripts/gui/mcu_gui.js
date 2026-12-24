@@ -2568,37 +2568,28 @@ void protocol_handler(void) {
     const नाम_ped = this.querySelector('#ped-name-input');
     const लेखक_ped = this.querySelector('#ped-author-input');
     const विवरण_ped = this.querySelector('#ped-desc-input');
-    const समान_सञ्चिका_लेखनम् = async (दत्तः) => {
-      if (!this._सञ्चिका_हस्तकः) return false;
-      try {
-        if (typeof this._सञ्चिका_हस्तकः.queryPermission === 'function') {
-          let अनुमतिः = await this._सञ्चिका_हस्तकः.queryPermission({ mode: 'readwrite' });
-          if (अनुमतिः !== 'granted' && typeof this._सञ्चिका_हस्तकः.requestPermission === 'function') {
-            अनुमतिः = await this._सञ्चिका_हस्तकः.requestPermission({ mode: 'readwrite' });
-          }
-          if (अनुमतिः !== 'granted') return false;
-        }
-        const लेखकः = await this._सञ्चिका_हस्तकः.createWritable({ keepExistingData: false });
-        await लेखकः.write(JSON.stringify(दत्तः, null, 2));
-        await लेखकः.close();
-        return true;
-      } catch (त्रुटिः) {
-        const अभिलेखः = this.querySelector('#debug-log');
-        if (अभिलेखः) अभिलेखः.textContent += `\nSave error: ${त्रुटिः?.message || त्रुटिः}`;
-        return false;
-      }
-    };
-    const ब्लॉब_डाउनलोड = (नाम, दत्तः) => {
-      const खण्ड = new Blob([JSON.stringify(दत्तः, null, 2)], { type: 'application/json' });
-      const कडी = document.createElement('a');
-      कडी.href = URL.createObjectURL(खण्ड);
-      कडी.download = `${नाम}.ped`;
-      document.body.appendChild(कडी);
-      कडी.click();
-      कडी.remove();
-      setTimeout(() => URL.revokeObjectURL(कडी.href), 1000);
+    const _सूचना_प्रदर्शनम् = (पाठम्, चेतावनी = false, अवधिः = 4000) => {
+      const सूचना = this.querySelector('#erc-toast');
+      if (!सूचना) return;
+      सूचना.textContent = पाठम्;
+      सूचना.className = चेतावनी ? 'सूचना-पट्टिका चेतावनी' : 'सूचना-पट्टिका';
+      सूचना.hidden = false;
+      clearTimeout(this._सूचना_समय);
+      this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, अवधिः);
     };
     const संग्रह_निष्पादनम् = async () => {
+      const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
+      const एपीआई = window.पीवोट_प्रमाणीकरणम्?.पूर्वनिर्धारित_एपीआई || '';
+      if (!सत्र?.token) {
+        संग्रह_संवाद.hidden = true;
+        _सूचना_प्रदर्शनम्('Sign in to save your project to cloud', true, 5000);
+        return;
+      }
+      if (!एपीआई) {
+        संग्रह_संवाद.hidden = true;
+        _सूचना_प्रदर्शनम्('Cloud save not configured — contact admin', true, 5000);
+        return;
+      }
       const नाम = ((नाम_ped ? नाम_ped.value : '').trim() || this._अन्तिम_सञ्चिका_नाम || 'circuit').replace(/\.ped$/i, '');
       const दत्तः = this._ped_निर्माणम्({
         name: नाम,
@@ -2615,38 +2606,25 @@ void protocol_handler(void) {
       if (शीर्षनाम) शीर्षनाम.textContent = `${नाम}.ped`;
       संग्रह_संवाद.hidden = true;
 
-      const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
-      const एपीआई = window.पीवोट_प्रमाणीकरणम्?.पूर्वनिर्धारित_एपीआई || '';
-      let मेघ_सफल = false;
-
-      if (सत्र?.token && एपीआई) {
-        try {
-          const यूआरएल = this._मेघ_परियोजना_आईडी
-            ? `${एपीआई}/projects/${this._मेघ_परियोजना_आईडी}`
-            : `${एपीआई}/projects`;
-          const विधि = this._मेघ_परियोजना_आईडी ? 'PUT' : 'POST';
-          const प्रतिक्रिया = await fetch(यूआरएल, {
-            method: विधि,
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${सत्र.token}` },
-            body: JSON.stringify(दत्तः)
-          });
-          const फलम् = await प्रतिक्रिया.json();
-          if (फलम_.ok) {
-            if (फलम_.id) this._मेघ_परियोजना_आईडी = फलम_.id;
-            मेघ_सफल = true;
-          }
-        } catch (_) {}
-      }
-
-      const सूचना = this.querySelector('#erc-toast');
-      if (सूचना && सूचना.hidden) {
-        सूचना.textContent = मेघ_सफल
-          ? `Saved to cloud: ${नाम}.ped`
-          : (सत्र?.token ? `Cloud save failed — sign in again` : `Sign in to save to cloud`);
-        सूचना.className = मेघ_सफल ? 'सूचना-पट्टिका' : 'सूचना-पट्टिका चेतावनी';
-        सूचना.hidden = false;
-        clearTimeout(this._सूचना_समय);
-        this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, 4000);
+      try {
+        const यूआरएल = this._मेघ_परियोजना_आईडी
+          ? `${एपीआई}/projects/${this._मेघ_परियोजना_आईडी}`
+          : `${एपीआई}/projects`;
+        const विधि = this._मेघ_परियोजना_आईडी ? 'PUT' : 'POST';
+        const प्रतिक्रिया = await fetch(यूआरएल, {
+          method: विधि,
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${सत्र.token}` },
+          body: JSON.stringify(दत्तः)
+        });
+        const फलम् = await प्रतिक्रिया.json();
+        if (फलम_.ok) {
+          if (फलम_.id) this._मेघ_परियोजना_आईडी = फलम_.id;
+          _सूचना_प्रदर्शनम्(`Saved to cloud: ${नाम}.ped`);
+        } else {
+          _सूचना_प्रदर्शनम्(`Cloud save failed: ${फलम_.error || 'unknown error'}`, true);
+        }
+      } catch (त्रुटिः) {
+        _सूचना_प्रदर्शनम्(`Cloud save failed — check connection`, true);
       }
     };
     if (जाँच_संग्रह_बटन्) {

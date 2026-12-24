@@ -184,12 +184,15 @@ function कैटलिस्ट_सारणी_प्राप्तिः(�
     async परियोजना_संग्रहः(ईमेल, आईडी, दत्तः) {
       const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
       const अभी = new Date().toISOString();
+      const संचिका_नाम = `${ईमेल}/${आईडी}.ped`;
+      const स्ट्रेटस_फोल्डर = अनुप्रयोगः.filestore().folder(process.env.STRATUS_FOLDER_ID || 1);
+      await स्ट्रेटस_फोल्डर.uploadFile({ name: संचिका_नाम, data: Buffer.from(JSON.stringify(दत्तः), 'utf8') });
       await परियोजना_सारणी.insertItems({
         item: NoSQLItem.from({
           email: ईमेल,
           id: आईडी,
           name: दत्तः.meta?.name || 'Untitled',
-          ped_data: JSON.stringify(दत्तः),
+          stratus_path: संचिका_नाम,
           created_at: अभी,
           updated_at: अभी
         }),
@@ -204,21 +207,38 @@ function कैटलिस्ट_सारणी_प्राप्तिः(�
       });
       const वस्तु = Array.isArray(फलम्?.get) ? फलम_.get[0] : फलम्?.item || null;
       if (!वस्तु) return null;
-      const ped_str = गुण_मानम्(वस्तु, 'ped_data');
-      try { return JSON.parse(ped_str); } catch (_) { return null; }
+      const संचिका_नाम = गुण_मानम्(वस्तु, 'stratus_path');
+      if (!संचिका_नाम) {
+        const ped_str = गुण_मानम्(वस्तु, 'ped_data');
+        try { return JSON.parse(ped_str); } catch (_) { return null; }
+      }
+      const स्ट्रेटस_फोल्डर = अनुप्रयोगः.filestore().folder(process.env.STRATUS_FOLDER_ID || 1);
+      const संचिका_सूचिः = await स्ट्रेटस_फोल्डर.getFileDetails({ name: संचिका_नाम });
+      if (!संचिका_सूचिः) return null;
+      const डाउनलोड = await स्ट्रेटस_फोल्डर.downloadFile(संचिका_सूचिः.id);
+      try { return JSON.parse(डाउनलोड.toString('utf8')); } catch (_) { return null; }
     },
     async परियोजना_अद्यतनम्(ईमेल, आईडी, दत्तः) {
       const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
+      const संचिका_नाम = `${ईमेल}/${आईडी}.ped`;
+      const स्ट्रेटस_फोल्डर = अनुप्रयोगः.filestore().folder(process.env.STRATUS_FOLDER_ID || 1);
+      await स्ट्रेटस_फोल्डर.uploadFile({ name: संचिका_नाम, data: Buffer.from(JSON.stringify(दत्तः), 'utf8') });
       const वस्तु = new NoSQLItem()
         .addString('email', ईमेल)
         .addString('id', आईडी)
         .addString('name', दत्तः.meta?.name || 'Untitled')
-        .addString('ped_data', JSON.stringify(दत्तः))
+        .addString('stratus_path', संचिका_नाम)
         .addString('updated_at', new Date().toISOString());
       await परियोजना_सारणी.updateItem({ item: वस्तु, return: NoSQLReturnValue.NEW });
     },
     async परियोजना_विलोपनम्(ईमेल, आईडी) {
       const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
+      try {
+        const संचिका_नाम = `${ईमेल}/${आईडी}.ped`;
+        const स्ट्रेटस_फोल्डर = अनुप्रयोगः.filestore().folder(process.env.STRATUS_FOLDER_ID || 1);
+        const संचिका_सूचिः = await स्ट्रेटस_फोल्डर.getFileDetails({ name: संचिका_नाम });
+        if (संचिका_सूचिः) await स्ट्रेटस_फोल्डर.deleteFile(संचिका_सूचिः.id);
+      } catch (_) {}
       await परियोजना_सारणी.deleteItem({
         keys: [new NoSQLItem().addString('email', ईमेल).addString('id', आईडी)]
       });
