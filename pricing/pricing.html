@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing | PIVOT VLSI Arduino Simulator</title>
+  <meta name="description" content="Choose a plan for the PIVOT VLSI Arduino Simulator — free for open-source projects, or upgrade to Hobbyist for private projects and fast builds." />
+  <link rel="icon" href="../home_page/company_logo.png" type="image/png" />
+  <link rel="stylesheet" href="../home_page/home_page.css" />
+  <style>
+    .मूल्य-विभागः {
+      padding: 120px 5% 80px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .मूल्य-शीर्षम् {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .मूल्य-शीर्षम् h1 {
+      font-size: 2.4rem;
+      margin: 0 0 12px;
+    }
+
+    .मूल्य-शीर्षम् h1 span { color: var(--accent-blue); }
+
+    .मूल्य-शीर्षम् p {
+      color: var(--पाठ-गौणः);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .बिलिंग-टॉगल {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      font-size: 0.9rem;
+      color: var(--पाठ-गौणः);
+    }
+
+    .बिलिंग-टॉगल label {
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .बिलिंग-टॉगल label.सक्रिय { color: #fff; font-weight: 700; }
+
+    .टॉगल-स्विच {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 13px;
+      cursor: pointer;
+      border: 1px solid var(--सीमा-रङ्गः);
+      transition: background 0.2s;
+    }
+
+    .टॉगल-स्विच::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: var(--accent-blue);
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .टॉगल-स्विच.वार्षिक::after {
+      transform: translateX(22px);
+    }
+
+    .बचत-चिह्नम् {
+      background: rgba(0,255,170,0.15);
+      color: #34d399;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .मूल्य-जालम् {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .मूल्य-कार्ड {
+      background: linear-gradient(155deg, rgba(12,24,54,0.94), rgba(6,11,26,0.96));
+      border: 1px solid var(--सीमा-रङ्गः);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .मूल्य-कार्ड:hover {
+      border-color: rgba(0,212,255,0.3);
+      box-shadow: 0 0 30px rgba(0,212,255,0.08);
+    }
+
+    .मूल्य-कार्ड.प्रमुख {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 40px rgba(0,212,255,0.15);
+    }
+
+    .लोकप्रिय-चिह्नम् {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-blue);
+      color: var(--bg-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 16px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .योजना-नाम {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 0 0 4px;
+    }
+
+    .योजना-विवरणम् {
+      font-size: 0.88rem;
+      color: var(--पाठ-मन्दः);
+      margin: 0 0 20px;
+    }
+
+    .मूल्य-पङ्क्तिः {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .मूल्य-अंकः {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .मूल्य-मुद्रा {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--पाठ-गौणः);
+    }
+
+    .मूल्य-अवधिः {
+      font-size: 0.85rem;
+      color: var(--पाठ-मन्दः);
+    }
+
+    .मूल्य-टिप्पणी {
+      font-size: 0.78rem;
+      color: var(--पाठ-मन्दः);
+      margin: 2px 0 20px;
+    }
+
+    .मूल्य-बटन् {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px 24px;
+      border: 2px solid var(--accent-blue);
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      margin-bottom: 24px;
+      background: transparent;
+      color: var(--accent-blue);
+    }
+
+    .मूल्य-बटन्.भरित {
+      background: var(--accent-blue);
+      color: var(--bg-dark);
+    }
+
+    .मूल्य-बटन्:hover {
+      background: #fff;
+      border-color: #fff;
+      color: var(--bg-dark);
+      box-shadow: 0 0 20px var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .सुविधा-सूचिः {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .सुविधा-सूचिः li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.88rem;
+      color: var(--पाठ-गौणः);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .सुविधा-सूचिः li:first-child { border-top: none; }
+
+    .सुविधा-चिह्नम् {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      margin-top: 2px;
+    }
+
+    .चिह्न-हरित { background: rgba(0,255,170,0.15); color: #34d399; }
+    .चिह्न-नीलम् { background: rgba(0,212,255,0.15); color: var(--accent-blue); }
+
+    .प्रश्न-अनुभागः {
+      margin-top: 64px;
+      text-align: center;
+    }
+
+    .प्रश्न-अनुभागः h2 {
+      font-size: 1.4rem;
+      margin: 0 0 8px;
+    }
+
+    .प्रश्न-अनुभागः p {
+      color: var(--पाठ-गौणः);
+      font-size: 0.92rem;
+    }
+
+    .प्रश्न-अनुभागः a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .प्रश्न-अनुभागः a:hover { color: #fff; text-decoration: underline; }
+
+    @media (max-width: 700px) {
+      .मूल्य-जालम् { grid-template-columns: 1fr; }
+      .मूल्य-शीर्षम् h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="शीर्षपट्टिका">
+    <div id="चिह्नपात्रम्">
+      <a href="../index.html" aria-label="PIVOT VLSI Home">
+        <img src="../home_page/company_logo.png" alt="PIVOT VLSI Institute Logo" id="चिह्नम्" />
+      </a>
+    </div>
+    <ul id="मार्गसञ्चारकडी">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../scripts/gui/mcu_gui.html">Simulator</a></li>
+      <li><a href="#" class="सक्रिय-कडी">Pricing</a></li>
+      <li class="प्रमाणीकरण-स्थानम्" data-auth-slot data-login-href="../auth/login.html"><a href="../auth/login.html" class="प्रवेश-शीर्ष-कडी">Sign In</a></li>
+    </ul>
+  </header>
+
+  <main class="मूल्य-विभागः">
+    <div class="मूल्य-शीर्षम्">
+      <h1>Simple, <span>Transparent</span> Pricing</h1>
+      <p>Start simulating for free. Upgrade when you need private projects, fast builds, and custom libraries.</p>
+    </div>
+
+    <div class="बिलिंग-टॉगल">
+      <label class="मासिक-लेबल सक्रिय" id="मासिक-लेबल">Monthly</label>
+      <div class="टॉगल-स्विच" id="बिलिंग-स्विच" role="switch" aria-checked="false" tabindex="0" aria-label="Toggle annual billing"></div>
+      <label class="वार्षिक-लेबल" id="वार्षिक-लेबल">Annual</label>
+      <span class="बचत-चिह्नम्">Save 20%</span>
+    </div>
+
+    <div class="मूल्य-जालम्">
+      <!-- Free Plan -->
+      <div class="मूल्य-कार्ड">
+        <p class="योजना-नाम">Community</p>
+        <p class="योजना-विवरणम्">For open-source & learning projects</p>
+        <div class="मूल्य-पङ्क्तिः">
+          <span class="मूल्य-मुद्रा">₹</span>
+          <span class="मूल्य-अंकः">0</span>
+        </div>
+        <p class="मूल्य-अवधिः">Free forever</p>
+        <p class="मूल्य-टिप्पणी">&nbsp;</p>
+        <a href="../scripts/gui/mcu_gui.html" class="मूल्य-बटन्">Get Started Free</a>
+        <ul class="सुविधा-सूचिः">
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Unlimited simulations</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Unlimited public projects</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Full schematic editor</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Embedded C, ASM & HEX</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> ERC / DRC rule checks</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Source-level debugger</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Serial Monitor</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> .ped import / export</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> 6 ready-to-run labs</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Community support</li>
+        </ul>
+      </div>
+
+      <!-- Hobbyist Plan -->
+      <div class="मूल्य-कार्ड प्रमुख">
+        <span class="लोकप्रिय-चिह्नम्">Most Popular</span>
+        <p class="योजना-नाम">Hobbyist</p>
+        <p class="योजना-विवरणम्">For personal & private projects</p>
+        <div class="मूल्य-पङ्क्तिः">
+          <span class="मूल्य-मुद्रा">₹</span>
+          <span class="मूल्य-अंकः" id="हॉबी-मूल्यम्">199</span>
+          <span class="मूल्य-अवधिः" id="हॉबी-अवधिः">/mo</span>
+        </div>
+        <p class="मूल्य-टिप्पणी" id="हॉबी-टिप्पणी">Billed monthly</p>
+        <a href="../auth/login.html?next=/pricing/pricing.html&plan=hobbyist" class="मूल्य-बटन् भरित" id="हॉबी-बटन्">Choose Hobbyist</a>
+        <ul class="सुविधा-सूचिः">
+          <li><span class="सुविधा-चिह्नम् चिह्न-नीलम्">★</span> Everything in Community, plus:</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> 100 monthly fast build minutes</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Private (unlisted) projects</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Upload custom libraries</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Cloud project sync</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Priority simulation queue</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Extended component library</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Email support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="प्रश्न-अनुभागः">
+      <h2>Have questions?</h2>
+      <p>Reach out at <a href="mailto:info@pivotvlsi.in">info@pivotvlsi.in</a> or visit our <a href="../index.html#faq">FAQ</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>PIVOT VLSI — Embedded</h4>
+        <p>Hands-on ATmega328P embedded programming and live circuit simulation.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="../scripts/gui/mcu_gui.html">Arduino Simulator</a>
+        <a href="https://pivotvlsi.in/">PIVOT VLSI Main Site</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 PIVOT VLSI. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../auth/auth.js"></script>
+  <script>
+    (function () {
+      const मासिक_मूल्यम् = 199;
+      const वार्षिक_मूल्यम् = 159;
+      const स्विच = document.getElementById('बिलिंग-स्विच');
+      const मासिक = document.getElementById('मासिक-लेबल');
+      const वार्षिक = document.getElementById('वार्षिक-लेबल');
+      const मूल्यम् = document.getElementById('हॉबी-मूल्यम्');
+      const अवधिः = document.getElementById('हॉबी-अवधिः');
+      const टिप्पणी = document.getElementById('हॉबी-टिप्पणी');
+      let वार्षिक_मोड = false;
+
+      function अद्यतनम्() {
+        if (वार्षिक_मोड) {
+          स्विच.classList.add('वार्षिक');
+          स्विच.setAttribute('aria-checked', 'true');
+          मासिक.classList.remove('सक्रिय');
+          वार्षिक.classList.add('सक्रिय');
+          मूल्यम्.textContent = वार्षिक_मूल्यम्;
+          अवधिः.textContent = '/mo';
+          टिप्पणी.textContent = `Billed annually (₹${वार्षिक_मूल्यम् * 12}/yr)`;
+        } else {
+          स्विच.classList.remove('वार्षिक');
+          स्विच.setAttribute('aria-checked', 'false');
+          वार्षिक.classList.remove('सक्रिय');
+          मासिक.classList.add('सक्रिय');
+          मूल्यम्.textContent = मासिक_मूल्यम्;
+          अवधिः.textContent = '/mo';
+          टिप्पणी.textContent = 'Billed monthly';
+        }
+      }
+
+      स्विच.addEventListener('click', () => { वार्षिक_मोड = !वार्षिक_मोड; अद्यतनम्(); });
+      स्विच.addEventListener('keydown', (ग) => {
+        if (ग.key === 'Enter' || ग.key === ' ') { ग.preventDefault(); वार्षिक_मोड = !वार्षिक_मोड; अद्यतनम्(); }
+      });
+      मासिक.addEventListener('click', () => { वार्षिक_मोड = false; अद्यतनम्(); });
+      वार्षिक.addEventListener('click', () => { वार्षिक_मोड = true; अद्यतनम्(); });
+    })();
+  </script>
+</body>
+</html>

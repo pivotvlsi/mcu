@@ -1,0 +1,15 @@
+{
+  "deployment": {
+    "name": "pivotvlsi_mcu_auth",
+    "stack": "node20",
+    "type": "advancedio",
+    "env_variables": {
+      "NOSQL_USERS_TABLE": "users",
+      "AUTH_TOKEN_SECRET": "REPLACE_WITH_LONG_RANDOM_SECRET",
+      "ALLOWED_ORIGINS": "https://embedded.pivotvlsi.in,http://localhost:8080,http://127.0.0.1:8080"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

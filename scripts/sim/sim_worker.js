@@ -83,8 +83,34 @@ export class सिमुलेशन_कर्मकरः {
       cycles: सी.cycles,
       regs: Array.from(सी.data.slice(0, 32)),
       pins: { ...स्थितिः.पिन_स्थितिः },
-      watches: निगरानी_फलम्
+      watches: निगरानी_फलम्,
+      callStack: (स्थितिः.आह्वान_स्तम्भः || []).map(फ => ({ fn: फ.fn, ret: फ.ret, site: फ.site, isr: फ.isr }))
     });
+  }
+
+  // Shadow call stack (SIM-ADR-007): track CALL/RCALL/ICALL/EICALL, interrupts, and RET/RETI
+  // Frames are pruned whenever SP rises above the SP captured right after the call pushed its return address.
+  _निर्देश_निष्पादनम्(स्थितिः) {
+    const सी = स्थितिः.सीपीयू;
+    const स्तम्भः = स्थितिः.आह्वान_स्तम्भः;
+    const पूर्व_pc = सी.pc;
+    const शब्दः = सी.progMem[पूर्व_pc];
+    let आकारः = 0;
+    if ((शब्दः & 0xFE0E) === 0x940E) आकारः = 2;            // CALL k (32-bit)
+    else if ((शब्दः & 0xF000) === 0xD000) आकारः = 1;       // RCALL k
+    else if (शब्दः === 0x9509 || शब्दः === 0x9519) आकारः = 1; // ICALL / EICALL
+    avrInstruction(सी);
+    if (आकारः && सी.pc !== पूर्व_pc + आकारः) {
+      स्तम्भः.push({ fn: सी.pc, ret: पूर्व_pc + आकारः, site: पूर्व_pc, sp: सी.SP, isr: false });
+    }
+    const तिक्_पूर्व_sp = सी.SP;
+    const तिक्_पूर्व_pc = सी.pc;
+    सी.tick();
+    if (सी.SP === तिक्_पूर्व_sp - 2 && सी.pc !== तिक्_पूर्व_pc) {
+      स्तम्भः.push({ fn: सी.pc, ret: तिक्_पूर्व_pc, site: तिक्_पूर्व_pc, sp: सी.SP, isr: true });
+    }
+    while (स्तम्भः.length && सी.SP > स्तम्भः[स्तम्भः.length - 1].sp) स्तम्भः.pop();
+    if (स्तम्भः.length > 256) स्तम्भः.splice(0, स्तम्भः.length - 256);
   }
 
   सन्देश_प्रबन्धनम्(सन्देशः) {
@@ -115,6 +141,7 @@ export class सिमुलेशन_कर्मकरः {
         क्रम_सञ्चारः,
         पिन_स्थितिः: {},
         विरामबिन्दवः: new Set(),
+        आह्वान_स्तम्भः: [],
         निगरानी_सूचिः: [...पूर्व_निगरानी]
       };
       this._फलकानि.set(boardId, स्थितिः);
@@ -137,8 +164,7 @@ export class सिमुलेशन_कर्मकरः {
       const लक्ष्यः = boardId || this._फलकानि.keys().next().value;
       const स्थितिः = this._फलकानि.get(लक्ष्यः);
       if (स्थितिः) {
-        avrInstruction(स्थितिः.सीपीयू);
-        स्थितिः.सीपीयू.tick();
+        this._निर्देश_निष्पादनम्(स्थितिः);
         this._स्थिति_प्रेषणम्(लक्ष्यः);
       }
     } else if (type === 'RESET') {
@@ -216,8 +242,7 @@ export class सिमुलेशन_कर्मकरः {
           this._स्थिति_प्रेषणम्(परिचयः);
           return;
         }
-        avrInstruction(सी);
-        सी.tick();
+        this._निर्देश_निष्पादनम्(स्थितिः);
       }
       this._स्थिति_प्रेषणम्(परिचयः);
     }

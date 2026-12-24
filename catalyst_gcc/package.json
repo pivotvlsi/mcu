@@ -1,0 +1,14 @@
+{
+  "name": "pivotvlsi-mcu-gcc",
+  "version": "1.0.0",
+  "description": "AVR GCC compilation service for PivotVLSI MCU Simulator (Catalyst AppSail)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test_gcc.js"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}

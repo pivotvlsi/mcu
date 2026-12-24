@@ -1,0 +1,12 @@
+{
+  "name": "pivotvlsi-mcu-auth",
+  "version": "1.0.0",
+  "description": "Zoho Catalyst Advanced I/O authentication service backed by Catalyst NoSQL for PIVOT VLSI Embedded",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test_auth.js"
+  },
+  "dependencies": {
+    "zcatalyst-sdk-node": "^2.7.0"
+  }
+}

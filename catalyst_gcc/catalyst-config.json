@@ -1,0 +1,7 @@
+{
+  "deployment": {
+    "name": "pivotvlsi-mcu-gcc",
+    "stack": "node18",
+    "type": "appsail"
+  }
+}

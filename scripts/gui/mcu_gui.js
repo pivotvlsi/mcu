@@ -25,6 +25,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
               <li><a href="https://pivotvlsi.in/about_us/about_us.html" target="_blank" rel="noopener noreferrer">About</a></li>
               <li><a href="https://pivotvlsi.in/careers/careers.html" target="_blank" rel="noopener noreferrer">Careers</a></li>
               <li><a href="https://pivotvlsi.in/home_page/contact.html" target="_blank" rel="noopener noreferrer">Contact</a></li>
+              <li class="प्रमाणीकरण-स्थानम्" data-auth-slot data-login-href="../../auth/login.html"><a href="../../auth/login.html" class="प्रवेश-शीर्ष-कडी">Sign In</a></li>
             </ul>
           </nav>
         </header>
@@ -132,6 +133,25 @@ class अनुप्रयोगकवचम् extends HTMLElement {
                 </div>
               </div>
 
+              <div class="संग्रह-शीर्षम्" data-collection="protocol">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Protocol
+              </div>
+              <div class="संग्रह-सूचि" data-collection="protocol">
+                <div class="घटक-कार्ड" draggable="true" data-type="custom-protocol" data-tooltip="Custom Protocol (SPI/I2C) — Double-click to edit code">
+                  <svg viewBox="0 0 60 48" width="50" height="40" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="4" width="56" height="40" rx="4" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+                    <text x="30" y="20" text-anchor="middle" fill="#00d4ff" font-size="8" font-family="monospace" font-weight="bold">SPI</text>
+                    <text x="30" y="32" text-anchor="middle" fill="#ff6b35" font-size="8" font-family="monospace" font-weight="bold">I2C</text>
+                    <circle cx="6" cy="14" r="2" fill="#4CAF50"/>
+                    <circle cx="6" cy="24" r="2" fill="#4CAF50"/>
+                    <circle cx="6" cy="34" r="2" fill="#4CAF50"/>
+                    <circle cx="54" cy="14" r="2" fill="#ff9800"/>
+                    <circle cx="54" cy="24" r="2" fill="#ff9800"/>
+                    <circle cx="54" cy="34" r="2" fill="#ff9800"/>
+                  </svg>
+                </div>
+              </div>
               <div class="संग्रह-शीर्षम्" data-collection="connector">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 Connector
@@ -162,7 +182,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
               <button class="कैनवास-सञ्चिका-बटन्" id="save-ped-btn" title="Save (.ped)" data-tooltip="Save (.ped)" aria-label="Save">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
               </button>
-              <button class="कैनवास-सञ्चिका-बटन्" id="check-save-btn" title="Check and Save (.ped)" data-tooltip="Check and Save (.ped)" aria-label="Check and Save">
+              <button class="कैनवास-सञ्चिका-बटन्" id="check-save-btn" title="Check" data-tooltip="Check" aria-label="Check">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="9 13 11.5 15.5 16 10.5"/></svg>
               </button>
               <input type="file" id="ped-file-input" accept=".ped" hidden />
@@ -256,26 +276,35 @@ class अनुप्रयोगकवचम् extends HTMLElement {
         </section>
 
         <section class="दोषनिवारण-पटलम्" id="debug-tab-panel" hidden>
-          <div class="सम्पादक-शीर्षम्">
-            <span>Simulator</span>
-            <div class="नियन्त्रण-पट्टी दोषनिवारण-नियन्त्रणम्">
-              <button class="नियन्त्रण-बटन् आरम्भ-बटन्" title="Start Simulation" aria-label="Start Simulation" disabled>
-                ▶ Start
-              </button>
-              <button class="नियन्त्रण-बटन् विराम-बटन्" title="Pause Simulation" aria-label="Pause Simulation" disabled>
-                ⏸ Pause
-              </button>
-              <button class="नियन्त्रण-बटन् रोक-बटन्" title="Stop Simulation" aria-label="Stop Simulation" disabled>
-                ⏹ Stop
-              </button>
-              <button class="नियन्त्रण-बटन् एकपद-बटन्" title="Single Step" aria-label="Single Step" disabled>
-                ↷ Step
-              </button>
-              <button class="नियन्त्रण-बटन् पुनःस्थापन-बटन्" title="Reset Simulation" aria-label="Reset Simulation" disabled>
-                ↺ Reset
-              </button>
+          <div class="सम्पादक-शीर्षम् दोष-शीर्षपट्टी">
+            <div class="दोष-शीर्ष-वामः">
+              <span class="दोष-शीर्षकम्">Simulator</span>
+              <span class="सिम-स्थिति" id="sim-status-chip" data-state="idle" role="status" aria-live="polite">
+                <span class="सिम-स्थिति-बिन्दुः"></span><span class="सिम-स्थिति-पाठः">No firmware</span>
+              </span>
+            </div>
+            <div class="नियन्त्रण-पट्टी दोषनिवारण-नियन्त्रणम्" role="toolbar" aria-label="Simulation controls">
+              <div class="नियन्त्रण-समूहः">
+                <button class="नियन्त्रण-बटन् आरम्भ-बटन्" title="Start Simulation (F5)" aria-label="Start Simulation" disabled>
+                  ▶ Start
+                </button>
+                <button class="नियन्त्रण-बटन् विराम-बटन्" title="Pause Simulation (F6)" aria-label="Pause Simulation" disabled>
+                  ⏸ Pause
+                </button>
+                <button class="नियन्त्रण-बटन् रोक-बटन्" title="Stop Simulation (Shift+F5)" aria-label="Stop Simulation" disabled>
+                  ⏹ Stop
+                </button>
+              </div>
+              <div class="नियन्त्रण-समूहः">
+                <button class="नियन्त्रण-बटन् एकपद-बटन्" title="Single Step (F10)" aria-label="Single Step" disabled>
+                  ↷ Step
+                </button>
+                <button class="नियन्त्रण-बटन् पुनःस्थापन-बटन्" title="Reset Simulation" aria-label="Reset Simulation" disabled>
+                  ↺ Reset
+                </button>
+              </div>
               <div class="गति-नियन्त्रणम्">
-                <label for="speed-select">Speed:</label>
+                <label for="speed-select">Speed</label>
                 <select id="speed-select" class="गति-चयनम्" disabled>
                   <option value="0.5">0.5x</option>
                   <option value="1" selected>1x</option>
@@ -283,52 +312,70 @@ class अनुप्रयोगकवचम् extends HTMLElement {
                   <option value="4">4x</option>
                 </select>
               </div>
+              <label class="फलक-चयन-लेबलम्" for="debug-board-select">Board
+                <select id="debug-board-select" class="नवपङ्क्ति-चयनम्">
+                  <option value="uno1">uno1</option>
+                </select>
+              </label>
             </div>
-            <label for="debug-board-select">Board:
-              <select id="debug-board-select" class="नवपङ्क्ति-चयनम्">
-                <option value="uno1">uno1</option>
-              </select>
-            </label>
+          </div>
+          <div class="दोष-मापक-पट्टी" aria-label="CPU status">
+            <div class="दोष-मापकः"><span>MCU</span><strong>ATmega328P @ 16 MHz</strong></div>
+            <div class="दोष-मापकः"><span>PC</span><strong id="dbg-pc">0x0000</strong></div>
+            <div class="दोष-मापकः"><span>SP</span><strong id="dbg-sp">0x08FF</strong></div>
+            <div class="दोष-मापकः"><span>SREG</span><strong id="dbg-sreg">--------</strong></div>
+            <div class="दोष-मापकः"><span>Cycles</span><strong id="dbg-cycles">0</strong></div>
+            <div class="दोष-मापकः"><span>Sim Time</span><strong id="dbg-time">0.000 ms</strong></div>
           </div>
           <div class="दोषनिवारण-त्रिपट्टिका">
-            <div class="दोषनिवारण-संहिता-पट्टिका">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-                <h3 style="margin:0;">Embedded C Code (main.c)</h3>
+            <div class="दोषनिवारण-संहिता-पट्टिका दोष-पट्टिका">
+              <div class="दोष-पट्टिका-शीर्षम्">
+                <h3 class="सञ्चिका-नाम">main.c</h3>
+                <span class="दोष-संकेतः">Click a line number for a breakpoint</span>
                 <button class="छोटा-बटन्" id="sim-edit-firmware-btn" type="button" title="Edit code in Firmware tab">Edit in Firmware</button>
               </div>
-              <div id="debug-script-view" class="दोषनिवारण-पाठः संहिता-पङ्क्ति-दृश्यम्" style="flex:1;min-height:240px;overflow:auto;"></div>
+              <div id="debug-script-view" class="दोषनिवारण-पाठः संहिता-पङ्क्ति-दृश्यम्"></div>
             </div>
-            <div class="दोषनिवारण-परिपथ-पट्टिका">
-              <h3>Circuit (Live)</h3>
+            <div class="दोषनिवारण-परिपथ-पट्टिका दोष-पट्टिका">
+              <div class="दोष-पट्टिका-शीर्षम्">
+                <h3>Circuit</h3>
+                <span class="दोष-संकेतः">Live — press push buttons directly on the canvas</span>
+              </div>
               <div id="debug-circuit-host" class="दोषनिवारण-परिपथ-आधारः"></div>
             </div>
-            <div class="दोषनिवारण-विवरण-पट्टिका">
+            <div class="दोषनिवारण-विवरण-पट्टिका दोष-पट्टिका">
               <div class="दोषनिवारण-खण्डः">
-                <h3>Watch Variables</h3>
-                <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
-                  <select id="watch-var-dropdown" class="नवपङ्क्ति-चयनम्" aria-label="Select variable to watch" style="flex:1;">
-                    <option value="">-- Select variable --</option>
-                  </select>
-                  <button class="छोटा-बटन्" id="watch-clear-btn" type="button">Clear</button>
+                <div class="दोष-पट्टिका-शीर्षम्">
+                  <h3>Watch Variables</h3>
+                  <button class="छोटा-बटन्" id="watch-clear-btn" type="button" title="Remove all watch variables">Clear</button>
                 </div>
-                <pre id="watch-list" class="दोषनिवारण-पाठः" style="max-height:110px;overflow-y:auto;">Select a variable from the dropdown to watch.</pre>
+                <select id="watch-var-dropdown" class="नवपङ्क्ति-चयनम् निगरानी-चयनम्" aria-label="Select variable to watch">
+                  <option value="">-- Select variable to watch --</option>
+                </select>
+                <div class="निगरानी-सारणी-शीर्षम्" aria-hidden="true"><span>Name</span><span>Type</span><span>Address</span><span>Value</span></div>
+                <div id="watch-list" class="निगरानी-सूचिः" role="list"><div class="रिक्त-सन्देशः">No watch variables set.</div></div>
               </div>
               <div class="दोषनिवारण-खण्डः">
-                <h3>GPIO Pin States (D0–D13)</h3>
-                <pre id="debug-gpio" class="दोषनिवारण-पाठः" style="max-height:140px;overflow-y:auto;">D0: LOW
-D1: LOW
-D2: LOW
-D3: LOW
-D4: LOW
-D5: LOW
-D6: LOW
-D7: LOW
-D8: LOW
-D9: LOW
-D10: LOW
-D11: LOW
-D12: LOW
-D13: LOW</pre>
+                <div class="दोष-पट्टिका-शीर्षम्">
+                  <h3>GPIO Pins</h3>
+                  <span class="दोष-संकेतः"><i class="पिन-सूचक उच्च"></i>HIGH <i class="पिन-सूचक निम्न"></i>LOW</span>
+                </div>
+                <div id="debug-gpio" class="पिन-जालम्" role="list"></div>
+              </div>
+              <div class="दोषनिवारण-खण्डः">
+                <div class="दोष-पट्टिका-शीर्षम्">
+                  <h3>Call Stack</h3>
+                  <span class="स्तम्भ-गहनता" id="call-stack-depth" title="Call depth">depth 0</span>
+                </div>
+                <div class="आह्वान-सारणी-शीर्षम्" aria-hidden="true"><span>#</span><span>Function</span><span>Address</span></div>
+                <div id="call-stack-list" class="आह्वान-सूचिः" role="list" aria-label="Function call stack"><div class="रिक्त-सन्देशः">Run, pause, or step the simulation to see the call stack.</div></div>
+              </div>
+              <div class="दोषनिवारण-खण्डः">
+                <div class="दोष-पट्टिका-शीर्षम्">
+                  <h3>Breakpoints</h3>
+                  <button class="छोटा-बटन्" id="bp-clear-btn" type="button" title="Remove all breakpoints">Clear</button>
+                </div>
+                <div id="bp-list" class="विराम-सूचिः">No breakpoints set.</div>
               </div>
             </div>
           </div>
@@ -460,6 +507,44 @@ D13: LOW</pre>
             <div class="गुण-संवाद-क्रियाः">
               <button class="छोटा-बटन्" id="ped-cancel-btn">Cancel</button>
               <button class="छोटा-बटन् मुख्य-बटन्" id="ped-save-confirm-btn">Save</button>
+            </div>
+          </div>
+        </div>
+        <div class="गुण-संवाद-आवरणम्" id="protocol-editor-dialog" role="dialog" aria-modal="true" aria-label="Protocol Editor" hidden>
+          <div class="गुण-संवाद-कोष्ठम्" style="min-width: 500px; max-width: 700px;">
+            <div class="गुण-संवाद-शीर्षम्">Custom Protocol Editor (SPI/I2C)</div>
+            <div class="गुण-संवाद-शरीरम्" style="flex-direction: column; align-items: stretch; gap: 10px;">
+              <label style="display:flex;flex-direction:column;gap:4px;">Protocol Mode:
+                <select id="protocol-mode-select">
+                  <option value="spi_master">SPI Master</option>
+                  <option value="spi_slave">SPI Slave</option>
+                  <option value="i2c_master">I2C Master</option>
+                  <option value="i2c_slave">I2C Slave</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;">Protocol Handler Code (C):
+                <textarea id="protocol-code-editor" rows="12" spellcheck="false" style="font-family:monospace;font-size:12px;background:#0d0d1a;color:#00d4ff;border:1px solid #333;border-radius:4px;padding:8px;resize:vertical;">// Custom protocol handler
+// Available functions:
+//   spi_transfer(uint8_t data) - SPI byte transfer
+//   i2c_write(uint8_t addr, uint8_t *data, uint8_t len)
+//   i2c_read(uint8_t addr, uint8_t *buf, uint8_t len)
+
+void protocol_init(void) {
+  // Initialize protocol
+}
+
+void protocol_handler(void) {
+  // Main protocol loop
+}</textarea>
+              </label>
+              <div style="display:flex;gap:8px;">
+                <button class="छोटा-बटन्" id="protocol-template-spi-btn" style="font-size:11px;">SPI Template</button>
+                <button class="छोटा-बटन्" id="protocol-template-i2c-btn" style="font-size:11px;">I2C Template</button>
+              </div>
+            </div>
+            <div class="गुण-संवाद-क्रियाः">
+              <button class="छोटा-बटन्" id="protocol-cancel-btn">Cancel</button>
+              <button class="छोटा-बटन् मुख्य-बटन्" id="protocol-apply-btn">Apply</button>
             </div>
           </div>
         </div>
@@ -1428,6 +1513,9 @@ D13: LOW</pre>
         const दोष_परिपथ = this.querySelector('#debug-circuit-host');
         const मुख्य_परिपथ = this.querySelector('#circuit-tab-panel');
         if (लक्ष्य === 'debug') {
+        const पिन_जालम् = this.querySelector('#debug-gpio');
+        if (पिन_जालम् && !पिन_जालम्.children.length) this._पिन_जाल_अद्यतनम्(this._पिन_अवस्था?.[Object.keys(this._पिन_अवस्था || {})[0]] || {});
+        this._सिमुलेटर_नियन्त्रण_अद्यतनम्();
           if (कैनवास_आवरण && दोष_परिपथ && कैनवास_आवरण.parentElement !== दोष_परिपथ) {
             दोष_परिपथ.appendChild(कैनवास_आवरण);
           }
@@ -1486,8 +1574,41 @@ D13: LOW</pre>
       संहिता_क्षेत्रम्.addEventListener('input', () => this._परिवर्तन_अङ्कनम्());
     }
     if (परिवर्तन_बटन् && संहिता_क्षेत्रम् && षोडशाङ्क_क्षेत्रम्) {
-      परिवर्तन_बटन्.addEventListener('click', () => {
-        षोडशाङ्क_क्षेत्रम्.value = this._षोडशाङ्क_परिवर्तनम्(संहिता_क्षेत्रम्.value || '');
+      परिवर्तन_बटन्.addEventListener('click', async () => {
+        const संहिता = संहिता_क्षेत्रम्.value || '';
+        if (!संहिता.trim()) return;
+        परिवर्तन_बटन्.disabled = true;
+        परिवर्तन_बटन्.textContent = 'Compiling…';
+        try {
+          const फलम् = await this._सङ्कलन_आह्वानम्(संहिता);
+          if (फलम्.success) {
+            षोडशाङ्क_क्षेत्रम्.value = फलम्.hex;
+            if (फलम्.asm && असम्_हेक्स_सम्पादकः) {
+              if (असम्_हेक्स_चयनम्) असम्_हेक्स_चयनम्.value = 'asm';
+              असम्_हेक्स_सम्पादकः.value = फलम्.asm;
+              रङ्ग_अद्यतनम्();
+            }
+            this._सङ्कलन_त्रुटि_प्रदर्शनम्([]);
+          } else {
+            this._सङ्कलन_त्रुटि_प्रदर्शनम्(फलम्.errors || []);
+            षोडशाङ्क_क्षेत्रम्.value = '';
+          }
+          if (फलम्.warnings?.length) {
+            const सूचना = this.querySelector('#erc-toast');
+            if (सूचना) {
+              सूचना.textContent = `Compilation: ${फलम्.warnings.length} warning(s)`;
+              सूचना.className = 'सूचना-पट्टिका चेतावनी';
+              सूचना.hidden = false;
+              clearTimeout(this._सूचना_समय);
+              this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, 4000);
+            }
+          }
+        } catch (त्रुटिः) {
+          षोडशाङ्क_क्षेत्रम्.value = this._षोडशाङ्क_परिवर्तनम्(संहिता);
+        } finally {
+          परिवर्तन_बटन्.disabled = false;
+          परिवर्तन_बटन्.textContent = 'Convert to HEX';
+        }
         this._परिवर्तन_अङ्कनम्();
       });
     }
@@ -1548,6 +1669,7 @@ D13: LOW</pre>
 
     // Initialize Web Worker simulator & control buttons (SIM-ADR-002, 004, 006)
     this._सिमुलेशन_आरम्भः();
+    if (window.पीवोट_प्रमाणीकरणम्) window.पीवोट_प्रमाणीकरणम्.शीर्ष_पट्टिका_अद्यतनम्();
 
     // Restore last saved .ped across Live Server / page reloads
     try {
@@ -1763,6 +1885,28 @@ D13: LOW</pre>
         ${पिन('-', 20, 60)}
         <text class="विभव-पाठः" x="39" y="34" font-size="11" font-weight="bold" fill="#D32F2F" font-family="monospace">5V</text>
       `},
+      'custom-protocol': { चौड़ाई: 100, ऊँचाई: 120, svg: `
+        <!-- Custom Protocol (SPI/I2C) — 6 pins on 20px grid (GUI-ADR-032) -->
+        ${पिन('MOSI', 0, 20)}
+        ${पिन('MISO', 0, 40)}
+        ${पिन('SCK', 0, 60)}
+        ${पिन('SS', 0, 80)}
+        ${पिन('SDA', 100, 40)}
+        ${पिन('SCL', 100, 60)}
+        <rect x="10" y="4" width="80" height="112" rx="6" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+        <text x="50" y="24" text-anchor="middle" fill="#00d4ff" font-size="10" font-family="monospace" font-weight="bold">SPI</text>
+        <text x="50" y="40" text-anchor="middle" fill="#ff6b35" font-size="10" font-family="monospace" font-weight="bold">I2C</text>
+        <text x="50" y="56" text-anchor="middle" fill="#888" font-size="7" font-family="monospace">PROTOCOL</text>
+        <text x="16" y="23" fill="#4CAF50" font-size="6" font-family="monospace">MOSI</text>
+        <text x="16" y="43" fill="#4CAF50" font-size="6" font-family="monospace">MISO</text>
+        <text x="16" y="63" fill="#4CAF50" font-size="6" font-family="monospace">SCK</text>
+        <text x="16" y="83" fill="#4CAF50" font-size="6" font-family="monospace">SS</text>
+        <text x="66" y="43" fill="#ff9800" font-size="6" font-family="monospace">SDA</text>
+        <text x="66" y="63" fill="#ff9800" font-size="6" font-family="monospace">SCL</text>
+        <rect class="प्रोटोकॉल-कोड-क्षेत्र" x="14" y="64" width="72" height="44" rx="3" fill="#0d0d1a" stroke="#333" stroke-width="0.5"/>
+        <text x="50" y="78" text-anchor="middle" fill="#555" font-size="7" font-family="monospace">// custom code</text>
+        <text x="50" y="90" text-anchor="middle" fill="#555" font-size="7" font-family="monospace">dblclick to edit</text>
+      `},
       'wokwi-gnd': { चौड़ाई: 40, ऊँचाई: 40, svg: `
         <!-- Ground (GND) symbol — pin at (20, 0) on 20px dot grid -->
         ${पिन('GND', 20, 0)}
@@ -1907,6 +2051,11 @@ D13: LOW</pre>
           घटना.preventDefault();
           this._गुण_संवाद_खोलो(चयनित_स्रोत);
         }
+        const चयनित_प्रोटोकॉल = कैनवास.querySelector('.कैनवास-घटकम्.चयनित[data-type="custom-protocol"]');
+        if (चयनित_प्रोटोकॉल) {
+          घटना.preventDefault();
+          this._प्रोटोकॉल_संवाद_खोलो(चयनित_प्रोटोकॉल);
+        }
       }
       if (घटना.key === 'r' || घटना.key === 'R') {
         if (घटना.shiftKey) {
@@ -1915,7 +2064,7 @@ D13: LOW</pre>
           this._घुमाओचयनित(90);
         }
       }
-      if (घटना.key === 'Delete') {
+      if (घटना.key === 'Delete' || घटना.key === 'd') {
         const चयनिततार = तारपरत.querySelector('.चयनित-तार');
         if (चयनिततार) {
           this._तार_हटाओ(चयनिततार);
@@ -1951,11 +2100,14 @@ D13: LOW</pre>
         if (घ) { this._हटाओघटक(घ); this._सोल्डर_अद्यतन(तारपरत); }
         return;
       }
-      if (!this._तारमोड) return;
       const आयत = कैनवास.getBoundingClientRect();
       const क्लिकX = (घटना.clientX - आयत.left) / (this._ज़ूमस्तर || 1);
       const क्लिकY = (घटना.clientY - आयत.top) / (this._ज़ूमस्तर || 1);
       const पिन = घटना.target.closest('.पिन') || this._निकटतम_पिनः(कैनवास, क्लिकX, क्लिकY, 20, this._तारस्रोत ? this._तारस्रोत.पिन : null);
+      if (!this._तारमोड && पिन) {
+        this._तारमोडटॉगल(कैनवास);
+      }
+      if (!this._तारमोड) return;
       if (!पिन) {
         if (this._तारस्रोत) {
           const कच्चा = { x: क्लिकX, y: क्लिकY };
@@ -2201,6 +2353,40 @@ D13: LOW</pre>
       });
     }
 
+    // Protocol Editor dialog (GUI-ADR-032)
+    const प्रोटोकॉल_संवाद = this.querySelector('#protocol-editor-dialog');
+    const प्रोटोकॉल_मोड = this.querySelector('#protocol-mode-select');
+    const प्रोटोकॉल_कोड = this.querySelector('#protocol-code-editor');
+    this._प्रोटोकॉल_घटकम् = null;
+    if (प्रोटोकॉल_संवाद) {
+      this.querySelector('#protocol-cancel-btn').addEventListener('click', () => { प्रोटोकॉल_संवाद.hidden = true; });
+      this.querySelector('#protocol-apply-btn').addEventListener('click', () => {
+        if (this._प्रोटोकॉल_घटकम्) {
+          this._प्रोटोकॉल_घटकम_.dataset.protocolMode = प्रोटोकॉल_मोड.value;
+          this._प्रोटोकॉल_घटकम_.dataset.protocolCode = प्रोटोकॉल_कोड.value;
+          this._परिवर्तन_अङ्कनम्();
+        }
+        प्रोटोकॉल_संवाद.hidden = true;
+      });
+      प्रोटोकॉल_संवाद.addEventListener('click', (घटना) => {
+        if (घटना.target === प्रोटोकॉल_संवाद) प्रोटोकॉल_संवाद.hidden = true;
+      });
+      this.querySelector('#protocol-template-spi-btn').addEventListener('click', () => {
+        प्रोटोकॉल_कोड.value = `#include <avr/io.h>\n\nvoid spi_master_init(void) {\n  DDRB |= (1 << PB3) | (1 << PB5) | (1 << PB2);\n  SPCR = (1 << SPE) | (1 << MSTR) | (1 << SPR0);\n}\n\nuint8_t spi_transfer(uint8_t data) {\n  SPDR = data;\n  while (!(SPSR & (1 << SPIF)));\n  return SPDR;\n}\n\nvoid protocol_handler(void) {\n  spi_master_init();\n  PORTB &= ~(1 << PB2); // SS low\n  spi_transfer(0x42);\n  PORTB |= (1 << PB2);  // SS high\n}`;
+      });
+      this.querySelector('#protocol-template-i2c-btn').addEventListener('click', () => {
+        प्रोटोकॉल_कोड.value = `#include <avr/io.h>\n#include <util/twi.h>\n\nvoid i2c_init(void) {\n  TWSR = 0;\n  TWBR = ((F_CPU / 100000UL) - 16) / 2;\n  TWCR = (1 << TWEN);\n}\n\nvoid i2c_start(void) {\n  TWCR = (1 << TWINT) | (1 << TWSTA) | (1 << TWEN);\n  while (!(TWCR & (1 << TWINT)));\n}\n\nvoid i2c_stop(void) {\n  TWCR = (1 << TWINT) | (1 << TWSTO) | (1 << TWEN);\n}\n\nvoid i2c_write(uint8_t data) {\n  TWDR = data;\n  TWCR = (1 << TWINT) | (1 << TWEN);\n  while (!(TWCR & (1 << TWINT)));\n}\n\nvoid protocol_handler(void) {\n  i2c_init();\n  i2c_start();\n  i2c_write(0x50 << 1);\n  i2c_write(0x00);\n  i2c_stop();\n}`;
+      });
+    }
+    this._प्रोटोकॉल_संवाद_खोलो = (घ) => {
+      if (!प्रोटोकॉल_संवाद) return;
+      this._प्रोटोकॉल_घटकम् = घ;
+      if (प्रोटोकॉल_मोड) प्रोटोकॉल_मोड.value = घ.dataset.protocolMode || 'spi_master';
+      if (प्रोटोकॉल_कोड) प्रोटोकॉल_कोड.value = घ.dataset.protocolCode || प्रोटोकॉल_कोड.defaultValue || '';
+      प्रोटोकॉल_संवाद.hidden = false;
+      if (प्रोटोकॉल_कोड) प्रोटोकॉल_कोड.focus();
+    };
+
     // View, Create & Examples menus + Wire Label dialog (GUI-ADR-022)
     const दृश्य_बटन् = this.querySelector('#view-menu-btn');
     const दृश्य_सूचि = this.querySelector('#view-menu');
@@ -2368,7 +2554,7 @@ D13: LOW</pre>
       });
     }
 
-    // Check and Save + Save (.ped) buttons & dialog (GUI-ADR-023)
+    // Check + Save (.ped) buttons & dialog (GUI-ADR-023, GUI-ADR-031)
     const जाँच_संग्रह_बटन् = this.querySelector('#check-save-btn');
     const संग्रह_बटन् = this.querySelector('#save-ped-btn');
     const संग्रह_संवाद = this.querySelector('#save-ped-dialog');
@@ -2421,51 +2607,47 @@ D13: LOW</pre>
       const शीर्षनाम = this.querySelector('.योजना-नाम');
       if (शीर्षनाम) शीर्षनाम.textContent = `${नाम}.ped`;
       संग्रह_संवाद.hidden = true;
-      if (this._सञ्चिका_हस्तकः) {
-        const सफल = await समान_सञ्चिका_लेखनम्(दत्तः);
-        if (!सफल) ब्लॉब_डाउनलोड(नाम, दत्तः);
-      } else if (typeof window.showSaveFilePicker === 'function') {
+
+      const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
+      const एपीआई = window.पीवोट_प्रमाणीकरणम्?.पूर्वनिर्धारित_एपीआई || '';
+      let मेघ_सफल = false;
+
+      if (सत्र?.token && एपीआई) {
         try {
-          this._सञ्चिका_हस्तकः = await window.showSaveFilePicker({
-            suggestedName: `${नाम}.ped`,
-            types: [{ description: 'PivotVLSI Electronic Design (.ped)', accept: { 'application/json': ['.ped'] } }]
+          const यूआरएल = this._मेघ_परियोजना_आईडी
+            ? `${एपीआई}/projects/${this._मेघ_परियोजना_आईडी}`
+            : `${एपीआई}/projects`;
+          const विधि = this._मेघ_परियोजना_आईडी ? 'PUT' : 'POST';
+          const प्रतिक्रिया = await fetch(यूआरएल, {
+            method: विधि,
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${सत्र.token}` },
+            body: JSON.stringify(दत्तः)
           });
-          if (this._सञ्चिका_हस्तकः && this._सञ्चिका_हस्तकः.name) {
-            this._अन्तिम_सञ्चिका_नाम = this._सञ्चिका_हस्तकः.name.replace(/\.ped$/i, '');
-            if (शीर्षनाम) शीर्षनाम.textContent = this._सञ्चिका_हस्तकः.name;
+          const फलम् = await प्रतिक्रिया.json();
+          if (फलम_.ok) {
+            if (फलम_.id) this._मेघ_परियोजना_आईडी = फलम_.id;
+            मेघ_सफल = true;
           }
-          const सफल = await समान_सञ्चिका_लेखनम्(दत्तः);
-          if (!सफल) ब्लॉब_डाउनलोड(this._अन्तिम_सञ्चिका_नाम || नाम, दत्तः);
-        } catch (त्रुटिः) {
-          if (त्रुटिः && त्रुटिः.name === 'AbortError') return;
-          ब्लॉब_डाउनलोड(नाम, दत्तः);
-        }
-      } else {
-        ब्लॉब_डाउनलोड(नाम, दत्तः);
+        } catch (_) {}
       }
+
       const सूचना = this.querySelector('#erc-toast');
       if (सूचना && सूचना.hidden) {
-        सूचना.textContent = `Saved to ${this._अन्तिम_सञ्चिका_नाम || नाम}.ped`;
-        सूचना.className = 'सूचना-पट्टिका';
+        सूचना.textContent = मेघ_सफल
+          ? `Saved to cloud: ${नाम}.ped`
+          : (सत्र?.token ? `Cloud save failed — sign in again` : `Sign in to save to cloud`);
+        सूचना.className = मेघ_सफल ? 'सूचना-पट्टिका' : 'सूचना-पट्टिका चेतावनी';
         सूचना.hidden = false;
         clearTimeout(this._सूचना_समय);
-        this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, 3000);
+        this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, 4000);
       }
     };
-    if (जाँच_संग्रह_बटन् && संग्रह_संवाद) {
-      जाँच_संग्रह_बटन्.addEventListener('click', async () => {
+    if (जाँच_संग्रह_बटन्) {
+      जाँच_संग्रह_बटन्.addEventListener('click', () => {
         const परिणामः = this._परिपथ_परीक्षणम्();
         const सूचना = this.querySelector('#erc-toast');
-        if (this._सञ्चिका_हस्तकः) {
-          await संग्रह_निष्पादनम्();
-        } else {
-          संग्रह_संवाद.hidden = false;
-          if (नाम_ped) { नाम_ped.focus(); नाम_ped.select(); }
-        }
         if (सूचना) {
-          सूचना.textContent = this._सञ्चिका_हस्तकः
-            ? `${परिणामः.सन्देशः} — Saved to ${this._अन्तिम_सञ्चिका_नाम || 'circuit'}.ped`
-            : परिणामः.सन्देशः;
+          सूचना.textContent = परिणामः.सन्देशः;
           सूचना.classList.toggle('चेतावनी', परिणामः.त्रुटयः > 0);
           सूचना.hidden = false;
           clearTimeout(this._सूचना_समय);
@@ -2475,16 +2657,8 @@ D13: LOW</pre>
     }
     if (संग्रह_बटन् && संग्रह_संवाद) {
       संग्रह_बटन्.addEventListener('click', async () => {
-        if (this._सञ्चिका_हस्तकः) {
+        if (this._मेघ_परियोजना_आईडी || this._अन्तिम_सञ्चिका_नाम) {
           await संग्रह_निष्पादनम्();
-          const सूचना = this.querySelector('#erc-toast');
-          if (सूचना) {
-            सूचना.textContent = `Saved to ${this._अन्तिम_सञ्चिका_नाम || 'circuit'}.ped`;
-            सूचना.classList.remove('चेतावनी');
-            सूचना.hidden = false;
-            clearTimeout(this._सूचना_समय);
-            this._सूचना_समय = setTimeout(() => { सूचना.hidden = true; }, 3000);
-          }
           return;
         }
         संग्रह_संवाद.hidden = false;
@@ -2596,6 +2770,8 @@ D13: LOW</pre>
         const पा = घटकम्.querySelector('.विभव-पाठः');
         if (पा) पा.textContent = `${वस्तु.properties.voltage}V`;
       }
+      if (वस्तु.properties?.protocolMode) घटकम्.dataset.protocolMode = वस्तु.properties.protocolMode;
+      if (वस्तु.properties?.protocolCode) घटकम्.dataset.protocolCode = वस्तु.properties.protocolCode;
       घटकम्.addEventListener('contextmenu', (घटना) => {
         घटना.preventDefault();
         घटना.stopPropagation();
@@ -3011,7 +3187,7 @@ D13: LOW</pre>
     this._परिपथ_अद्यतनम्();
     const अभिलेखः = this.querySelector('#debug-log');
     if (अभिलेखः) {
-      अभिलेखः.textContent += `\nCheck & Save ERC/DRC: ${त्रुटयः} error(s), ${चेतावन्यः} warning(s) (${घटकानि.length} objects, ${ताराः.length} wires, ${जाल_संख्या} nets).`;
+      अभिलेखः.textContent += `\nCheck ERC/DRC: ${त्रुटयः} error(s), ${चेतावन्यः} warning(s) (${घटकानि.length} objects, ${ताराः.length} wires, ${जाल_संख्या} nets).`;
       for (const व of विवरणम्) अभिलेखः.textContent += `\n  [${व.severity.toUpperCase()}] ${व.message}`;
     }
     this._जाँच_पूर्णम् = (त्रुटयः === 0);
@@ -3023,8 +3199,8 @@ D13: LOW</pre>
       लघुपथः,
       विवरणम्,
       सन्देशः: त्रुटयः === 0 && चेतावन्यः === 0
-        ? `Check & Save: 0 errors (${घटकानि.length} objects, ${ताराः.length} wires, ${जाल_संख्या} nets)`
-        : `Check & Save: ${त्रुटयः} error(s), ${चेतावन्यः} warning(s) (${जाल_संख्या} nets)`
+        ? `Check: 0 errors (${घटकानि.length} objects, ${ताराः.length} wires, ${जाल_संख्या} nets)`
+        : `Check: ${त्रुटयः} error(s), ${चेतावन्यः} warning(s) (${जाल_संख्या} nets)`
     };
   }
 
@@ -3051,6 +3227,8 @@ D13: LOW</pre>
       if (!घ.dataset.id) घ.dataset.id = this._नवीन_परिचयः(घ.dataset.type);
       const गुणाः = {};
       if (घ.dataset.voltage !== undefined) गुणाः.voltage = घ.dataset.voltage;
+      if (घ.dataset.protocolMode) गुणाः.protocolMode = घ.dataset.protocolMode;
+      if (घ.dataset.protocolCode) गुणाः.protocolCode = घ.dataset.protocolCode;
       return {
         id: घ.dataset.id,
         type: घ.dataset.type,
@@ -3761,6 +3939,35 @@ D13: LOW</pre>
     this._तारअपडेट([चयनित]);
   }
 
+  async _सङ्कलन_आह्वानम्(संहिता, लक्ष्यम् = 'atmega328p') {
+    const एपीआई = this._सङ्कलन_एपीआई_यूआरएल || window.सङ्कलन_एपीआई_यूआरएल || '';
+    if (!एपीआई) throw new Error('Compiler API URL not configured');
+    const प्रतिक्रिया = await fetch(`${एपीआई}/compile`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: संहिता, target: लक्ष्यम् })
+    });
+    return await प्रतिक्रिया.json();
+  }
+
+  _सङ्कलन_त्रुटि_प्रदर्शनम्(त्रुटयः) {
+    const सम्पादकः = this.querySelector('#c-code-editor');
+    if (!सम्पादकः) return;
+    सम्पादकः.classList.toggle('सङ्कलन-त्रुटि', त्रुटयः.length > 0);
+    const पूर्व = this.querySelector('.सङ्कलन-त्रुटि-सूचिः');
+    if (पूर्व) पूर्व.remove();
+    if (त्रुटयः.length === 0) return;
+    const सूचिः = document.createElement('div');
+    सूचिः.className = 'सङ्कलन-त्रुटि-सूचिः';
+    सूचिः.style.cssText = 'color:#ff4444;font-size:12px;padding:4px 8px;max-height:100px;overflow-y:auto;background:#1a0000;border-top:1px solid #ff4444';
+    for (const त of त्रुटयः) {
+      const पङ्क्तिः = document.createElement('div');
+      पङ्क्तिः.textContent = `Line ${त.line}: ${त.message}`;
+      सूचिः.appendChild(पङ्क्तिः);
+    }
+    सम्पादकः.parentNode.insertBefore(सूचिः, सम्पादकः.nextSibling);
+  }
+
   _षोडशाङ्क_परिवर्तनम्(संहिता) {
     const दत्तः = new TextEncoder().encode(संहिता.trim() || 'NOP');
     const पङ्क्तयः = [];
@@ -3794,6 +4001,10 @@ D13: LOW</pre>
   _सिमुलेटर_नियन्त्रण_अद्यतनम्() {
     const भारितम् = Boolean(this._फर्मवेयर_भारितम्);
     const जाँच = Boolean(this._जाँच_पूर्णम्);
+    const वर्तमानः = this._सिम_स्थिति || 'idle';
+    if (!भारितम्) this._सिम_स्थिति_स्थापनम्('idle');
+    else if (!जाँच && वर्तमानः !== 'running') this._सिम_स्थिति_स्थापनम्('check');
+    else if (जाँच && (वर्तमानः === 'idle' || वर्तमानः === 'check')) this._सिम_स्थिति_स्थापनम्('stopped');
     for (const चयनकः of ['.आरम्भ-बटन्', '.एकपद-बटन्', '.पुनःस्थापन-बटन्', '#speed-select', '#bp-add-btn', '#watch-add-btn']) {
       const तत्व = this.querySelector(चयनकः);
       if (!तत्व) continue;
@@ -3802,13 +4013,53 @@ D13: LOW</pre>
     }
   }
 
+  _सिम_स्थिति_स्थापनम्(अवस्था, विशेष_पाठः = '') {
+    this._सिम_स्थिति = अवस्था;
+    const चिप् = this.querySelector('#sim-status-chip');
+    if (!चिप्) return;
+    const लेबलानि = {
+      idle: 'No firmware',
+      check: 'Check required',
+      stopped: 'Ready',
+      running: 'Running',
+      paused: 'Paused',
+      break: 'Breakpoint'
+    };
+    चिप्.dataset.state = अवस्था;
+    const पाठः = चिप्.querySelector('.सिम-स्थिति-पाठः');
+    if (पाठः) पाठः.textContent = विशेष_पाठः || लेबलानि[अवस्था] || अवस्था;
+  }
+
+  _दोष_मापक_अद्यतनम्(स = {}) {
+    const स्थापय = (परिचयः, मानम्) => { const त = this.querySelector(परिचयः); if (त) त.textContent = मानम्; };
+    const षोडश_रूपम् = (व, अ) => '0x' + (व || 0).toString(16).toUpperCase().padStart(अ, '0');
+    const स्रेग = स.sreg || 0;
+    स्थापय('#dbg-pc', षोडश_रूपम्((स.pc || 0) * 2, 4)); // byte address, matches avr-objdump listing
+    स्थापय('#dbg-sp', षोडश_रूपम्(स.sp, 4));
+    स्थापय('#dbg-sreg', ['I', 'T', 'H', 'S', 'V', 'N', 'Z', 'C'].map((ध, इ) => ((स्रेग >> (7 - इ)) & 1) ? ध : '-').join(''));
+    const चक्राः = Number(स.cycles) || 0;
+    स्थापय('#dbg-cycles', चक्राः.toLocaleString('en-US'));
+    स्थापय('#dbg-time', `${(चक्राः / 16000).toFixed(3)} ms`);
+  }
+
+  _पिन_जाल_अद्यतनम्(पिनाः = {}) {
+    const दृश्यम् = this.querySelector('#debug-gpio');
+    if (!दृश्यम्) return;
+    const पोर्ट_नाम = (अ) => (अ < 8 ? `PD${अ}` : `PB${अ - 8}`);
+    दृश्यम्.innerHTML = Array.from({ length: 14 }, (_, अ) => {
+      const स्तरः = पिनाः[`D${अ}`] || 'LOW';
+      const वर्गः = स्तरः === 'HIGH' ? 'उच्च' : 'निम्न';
+      return `<div class="पिन-कोषः ${वर्गः}" role="listitem" title="D${अ} (${पोर्ट_नाम(अ)}): ${स्तरः}"><i class="पिन-सूचक ${वर्गः}"></i><span class="पिन-नाम">D${अ}</span><span class="पिन-पोर्ट">${पोर्ट_नाम(अ)}</span><span class="पिन-मानम्">${स्तरः === 'HIGH' ? '1' : '0'}</span></div>`;
+    }).join('');
+  }
+
   _जाँच_आवश्यक_मार्गदर्शनम्() {
     if (this._जाँच_पूर्णम्) return true;
     const परिपथ_पटल_बटन् = this.querySelector('.पटल-बटन्[data-tab="circuit"]');
     if (परिपथ_पटल_बटन्) परिपथ_पटल_बटन्.click();
     const टोस्ट = this.querySelector('#erc-toast');
     if (टोस्ट) {
-      टोस्ट.textContent = 'Check & Save required (0 errors) before running simulator.';
+      टोस्ट.textContent = 'Check required (0 errors) before running simulator.';
       टोस्ट.className = 'सूचना-पट्टिका चेतावनी';
       टोस्ट.hidden = false;
       clearTimeout(this._टोस्ट_समय);
@@ -3837,6 +4088,57 @@ D13: LOW</pre>
       return `<div class="संहिता-पङ्क्तिः${सक्रिय}" data-line="${क्र}"><span class="पङ्क्ति-संख्या" title="Toggle breakpoint on line ${क्र}">${क्र}</span><span class="पङ्क्ति-पाठः">${सुरक्षित(प)}</span></div>`;
     }).join('');
     this._निगरानी_विकल्प_अद्यतनम्(cTxt);
+    this._प्रतीक_सारणी = this._प्रतीक_विश्लेषणम्(aTxt);
+  }
+
+  // Parse avr-objdump style labels ("000000b4 <main>:") into a word-address -> name symbol table
+  _प्रतीक_विश्लेषणम्(असम्_पाठः = '') {
+    const सारणी = [];
+    const रेग = /^([0-9a-fA-F]{4,8})\s+<([^>+]+)>:\s*$/gm;
+    let म;
+    while ((म = रेग.exec(असम्_पाठः)) !== null) {
+      const नाम = म[2].trim();
+      if (नाम.startsWith('.')) continue;
+      सारणी.push({ पता: parseInt(म[1], 16) >> 1, नाम });
+    }
+    return सारणी.sort((क, ख) => क.पता - ख.पता);
+  }
+
+  _प्रतीक_नाम(शब्द_पता, सटीक = false) {
+    const सारणी = this._प्रतीक_सारणी || [];
+    let उत्तमम् = null;
+    for (const प्र of सारणी) {
+      if (प्र.पता === शब्द_पता) return प्र.नाम;
+      if (प्र.पता < शब्द_पता) उत्तमम् = प्र; else break;
+    }
+    if (सटीक || !उत्तमम्) return null;
+    return उत्तमम्.नाम;
+  }
+
+  _आह्वान_स्तम्भ_अद्यतनम्(स्तम्भः = [], pc = 0) {
+    const सूचिः = this.querySelector('#call-stack-list');
+    const गहनता = this.querySelector('#call-stack-depth');
+    if (!सूचिः) return;
+    const षोडश = (श) => '0x' + ((श || 0) * 2).toString(16).toUpperCase().padStart(4, '0');
+    const सुरक्षित = (स्त) => String(स्त).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const कार्य_नाम = (फ्रेम्, अ) => {
+      if (फ्रेम्.isr) return this._प्रतीक_नाम(फ्रेम्.fn, true) || `ISR vector ${फ्रेम्.fn >> 1}`;
+      return this._प्रतीक_नाम(फ्रेम्.fn, true) || (अ === 0 ? 'main' : `sub_${षोडश(फ्रेम्.fn)}`);
+    };
+    // Build frames innermost-first: each frame shows the function and where it is currently executing
+    const फ्रेमाः = [];
+    for (let अ = स्तम्भः.length - 1; अ >= 0; अ--) {
+      const स्थानम् = अ === स्तम्भः.length - 1 ? pc : स्तम्भः[अ + 1].site;
+      फ्रेमाः.push({ नाम: कार्य_नाम(स्तम्भः[अ], अ), स्थानम्, isr: स्तम्भः[अ].isr });
+    }
+    const मूल_स्थानम् = स्तम्भः.length ? स्तम्भः[0].site : pc;
+    फ्रेमाः.push({ नाम: this._प्रतीक_नाम(मूल_स्थानम्) || '<reset / startup>', स्थानम्: मूल_स्थानम्, मूलम्: true });
+    if (गहनता) गहनता.textContent = `depth ${स्तम्भः.length}`;
+    सूचिः.innerHTML = फ्रेमाः.map((फ्र, अ) => {
+      const वर्गाः = ['आह्वान-पङ्क्तिः', अ === 0 ? 'वर्तमान-फ्रेम्' : '', फ्र.isr ? 'अवरोध-फ्रेम्' : '', फ्र.मूलम् ? 'मूल-फ्रेम्' : ''].filter(Boolean).join(' ');
+      const संकेतः = अ === 0 ? 'PC' : 'at';
+      return `<div class="${वर्गाः}" role="listitem" title="#${अ} ${सुरक्षित(फ्र.नाम)} ${संकेतः} ${षोडश(फ्र.स्थानम्)}"><span class="आह्-क्रमः">${अ}</span><span class="आह्-नाम">${अ === 0 ? '▶ ' : ''}${सुरक्षित(फ्र.नाम)}${फ्र.isr ? ' <em>ISR</em>' : ''}</span><span class="आह्-पता">${संकेतः} ${षोडश(फ्र.स्थानम्)}</span></div>`;
+    }).join('');
   }
 
   _निगरानी_विकल्प_अद्यतनम्(संहिता = '') {
@@ -3904,6 +4206,12 @@ D13: LOW</pre>
 
   _makeDraggableOnCanvas(घटकम्) {
     let खींच = false, प्रारम्भX = 0, प्रारम्भY = 0, चयनित_सूचि = [];
+    घटकम्.addEventListener('dblclick', (घटना) => {
+      if (घटकम्.dataset.type === 'custom-protocol') {
+        घटना.stopPropagation();
+        this._प्रोटोकॉल_संवाद_खोलो(घटकम्);
+      }
+    });
     घटकम्.addEventListener('mousedown', (घटना) => {
       if (this._तारमोड || this._हटाओमोड) return;
       घटना.preventDefault();
@@ -3983,6 +4291,8 @@ D13: LOW</pre>
           अभिलेखः.textContent = पङ्क्तयः.join('\n');
         }
       } else if (स.type === 'STATE_UPDATE') {
+        this._दोष_मापक_अद्यतनम्(स);
+        if (Array.isArray(स.callStack)) this._आह्वान_स्तम्भ_अद्यतनम्(स.callStack, स.pc || 0);
         const रेज = this.querySelector('#debug-registers');
         if (रेज) {
           const स्रेग = स.sreg || 0;
@@ -3994,19 +4304,26 @@ D13: LOW</pre>
           रेज.textContent = `PC: ${pcHex}  SP: ${spHex}  SREG: 0x${स्रेग.toString(16).padStart(2, '0')} (${ध्वजाः})  Cycles: ${स.cycles}\n${rLine1}\n${rLine2}`;
         }
         const पिन_दृश्य = this.querySelector('#debug-gpio');
-        if (पिन_दृश्य && स.pins) {
-          पिन_दृश्य.textContent = Array.from({ length: 14 }, (_, अ) => `D${अ}: ${स.pins[`D${अ}`] || 'LOW'}`).join('\n');
-        }
+        if (पिन_दृश्य && स.pins) this._पिन_जाल_अद्यतनम्(स.pins);
         const निगरानी_दृश्य = this.querySelector('#watch-list');
         if (निगरानी_दृश्य && Array.isArray(स.watches)) {
-          निगरानी_दृश्य.textContent = स.watches.length
+          const सुरक्षित = (स्त) => String(स्त).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          const पूर्व_मानानि = this._निगरानी_पूर्व_मानानि || {};
+          const नव_मानानि = {};
+          निगरानी_दृश्य.innerHTML = स.watches.length
             ? स.watches.map((व) => {
-                const षोडश = '0x' + (व.value & (व.dataType.includes('16') ? 0xFFFF : 0xFF)).toString(16).toUpperCase().padStart(व.dataType.includes('16') ? 4 : 2, '0');
-                return `${व.name} = ${व.value} (${षोडश})`;
-              }).join('\n')
-            : 'Select variables above to watch.';
+                const द्विबाइट = व.dataType.includes('16');
+                const षोडश = '0x' + (व.value & (द्विबाइट ? 0xFFFF : 0xFF)).toString(16).toUpperCase().padStart(द्विबाइट ? 4 : 2, '0');
+                const पता = '0x' + (व.addr || 0).toString(16).toUpperCase().padStart(4, '0');
+                नव_मानानि[व.name] = व.value;
+                const परिवर्तित = व.name in पूर्व_मानानि && पूर्व_मानानि[व.name] !== व.value ? ' परिवर्तित-मानम्' : '';
+                return `<div class="निगरानी-पङ्क्तिः${परिवर्तित}" role="listitem" title="${सुरक्षित(व.name)} @ ${पता} (${व.dataType}) = ${व.value}"><span class="निग-नाम">${सुरक्षित(व.name)}</span><span class="निग-प्रकारः">${व.dataType}</span><span class="निग-पता">${पता}</span><span class="निग-मानम्">${व.value} <em>${षोडश}</em></span></div>`;
+              }).join('')
+            : '<div class="रिक्त-सन्देशः">No watch variables set.</div>';
+          this._निगरानी_पूर्व_मानानि = नव_मानानि;
         }
       } else if (स.type === 'BREAKPOINT_HIT') {
+        this._सिम_स्थिति_स्थापनम्('break', `Breakpoint @ 0x${(स.pc || 0).toString(16).padStart(4, '0').toUpperCase()}`);
         if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
         if (विराम) { विराम.disabled = true; }
         if (रोक) { रोक.disabled = false; }
@@ -4134,6 +4451,7 @@ D13: LOW</pre>
         if (!this._कर्मकरः || !this._जाँच_आवश्यक_मार्गदर्शनम्()) return;
         const मानम् = गति ? parseFloat(गति.value) || 1 : 1;
         this._कर्मकरः.postMessage({ type: 'START', speed: मानम् });
+        this._सिम_स्थिति_स्थापनम्('running');
         आरम्भ.disabled = true;
         if (विराम) { विराम.hidden = false; विराम.disabled = false; }
         if (रोक) { रोक.hidden = false; रोक.disabled = false; }
@@ -4143,6 +4461,7 @@ D13: LOW</pre>
       विराम.addEventListener('click', () => {
         if (!this._कर्मकरः) return;
         this._कर्मकरः.postMessage({ type: 'PAUSE' });
+        this._सिम_स्थिति_स्थापनम्('paused');
         विराम.disabled = true;
         if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
       });
@@ -4151,6 +4470,10 @@ D13: LOW</pre>
       रोक.addEventListener('click', () => {
         if (!this._कर्मकरः) return;
         this._कर्मकरः.postMessage({ type: 'RESET' });
+        this._सिम_स्थिति_स्थापनम्('stopped');
+        this._दोष_मापक_अद्यतनम्({ sp: 0x08FF });
+        this._आह्वान_स्तम्भ_अद्यतनम्([], 0);
+        this._पिन_जाल_अद्यतनम्({});
         रोक.disabled = true;
         if (विराम) { विराम.disabled = true; }
         if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
@@ -4166,12 +4489,17 @@ D13: LOW</pre>
         if (विराम) { विराम.disabled = true; }
         if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
         this._कर्मकरः.postMessage({ type: 'STEP', boardId: परिचयः });
+        this._सिम_स्थिति_स्थापनम्('paused', 'Paused (step)');
       });
     }
     if (पुनःस्थापन) {
       पुनःस्थापन.addEventListener('click', () => {
         if (!this._कर्मकरः || !this._जाँच_आवश्यक_मार्गदर्शनम्()) return;
         this._कर्मकरः.postMessage({ type: 'RESET' });
+        this._सिम_स्थिति_स्थापनम्('stopped');
+        this._दोष_मापक_अद्यतनम्({ sp: 0x08FF });
+        this._आह्वान_स्तम्भ_अद्यतनम्([], 0);
+        this._पिन_जाल_अद्यतनम्({});
         if (विराम) { विराम.disabled = true; }
         if (आरम्भ) { आरम्भ.hidden = false; आरम्भ.disabled = false; }
         this._पिन_अवस्था = {};

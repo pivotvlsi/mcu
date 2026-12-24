@@ -26,7 +26,7 @@
   --btn-disabled-bg: #E0E0E0;
   --btn-disabled-text: #9E9E9E;
 
-  /* Wires */
+  /* Wires (committed wires use #000000; preview/hint strokes use this) */
   --wire-default: #4CAF50;
   --wire-width: 2px;
   --wire-opacity: 0.8;
@@ -101,3 +101,413 @@ html, body {
   flex: 1;
   white-space: pre;
 }
+
+
+/* =====================================================================
+   Simulator / Debug tab — professional IDE-style layout
+   (scoped to #debug-tab-panel so it overrides the component <style>)
+   ===================================================================== */
+#debug-tab-panel {
+  --dbg-bg: #F3F5F8;
+  --dbg-panel: #FFFFFF;
+  --dbg-border: #DDE2EA;
+  --dbg-head: #F8FAFC;
+  --dbg-text: #1F2937;
+  --dbg-muted: #6B7280;
+  --dbg-accent: #1565C0;
+  --dbg-high: #16A34A;
+  --dbg-low: #CBD5E1;
+  --dbg-bp: #DC2626;
+  background: var(--dbg-bg);
+  padding: 10px 12px 12px;
+  gap: 10px;
+  color: var(--dbg-text);
+}
+
+/* --- Header + toolbar --- */
+#debug-tab-panel .दोष-शीर्षपट्टी {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--dbg-panel);
+  border: 1px solid var(--dbg-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+#debug-tab-panel .दोष-शीर्ष-वामः { display: flex; align-items: center; gap: 12px; }
+#debug-tab-panel .दोष-शीर्षकम् { font-size: 15px; font-weight: 700; color: var(--dbg-text); letter-spacing: 0.2px; }
+
+#debug-tab-panel .सिम-स्थिति {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #E2E8F0;
+}
+#debug-tab-panel .सिम-स्थिति-बिन्दुः { width: 8px; height: 8px; border-radius: 50%; background: #94A3B8; }
+#debug-tab-panel .सिम-स्थिति[data-state="check"]   { background: #FFF7ED; color: #B45309; border-color: #FED7AA; }
+#debug-tab-panel .सिम-स्थिति[data-state="check"] .सिम-स्थिति-बिन्दुः { background: #F59E0B; }
+#debug-tab-panel .सिम-स्थिति[data-state="stopped"] { background: #EFF6FF; color: var(--dbg-accent); border-color: #BFDBFE; }
+#debug-tab-panel .सिम-स्थिति[data-state="stopped"] .सिम-स्थिति-बिन्दुः { background: #3B82F6; }
+#debug-tab-panel .सिम-स्थिति[data-state="running"] { background: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+#debug-tab-panel .सिम-स्थिति[data-state="running"] .सिम-स्थिति-बिन्दुः { background: var(--dbg-high); animation: dbgPulse 1.2s infinite; }
+#debug-tab-panel .सिम-स्थिति[data-state="paused"]  { background: #FEFCE8; color: #A16207; border-color: #FEF08A; }
+#debug-tab-panel .सिम-स्थिति[data-state="paused"] .सिम-स्थिति-बिन्दुः { background: #EAB308; }
+#debug-tab-panel .सिम-स्थिति[data-state="break"]   { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+#debug-tab-panel .सिम-स्थिति[data-state="break"] .सिम-स्थिति-बिन्दुः { background: var(--dbg-bp); }
+
+@keyframes dbgPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+#debug-tab-panel .दोषनिवारण-नियन्त्रणम् {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  height: auto;
+}
+
+#debug-tab-panel .नियन्त्रण-समूहः {
+  display: inline-flex;
+  border: 1px solid var(--dbg-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--dbg-panel);
+}
+
+#debug-tab-panel .नियन्त्रण-समूहः .नियन्त्रण-बटन् {
+  border: none;
+  border-right: 1px solid var(--dbg-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dbg-text);
+  min-width: 0;
+  height: 30px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+#debug-tab-panel .नियन्त्रण-समूहः .नियन्त्रण-बटन्:last-child { border-right: none; }
+#debug-tab-panel .नियन्त्रण-समूहः .नियन्त्रण-बटन्:hover:not(:disabled) { background: #EFF6FF; color: var(--dbg-accent); }
+#debug-tab-panel .नियन्त्रण-समूहः .नियन्त्रण-बटन्:disabled { color: #A0AEC0; background: #F8FAFC; cursor: not-allowed; }
+#debug-tab-panel .आरम्भ-बटन्:not(:disabled) { color: #15803D; }
+#debug-tab-panel .रोक-बटन्:not(:disabled) { color: #B91C1C; }
+
+#debug-tab-panel .गति-नियन्त्रणम्,
+#debug-tab-panel .फलक-चयन-लेबलम् {
+  margin-left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dbg-muted);
+}
+
+#debug-tab-panel .गति-चयनम्,
+#debug-tab-panel .नवपङ्क्ति-चयनम् {
+  height: 30px;
+  border: 1px solid var(--dbg-border);
+  border-radius: 6px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  background: var(--dbg-panel);
+  color: var(--dbg-text);
+}
+
+/* --- CPU status strip --- */
+#debug-tab-panel .दोष-मापक-पट्टी {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(5, 1fr);
+  background: var(--dbg-panel);
+  border: 1px solid var(--dbg-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+#debug-tab-panel .दोष-मापकः {
+  padding: 6px 12px;
+  border-right: 1px solid var(--dbg-border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#debug-tab-panel .दोष-मापकः:last-child { border-right: none; }
+#debug-tab-panel .दोष-मापकः span { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--dbg-muted); font-weight: 600; }
+#debug-tab-panel .दोष-मापकः strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--dbg-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Three-pane layout --- */
+#debug-tab-panel .दोषनिवारण-त्रिपट्टिका {
+  grid-template-columns: minmax(260px, 1fr) minmax(360px, 1.6fr) minmax(280px, 1fr);
+  gap: 10px;
+  min-height: calc(100vh - 220px);
+}
+
+#debug-tab-panel .दोष-पट्टिका {
+  background: var(--dbg-panel);
+  border: 1px solid var(--dbg-border);
+  border-radius: 8px;
+  padding: 0;
+  gap: 0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+#debug-tab-panel .दोष-पट्टिका-शीर्षम् {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--dbg-head);
+  border-bottom: 1px solid var(--dbg-border);
+  min-height: 36px;
+}
+#debug-tab-panel .दोष-पट्टिका-शीर्षम् h3 {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #334155;
+}
+#debug-tab-panel .दोष-पट्टिका-शीर्षम् .छोटा-बटन् { margin-left: auto; }
+#debug-tab-panel .दोष-संकेतः {
+  font-size: 11px;
+  color: var(--dbg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#debug-tab-panel .दोष-पट्टिका-शीर्षम् .दोष-संकेतः + .छोटा-बटन् { margin-left: auto; }
+
+#debug-tab-panel .छोटा-बटन् {
+  height: 24px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--dbg-border);
+  border-radius: 5px;
+  background: var(--dbg-panel);
+  color: var(--dbg-text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+#debug-tab-panel .छोटा-बटन्:hover { background: #EFF6FF; border-color: #93C5FD; color: var(--dbg-accent); }
+
+/* --- Code view --- */
+#debug-tab-panel #debug-script-view {
+  flex: 1;
+  min-height: 240px;
+  overflow: auto;
+  margin: 0;
+  border: none;
+  border-radius: 0 0 8px 8px;
+  background: #FBFCFE;
+  padding: 6px 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+#debug-tab-panel .संहिता-पङ्क्तिः:hover { background: #F1F5F9; }
+#debug-tab-panel .संहिता-पङ्क्तिः.विराम-सक्रिय { background: #FEF2F2; }
+
+/* --- Circuit host --- */
+#debug-tab-panel .दोषनिवारण-परिपथ-आधारः {
+  border: none;
+  border-radius: 0 0 8px 8px;
+  min-height: 360px;
+}
+
+/* --- Right pane sections --- */
+#debug-tab-panel .दोषनिवारण-विवरण-पट्टिका { overflow: auto; }
+#debug-tab-panel .दोषनिवारण-खण्डः { display: flex; flex-direction: column; border-bottom: 1px solid var(--dbg-border); }
+#debug-tab-panel .दोषनिवारण-खण्डः:last-child { border-bottom: none; }
+#debug-tab-panel .दोषनिवारण-खण्डः:first-child .दोष-पट्टिका-शीर्षम् { border-radius: 8px 8px 0 0; }
+
+#debug-tab-panel .निगरानी-चयनम् { margin: 8px 12px 6px; width: calc(100% - 24px); }
+
+#debug-tab-panel .निगरानी-सारणी-शीर्षम्,
+#debug-tab-panel .निगरानी-पङ्क्तिः {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 0.9fr 1.3fr;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 12px;
+}
+#debug-tab-panel .निगरानी-सारणी-शीर्षम् {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--dbg-muted);
+  border-bottom: 1px solid var(--dbg-border);
+}
+#debug-tab-panel .निगरानी-सूचिः { max-height: 150px; overflow-y: auto; font-family: var(--font-mono); font-size: 12px; }
+#debug-tab-panel .निगरानी-पङ्क्तिः { border-bottom: 1px solid #F1F5F9; transition: background 0.4s; }
+#debug-tab-panel .निगरानी-पङ्क्तिः:nth-child(even) { background: #FAFBFC; }
+#debug-tab-panel .निगरानी-पङ्क्तिः.परिवर्तित-मानम् { background: #FEF9C3; }
+#debug-tab-panel .निगरानी-पङ्क्तिः.परिवर्तित-मानम् .निग-मानम् { color: #B45309; }
+#debug-tab-panel .निग-नाम { color: #7C3AED; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#debug-tab-panel .निग-प्रकारः { color: #0E7490; }
+#debug-tab-panel .निग-पता { color: var(--dbg-muted); }
+#debug-tab-panel .निग-मानम् { color: var(--dbg-text); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+#debug-tab-panel .निग-मानम् em { font-style: normal; font-weight: 400; color: var(--dbg-muted); margin-left: 4px; }
+#debug-tab-panel .रिक्त-सन्देशः { padding: 10px 12px; font-family: var(--font-family); font-size: 12px; color: var(--dbg-muted); font-style: italic; }
+
+/* GPIO grid */
+#debug-tab-panel .पिन-जालम् {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 10px;
+  padding: 8px 12px 10px;
+  max-height: none;
+}
+#debug-tab-panel .पिन-कोषः {
+  display: grid;
+  grid-template-columns: 12px 32px 1fr 14px;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid #EEF2F6;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #FBFCFE;
+  transition: background 0.15s, border-color 0.15s;
+}
+#debug-tab-panel .पिन-कोषः.उच्च { background: #F0FDF4; border-color: #BBF7D0; }
+#debug-tab-panel .पिन-नाम { font-weight: 700; color: var(--dbg-text); }
+#debug-tab-panel .पिन-पोर्ट { color: var(--dbg-muted); font-size: 11px; }
+#debug-tab-panel .पिन-मानम् { font-weight: 700; text-align: right; color: var(--dbg-muted); }
+#debug-tab-panel .पिन-कोषः.उच्च .पिन-मानम् { color: #15803D; }
+#debug-tab-panel .पिन-सूचक {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dbg-low);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+#debug-tab-panel .पिन-सूचक.उच्च { background: var(--dbg-high); box-shadow: 0 0 6px rgba(22, 163, 74, 0.6); }
+#debug-tab-panel .दोष-संकेतः .पिन-सूचक { margin-left: 6px; }
+
+/* Breakpoints */
+#debug-tab-panel .विराम-सूचिः {
+  padding: 8px 12px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--dbg-text);
+  word-break: break-word;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1280px) {
+  #debug-tab-panel .दोषनिवारण-त्रिपट्टिका { grid-template-columns: minmax(240px, 1fr) minmax(320px, 1.4fr); }
+  #debug-tab-panel .दोषनिवारण-विवरण-पट्टिका { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); }
+  #debug-tab-panel .दोषनिवारण-खण्डः { border-bottom: none; border-right: 1px solid var(--dbg-border); }
+  #debug-tab-panel .दोषनिवारण-खण्डः:last-child { border-right: none; }
+}
+
+@media (max-width: 900px) {
+  #debug-tab-panel .दोष-मापक-पट्टी { grid-template-columns: repeat(3, 1fr); }
+  #debug-tab-panel .दोष-मापकः:nth-child(3n) { border-right: none; }
+  #debug-tab-panel .दोष-मापकः:nth-child(-n+3) { border-bottom: 1px solid var(--dbg-border); }
+  #debug-tab-panel .दोषनिवारण-त्रिपट्टिका { grid-template-columns: 1fr; overflow: visible; }
+  #debug-tab-panel .दोषनिवारण-विवरण-पट्टिका { grid-template-columns: 1fr; }
+  #debug-tab-panel .दोषनिवारण-खण्डः { border-right: none; border-bottom: 1px solid var(--dbg-border); }
+  #debug-tab-panel .दोष-संकेतः { display: none; }
+  #debug-tab-panel .दोष-पट्टिका-शीर्षम् .दोष-संकेतः + .छोटा-बटन् { margin-left: auto; }
+}
+
+#debug-tab-panel .दोष-पट्टिका-शीर्षम् h3.सञ्चिका-नाम { text-transform: none; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0; }
+
+/* --- Call Stack --- */
+#debug-tab-panel .स्तम्भ-गहनता {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dbg-accent);
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-variant-numeric: tabular-nums;
+}
+#debug-tab-panel .आह्वान-सारणी-शीर्षम्,
+#debug-tab-panel .आह्वान-पङ्क्तिः {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 12px;
+}
+#debug-tab-panel .आह्वान-सारणी-शीर्षम् {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--dbg-muted);
+  border-bottom: 1px solid var(--dbg-border);
+}
+#debug-tab-panel .आह्वान-सूचिः { max-height: 170px; overflow-y: auto; font-family: var(--font-mono); font-size: 12px; }
+#debug-tab-panel .आह्वान-पङ्क्तिः { border-bottom: 1px solid #F1F5F9; border-left: 3px solid transparent; padding-left: 9px; }
+#debug-tab-panel .आह्वान-पङ्क्तिः.वर्तमान-फ्रेम् { background: #FEFCE8; border-left-color: #EAB308; }
+#debug-tab-panel .आह्वान-पङ्क्तिः.अवरोध-फ्रेम् { border-left-color: #DC2626; }
+#debug-tab-panel .आह्वान-पङ्क्तिः.मूल-फ्रेम् { color: var(--dbg-muted); }
+#debug-tab-panel .आह्-क्रमः { color: var(--dbg-muted); text-align: right; }
+#debug-tab-panel .आह्-नाम { color: #7C3AED; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#debug-tab-panel .मूल-फ्रेम् .आह्-नाम { color: var(--dbg-muted); font-weight: 500; }
+#debug-tab-panel .आह्-नाम em { font-style: normal; font-size: 10px; color: #B91C1C; background: #FEF2F2; border-radius: 3px; padding: 0 4px; margin-left: 4px; }
+#debug-tab-panel .आह्-पता { color: var(--dbg-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 1280px) {
+  #debug-tab-panel .दोषनिवारण-विवरण-पट्टिका { grid-template-columns: repeat(2, 1fr); }
+  #debug-tab-panel .दोषनिवारण-खण्डः:nth-child(2n) { border-right: none; }
+}
+@media (max-width: 900px) {
+  #debug-tab-panel .दोषनिवारण-विवरण-पट्टिका { grid-template-columns: 1fr; }
+}
+
+/* --- Optional Sign In / User slot in Simulator top bar --- */
+#शीर्षपट्टिका .प्रमाणीकरण-स्थानम् { display: inline-flex; align-items: center; gap: 8px; }
+#शीर्षपट्टिका .प्रवेश-शीर्ष-कडी {
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 5px;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+}
+#शीर्षपट्टिका .प्रवेश-शीर्ष-कडी:hover { background: #FFFFFF; color: #1565C0; text-decoration: none; }
+#शीर्षपट्टिका .प्रयोक्ता-चिह्नम् { color: #FFFFFF; font-weight: 600; font-size: 12.5px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#शीर्षपट्टिका .निर्गमन-बटन् {
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#शीर्षपट्टिका .निर्गमन-बटन्:hover { background: rgba(255, 255, 255, 0.18); }

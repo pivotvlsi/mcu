@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | PIVOT VLSI Embedded</title>
+  <meta name="description" content="Sign in or create your PIVOT VLSI Embedded account backed by Zoho Catalyst NoSQL." />
+  <link rel="icon" href="../home_page/company_logo.png" type="image/png" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <header id="शीर्षपट्टिका">
+    <div id="चिह्नपात्रम्">
+      <a href="../index.html" aria-label="PIVOT VLSI Embedded Home">
+        <img src="../home_page/company_logo.png" alt="PIVOT VLSI Logo" id="चिह्नम्" />
+      </a>
+    </div>
+    <ul id="मार्गसञ्चारकडी">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../scripts/gui/mcu_gui.html">Simulator</a></li>
+      <li><a href="https://pivotvlsi.in/">PIVOT VLSI</a></li>
+    </ul>
+  </header>
+
+  <main class="प्रवेश-मुख्यम्">
+    <section class="प्रवेश-कार्ड" aria-labelledby="प्रवेश-शीर्षकम्">
+      <div class="प्रवेश-शीर्षम्">
+        <span class="प्रवेश-पट्टिका">PIVOT VLSI · Zoho Catalyst NoSQL</span>
+        <h1 id="प्रवेश-शीर्षकम्">Welcome Back</h1>
+        <p id="प्रवेश-उपशीर्षकम्">Sign in to sync your PIVOT VLSI Embedded profile, or continue using the simulator as a guest.</p>
+      </div>
+
+      <div class="प्रवेश-पटल-सूचिः" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="प्रवेश-पटल-बटन् सक्रिय-पटलम्" id="लॉगिन-पटल-बटन्" role="tab" aria-selected="true" data-mode="login">Sign In</button>
+        <button type="button" class="प्रवेश-पटल-बटन्" id="पञ्जीकरण-पटल-बटन्" role="tab" aria-selected="false" data-mode="signup">Create Account</button>
+      </div>
+
+      <div id="प्रवेश-सन्देशः" class="प्रवेश-सन्देशः" role="alert" hidden></div>
+
+      <!-- Sign In Form -->
+      <form id="लॉगिन-प्रपत्रम्" class="प्रवेश-प्रपत्रम्" novalidate>
+        <div class="क्षेत्र-समूहः">
+          <label for="लॉगिन-ईमेल">Email Address</label>
+          <input type="email" id="लॉगिन-ईमेल" name="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="क्षेत्र-समूहः">
+          <label for="लॉगिन-कूटशब्दः">Password</label>
+          <div class="कूटशब्द-आवरणम्">
+            <input type="password" id="लॉगिन-कूटशब्दः" name="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="कूटशब्द-दर्शकः" data-target="लॉगिन-कूटशब्दः" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="दीप्ति-कुञ्जिका भरित-कुञ्जिका प्रवेश-बटन्" id="लॉगिन-प्रेषण-बटन्">Sign In</button>
+      </form>
+
+      <!-- Create Account Form -->
+      <form id="पञ्जीकरण-प्रपत्रम्" class="प्रवेश-प्रपत्रम्" novalidate hidden>
+        <div class="क्षेत्र-समूहः">
+          <label for="पञ्जीकरण-नाम">Full Name</label>
+          <input type="text" id="पञ्जीकरण-नाम" name="name" autocomplete="name" placeholder="Your full name" minlength="2" maxlength="80" required />
+        </div>
+        <div class="क्षेत्र-समूहः">
+          <label for="पञ्जीकरण-ईमेल">Email Address</label>
+          <input type="email" id="पञ्जीकरण-ईमेल" name="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="क्षेत्र-समूहः">
+          <label for="पञ्जीकरण-कूटशब्दः">Password <span class="संकेत-पाठः">(min 8 characters)</span></label>
+          <div class="कूटशब्द-आवरणम्">
+            <input type="password" id="पञ्जीकरण-कूटशब्दः" name="password" autocomplete="new-password" placeholder="Create a strong password" minlength="8" required />
+            <button type="button" class="कूटशब्द-दर्शकः" data-target="पञ्जीकरण-कूटशब्दः" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="क्षेत्र-समूहः">
+          <label for="पञ्जीकरण-पुष्टिः">Confirm Password</label>
+          <input type="password" id="पञ्जीकरण-पुष्टिः" name="confirmPassword" autocomplete="new-password" placeholder="Re-enter your password" minlength="8" required />
+        </div>
+        <button type="submit" class="दीप्ति-कुञ्जिका भरित-कुञ्जिका प्रवेश-बटन्" id="पञ्जीकरण-प्रेषण-बटन्">Create Account</button>
+      </form>
+
+      <div class="प्रवेश-पादम्">
+        <a href="../scripts/gui/mcu_gui.html">Continue to Simulator without signing in &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,21 +1,21 @@
 // PivotVLSI Embedded Systems Course Home Page (पाठ्यक्रम_अनुप्रयोगः)
 
 const पाठ्यक्रम_खण्डाः = [
-  { id: 'm1', क्रमः: 'Module 01', शीर्षम्: 'AVR Architecture & GPIO', विवरणम्: 'Understand ATmega328P ports (DDRB/DDRD, PORTB/PORTD), pin directions, and driving digital outputs.' },
-  { id: 'm2', क्रमः: 'Module 02', शीर्षम्: 'Digital Inputs & Push Buttons', विवरणम्: 'Read switches with PIND/PINB, wire pull-up/5V paths, and control LEDs dynamically in Embedded C.' },
-  { id: 'm3', क्रमः: 'Module 03', शीर्षम्: '7/8-Segment LED Displays', विवरणम्: 'Map segment bitmaps (A–G + DP) to PORTD and build a 0–9 decimal counter with common-cathode wiring.' },
-  { id: 'm4', क्रमः: 'Module 04', शीर्षम्: 'Power Rails & ERC/DRC', विवरणम्: 'Wire 3.3V, 5V, VIN, and GND properly and catch shorts, floating wires, and voltage mismatches.' },
-  { id: 'm5', क्रमः: 'Module 05', शीर्षम्: 'UART Serial Communication', विवरणम्: 'Configure UBRR0, UCSR0B/C for 9600 baud 8N1 and stream live telemetry to the Serial Monitor.' },
-  { id: 'm6', क्रमः: 'Module 06', शीर्षम्: 'Live Debugging & SRAM Watch', विवरणम्: 'Use single-stepping, source-line breakpoints, and SRAM watch variables to verify firmware behavior.' }
+  { id: 'm1', क्रमः: 'Module 01', शीर्षम्: 'AVR Architecture & GPIO Outputs', विवरणम्: 'Tour the ATmega328P (AVR5, 16 MHz, 32 KB Flash, 2 KB SRAM), map Arduino pins D0–D13 to PORTB/PORTD, and drive outputs with DDRx and PORTx bit masks.', विषयाः: ['DDRx / PORTx', 'Bit masks', 'LED Blink'] },
+  { id: 'm2', क्रमः: 'Module 02', शीर्षम्: 'Digital Inputs & Push Buttons', विवरणम्: 'Read switch states from PINx, wire a push button to a 5V source, understand floating inputs, and mirror inputs onto LEDs in real time.', विषयाः: ['PINx', 'Floating inputs', 'Button → LED'] },
+  { id: 'm3', क्रमः: 'Module 03', शीर्षम्: 'Sequencing, Counters & Patterns', विवरणम्: 'Build state sequences with shifts and counters — traffic-light controllers, 4-bit binary counters, and running LED chasers on PB0–PB3.', विषयाः: ['Shifts', 'State machines', 'Delay loops'] },
+  { id: 'm4', क्रमः: 'Module 04', शीर्षम्: '8-Segment LED Displays', विवरणम्: 'Encode digits 0–9 as segment bitmaps (A–G + DP), drive a common-cathode display from PORTD, and add a heartbeat LED on D13.', विषयाः: ['Lookup tables', 'Common cathode', 'PORTD'] },
+  { id: 'm5', क्रमः: 'Module 05', शीर्षम्: 'Power Rails & Electrical Rule Checks', विवरणम्: 'Wire every 3.3V, 5V, VIN, and GND pin correctly and learn to read ERC-001…ERC-008 reports for shorts, floating wires, label conflicts, and source mismatches.', विषयाः: ['3.3V / 5V / VIN', 'ERC / DRC', 'Check & Save'] },
+  { id: 'm6', क्रमः: 'Module 06', शीर्षम्: 'UART Serial & Live Debugging', विवरणम्: 'Configure UBRR0 / UCSR0B / UCSR0C for 9600 baud 8N1, print to the Serial Monitor, then single-step, set main.c breakpoints, and watch SRAM variables.', विषयाः: ['UART0', 'Breakpoints', 'Watch variables'] }
 ];
 
 const प्रयोग_सूचिः = [
-  { नाम: 'LED Blink (D13)', स्तरः: 'beginner', विवरणम्: 'Toggle D13 (PB5) in an infinite loop with an external LED and GND return.', ped: 'examples/led_blink/led_blink.ped', c: 'examples/led_blink/led_blink.c' },
-  { नाम: 'Push Button → LED', स्तरः: 'beginner', विवरणम्: 'Read a 5V push button on D2 (PD2) and mirror its state onto an LED on D13.', ped: 'examples/button_led/button_led.ped', c: 'examples/button_led/button_led.c' },
-  { नाम: 'Traffic Light Controller', स्तरः: 'beginner', विवरणम्: 'Cycle Red (D8), Green (D10), and Yellow (D9) LEDs using PORTB bitmasks.', ped: 'examples/traffic_light/traffic_light.ped', c: 'examples/traffic_light/traffic_light.c' },
-  { नाम: '4-Bit Binary Counter', स्तरः: 'intermediate', विवरणम्: 'Count 0x0 to 0xF across four LEDs wired to D8–D11 (PB0–PB3).', ped: 'examples/binary_counter_4bit/binary_counter_4bit.ped', c: 'examples/binary_counter_4bit/binary_counter_4bit.c' },
-  { नाम: '4-LED Running Chaser', स्तरः: 'intermediate', विवरणम्: 'Shift an active bit across D8–D11 to create a classic running-light chaser.', ped: 'examples/led_chaser/led_chaser.ped', c: 'examples/led_chaser/led_chaser.c' },
-  { नाम: '8-Segment Counter (0–9)', स्तरः: 'intermediate', विवरणम्: 'Drive segments A–G + DP on PORTD with UART0 logging and SRAM watch variables.', ped: 'examples/seg8_counter/seg8_counter.ped', c: 'examples/seg8_counter/seg8_counter.c' }
+  { नाम: 'LED Blink (D13)', स्तरः: 'beginner', विषयाः: ['GPIO out', 'PB5'], विवरणम्: 'The "Hello World" of embedded: toggle D13 (PB5) in an infinite loop and watch an external LED and the on-board L LED blink.', ped: 'examples/led_blink/led_blink.ped', c: 'examples/led_blink/led_blink.c' },
+  { नाम: 'Push Button → LED', स्तरः: 'beginner', विषयाः: ['GPIO in', 'PD2'], विवरणम्: 'Read a 5V push button on D2 (PD2) through PIND and mirror its state onto the LED on D13 — press and hold it right on the canvas.', ped: 'examples/button_led/button_led.ped', c: 'examples/button_led/button_led.c' },
+  { नाम: 'Traffic Light Controller', स्तरः: 'beginner', विषयाः: ['State machine', 'PORTB'], विवरणम्: 'Sequence Red (D8), Yellow (D9), and Green (D10) LEDs like a real junction using PORTB bit masks and timed delays.', ped: 'examples/traffic_light/traffic_light.ped', c: 'examples/traffic_light/traffic_light.c' },
+  { नाम: '4-Bit Binary Counter', स्तरः: 'intermediate', विषयाः: ['Binary', 'PB0–PB3'], विवरणम्: 'Count 0x0 to 0xF on four LEDs wired to D8–D11 (PB0–PB3) and see binary arithmetic happen bit by bit.', ped: 'examples/binary_counter_4bit/binary_counter_4bit.ped', c: 'examples/binary_counter_4bit/binary_counter_4bit.c' },
+  { नाम: '4-LED Running Chaser', स्तरः: 'intermediate', विषयाः: ['Bit shifts', 'PB0–PB3'], विवरणम्: 'Shift a single active bit across D8–D11 with << and wrap-around logic to build a classic running-light chaser.', ped: 'examples/led_chaser/led_chaser.ped', c: 'examples/led_chaser/led_chaser.c' },
+  { नाम: '8-Segment Counter (0–9)', स्तरः: 'intermediate', विषयाः: ['PORTD', 'UART0', 'SRAM watch'], विवरणम्: 'Drive segments A–G + DP from PORTD, log "Digit: X" to the Serial Monitor at 9600 baud, and watch current_digit live in SRAM.', ped: 'examples/seg8_counter/seg8_counter.ped', c: 'examples/seg8_counter/seg8_counter.c' }
 ];
 
 const संचय_कुञ्जी = 'pivotvlsi_embedded_progress';
@@ -50,6 +50,7 @@ function पाठ्यक्रम_प्रदर्शनम्() {
         </div>
         <h3>${ख.शीर्षम्}</h3>
         <p>${ख.विवरणम्}</p>
+        <div class="विषय-समूहः">${(ख.विषयाः || []).map((वि) => `<span>${वि}</span>`).join('')}</div>
       </article>
     `;
   }).join('');
@@ -79,6 +80,7 @@ function प्रयोग_प्रदर्शनम्(स्तर_छा�
       </div>
       <h3>${प्र.नाम}</h3>
       <p>${प्र.विवरणम्}</p>
+      <div class="विषय-समूहः">${(प्र.विषयाः || []).map((वि) => `<span>${वि}</span>`).join('')}</div>
       <div class="प्रयोग-क्रियाः">
         <a href="scripts/gui/mcu_gui.html">Open Simulator</a>
         <a href="${प्र.ped}" download>Download .ped</a>
@@ -98,4 +100,27 @@ document.addEventListener('DOMContentLoaded', () => {
       प्रयोग_प्रदर्शनम्(बटन्.dataset.level || 'all');
     });
   });
+
+  /* Mobile hamburger navigation */
+  const मार्ग_कुञ्जिका = document.getElementById('मार्ग-कुञ्जिका');
+  const मार्ग_सूचिः = document.getElementById('मार्गसञ्चारकडी');
+  if (मार्ग_कुञ्जिका && मार्ग_सूचिः) {
+    const मार्ग_स्थापनम् = (उद्घाटितम्) => {
+      मार्ग_सूचिः.classList.toggle('मार्ग-उद्घाटितम्', उद्घाटितम्);
+      मार्ग_कुञ्जिका.classList.toggle('मार्ग-उद्घाटितम्', उद्घाटितम्);
+      मार्ग_कुञ्जिका.setAttribute('aria-expanded', String(उद्घाटितम्));
+    };
+    मार्ग_कुञ्जिका.addEventListener('click', () => {
+      मार्ग_स्थापनम्(!मार्ग_सूचिः.classList.contains('मार्ग-उद्घाटितम्'));
+    });
+    मार्ग_सूचिः.querySelectorAll('a').forEach((कडी) => {
+      कडी.addEventListener('click', () => मार्ग_स्थापनम्(false));
+    });
+    document.addEventListener('keydown', (घटना) => {
+      if (घटना.key === 'Escape') मार्ग_स्थापनम्(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) मार्ग_स्थापनम्(false);
+    });
+  }
 });

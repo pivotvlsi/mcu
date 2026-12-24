@@ -1,206 +1,378 @@
+/* Embedded homepage — styled to match the pivotvlsi.in template */
 :root {
-  --पृष्ठ-रङ्गः: #F8FAFC;
-  --पट्टिका-रङ्गः: #FFFFFF;
-  --मुख्य-रङ्गः: #2E7D32;
-  --मुख्य-गाढः: #1B5E20;
-  --पाठ-मुख्यः: #0F172A;
-  --पाठ-गौणः: #475569;
-  --सीमा-रङ्गः: #E2E8F0;
-  --कोड-पृष्ठम्: #0F172A;
-  --कोड-पाठः: #E2E8F0;
+  --bg-dark: #060b1a;
+  --accent-blue: #00d4ff;
+  --nav-height: 50px;
+  --ticker-height: 42px;
+  --पाठ-गौणः: #cbd5e1;
+  --पाठ-मन्दः: #94a3b8;
+  --कार्ड-पृष्ठम्: rgba(255, 255, 255, 0.05);
+  --सीमा-रङ्गः: rgba(255, 255, 255, 0.1);
 }
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + var(--ticker-height) + 12px); }
+
 body {
   margin: 0;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: var(--पृष्ठ-रङ्गः);
-  color: var(--पाठ-मुख्यः);
+  padding: 0;
+  background-color: var(--bg-dark);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
-.आवरणम् {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+code { font-family: Consolas, 'Courier New', monospace; color: var(--accent-blue); }
 
-.शीर्ष-पट्टिका {
-  position: sticky;
+.आवरणम् { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+/* --- Navigation Header --- */
+#शीर्षपट्टिका {
+  position: fixed;
   top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 1000;
+  background: rgba(6, 11, 26, 0.9);
+  backdrop-filter: blur(15px);
   border-bottom: 1px solid var(--सीमा-रङ्गः);
-}
-
-.शीर्ष-अन्तः {
-  height: 64px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  padding: 5px 20px 5px 5px;
 }
 
-.चिह्न-कडी {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: var(--पाठ-मुख्यः);
-  font-size: 18px;
-}
+#चिह्नपात्रम् a { display: block; line-height: 0; }
 
 #चिह्नम् {
-  height: 32px;
-  width: auto;
-  display: block;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: contain;
+  transition: all 0.3s ease;
 }
 
-.मार्ग-सूचिः {
+#चिह्नम्:hover { transform: scale(5); transform-origin: top left; }
+
+#मार्गसञ्चारकडी {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+#मार्गसञ्चारकडी a {
+  color: var(--पाठ-गौणः);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+#मार्गसञ्चारकडी a:hover { color: yellow; transform: translateY(-2px) scale(1.05); }
+
+/* --- Optional Sign In / User slot in header --- */
+#मार्गसञ्चारकडी .प्रमाणीकरण-स्थानम् { display: inline-flex; align-items: center; gap: 8px; }
+#मार्गसञ्चारकडी .प्रवेश-शीर्ष-कडी {
+  padding: 4px 12px;
+  border: 1px solid var(--accent-blue);
+  border-radius: 6px;
+  color: var(--accent-blue);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+#मार्गसञ्चारकडी .प्रवेश-शीर्ष-कडी:hover {
+  background: var(--accent-blue);
+  color: var(--bg-dark);
+}
+#मार्गसञ्चारकडी .प्रयोक्ता-चिह्नम् {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#मार्गसञ्चारकडी .निर्गमन-बटन् {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: var(--पाठ-गौणः);
+  border-radius: 5px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+#मार्गसञ्चारकडी .निर्गमन-बटन्:hover { border-color: var(--accent-blue); color: #ffffff; }
+
+/* --- Announcement Ticker --- */
+.workshop-ticker-wrap {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  width: 100%;
+  height: var(--ticker-height);
+  z-index: 999;
+  background: linear-gradient(90deg, #09132b, #0c2044, #09132b);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.3);
   display: flex;
   align-items: center;
-  gap: 20px;
+  padding: 0 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  gap: 15px;
+  overflow: hidden;
 }
 
-.मार्ग-सूचिः a {
-  text-decoration: none;
-  color: var(--पाठ-गौणः);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.मार्ग-सूचिः a:hover { color: var(--मुख्य-रङ्गः); }
-
-.मार्ग-सूचिः .मुख्य-कडी {
-  background: var(--मुख्य-रङ्गः);
-  color: #FFFFFF;
-  padding: 8px 14px;
-  border-radius: 6px;
-}
-
-.मार्ग-सूचिः .मुख्य-कडी:hover {
-  background: var(--मुख्य-गाढः);
-  color: #FFFFFF;
-}
-
-.मुख्य-परिचयः {
-  padding: 64px 0 56px;
-  background: linear-gradient(135deg, #F0FDF4 0%, #F8FAFC 65%);
-  border-bottom: 1px solid var(--सीमा-रङ्गः);
-}
-
-.परिचय-जालम् {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 36px;
+.ticker-badge {
+  background: rgba(0, 212, 255, 0.15);
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
+
+.pulsing-dot {
+  width: 7px;
+  height: 7px;
+  background: #00ffaa;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00ffaa;
+  animation: pulseDot 1.5s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.ticker-content-track { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
+
+.ticker-text {
+  display: inline-block;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  letter-spacing: 0.3px;
+  padding-left: 100%;
+  animation: tickerScroll 24s linear infinite;
+}
+
+.ticker-text:hover { animation-play-state: paused; }
+
+@keyframes tickerScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+.ticker-link { color: var(--accent-blue); text-decoration: underline; font-weight: 600; margin-left: 6px; transition: color 0.2s; }
+.ticker-link:hover { color: #ffffff; }
+
+.ticker-action-btn {
+  background: var(--accent-blue);
+  color: var(--bg-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 5px 14px;
+  border-radius: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.ticker-action-btn:hover { background: #ffffff; box-shadow: 0 0 12px rgba(0, 212, 255, 0.8); transform: translateY(-1px); }
+
+/* --- Hero (glow frame, same as pivotvlsi.in hero image) --- */
+.संस्थाचित्र-पात्रम् {
+  padding-top: calc(var(--nav-height) + 60px);
+  padding-bottom: 50px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.चित्र-प्रकाशः {
+  width: 90%;
+  max-width: 1200px;
+  border-radius: 15px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+  background: radial-gradient(circle at 15% 20%, rgba(0, 212, 255, 0.12), transparent 55%),
+              linear-gradient(135deg, #0a1430 0%, #060b1a 70%);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  padding: 48px;
+  opacity: 0;
+  animation: slideUpFade 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.परिचय-जालम् { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+
+/* Prevent long code lines / words from widening grid & flex columns on small screens */
+.परिचय-जालम् > *, .जाल-त्रयम् > *, .चरण-जालम् > *, .सम्पर्क-स्तम्भः, .testimonial-card { min-width: 0; }
+.परिचय-पाठः h1, .पाठ-कार्ड p, .प्रयोग-कार्ड p, .विशेषता-कार्ड p, .चरण-कार्ड p { overflow-wrap: anywhere; }
+.ticker-content-track { min-width: 0; }
 
 .परिचय-पट्टिका {
   display: inline-block;
-  background: #DCFCE7;
-  color: var(--मुख्य-गाढः);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 14px;
+  background: rgba(0, 212, 255, 0.15);
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 16px;
 }
 
-.परिचय-पाठः h1 {
-  margin: 0 0 14px;
-  font-size: 38px;
-  line-height: 1.18;
-}
+.परिचय-पाठः h1 { margin: 0 0 16px; font-size: 2.4rem; line-height: 1.18; color: #ffffff; }
+.परिचय-पाठः p { margin: 0 0 26px; color: var(--पाठ-गौणः); font-size: 1rem; }
 
-.परिचय-पाठः p {
-  margin: 0 0 24px;
-  color: var(--पाठ-गौणः);
-  font-size: 16px;
-}
+.क्रिया-समूहः { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
 
-.क्रिया-समूहः {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
-}
-
-.मुख्य-बटन्, .द्वितीय-बटन् {
-  display: inline-block;
-  padding: 11px 20px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.मुख्य-बटन् {
-  background: var(--मुख्य-रङ्गः);
-  color: #FFFFFF;
-}
-
-.मुख्य-बटन्:hover { background: var(--मुख्य-गाढः); }
-
-.द्वितीय-बटन् {
-  background: var(--पट्टिका-रङ्गः);
-  color: var(--पाठ-मुख्यः);
-  border: 1px solid var(--सीमा-रङ्गः);
-}
-
-.द्वितीय-बटन्:hover { border-color: var(--मुख्य-रङ्गः); color: var(--मुख्य-रङ्गः); }
-
-.संख्या-पट्टी {
-  display: flex;
-  gap: 28px;
-}
-
-.संख्या-पट्टी strong {
-  display: block;
-  font-size: 22px;
-  color: var(--मुख्य-गाढः);
-}
-
-.संख्या-पट्टी span {
-  font-size: 12px;
-  color: var(--पाठ-गौणः);
-}
+.संख्या-पट्टी { display: flex; gap: 32px; flex-wrap: wrap; }
+.संख्या-पट्टी strong { display: block; font-size: 1.5rem; color: var(--accent-blue); }
+.संख्या-पट्टी span { font-size: 0.8rem; color: var(--पाठ-मन्दः); }
 
 .परिचय-कार्ड {
-  background: var(--कोड-पृष्ठम्);
-  color: var(--कोड-पाठः);
+  background: #030610;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  border: 1px solid var(--सीमा-रङ्गः);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.12);
+}
+
+.चित्रपट-कार्ड { padding: 0; border: none; background: transparent; box-shadow: none; }
+.चित्रपट-फ्रेम {
+  width: 100%;
+  aspect-ratio: 720 / 500;
+  border: none;
+  border-radius: 12px;
+  pointer-events: none;
 }
 
 .कोड-शीर्षम् {
   display: flex;
   justify-content: space-between;
   padding: 10px 14px;
-  background: #1E293B;
+  background: #0c1730;
   font-size: 12px;
-  color: #94A3B8;
+  color: var(--पाठ-मन्दः);
 }
 
-.स्थिति-बिन्दुः { color: #4ADE80; font-weight: 600; }
+.स्थिति-बिन्दुः { color: #00ffaa; font-weight: 600; }
 
-.कोड-दृश्यम् {
-  margin: 0;
-  padding: 16px;
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: 13px;
-  overflow-x: auto;
+.कोड-दृश्यम् { margin: 0; padding: 16px; font-size: 13px; overflow-x: auto; }
+.कोड-दृश्यम् code { color: #e2e8f0; }
+
+/* --- Live Simulator Showcase GIF --- */
+.प्रदर्शन-विभागः { padding: 0 0 56px; }
+
+.प्रदर्शन-आवरणम् {
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  background: #030610;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.75), 0 0 32px rgba(0, 212, 255, 0.12);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.खण्डः { padding: 56px 0; }
+.प्रदर्शन-आवरणम्:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-blue);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 212, 255, 0.22);
+}
 
-.हल्का-पृष्ठम् {
-  background: #FFFFFF;
-  border-top: 1px solid var(--सीमा-रङ्गः);
+.प्रदर्शन-शीर्षम् {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #0c1730;
   border-bottom: 1px solid var(--सीमा-रङ्गः);
+  font-size: 0.85rem;
+  color: var(--पाठ-गौणः);
 }
+
+.प्रदर्शन-बिन्दवः { display: inline-flex; gap: 6px; flex-shrink: 0; }
+.प्रदर्शन-बिन्दवः i { width: 10px; height: 10px; border-radius: 50%; display: block; background: #334155; }
+.प्रदर्शन-बिन्दवः i:nth-child(1) { background: #ef4444; }
+.प्रदर्शन-बिन्दवः i:nth-child(2) { background: #f59e0b; }
+.प्रदर्शन-बिन्दवः i:nth-child(3) { background: #22c55e; }
+
+.प्रदर्शन-नाम { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.प्रदर्शन-कडी { margin-left: auto; color: var(--accent-blue); text-decoration: none; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.प्रदर्शन-कडी:hover { color: #ffffff; text-decoration: underline; }
+
+.प्रदर्शन-चित्र-कडी { display: block; line-height: 0; }
+.प्रदर्शन-चित्र-कडी img { width: 100%; height: auto; display: block; }
+
+/* --- Quick Links Section --- */
+.शीघ्रसम्पर्क-विभागः {
+  padding: 60px 5%;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid var(--सीमा-रङ्गः);
+}
+
+.सम्पर्क-पङ्क्तिः { display: flex; justify-content: center; gap: 40px; max-width: 1000px; margin: 0 auto; }
+
+.सम्पर्क-स्तम्भः {
+  flex: 1;
+  background: var(--कार्ड-पृष्ठम्);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  transition: transform 0.3s ease, border 0.3s ease;
+}
+
+.सम्पर्क-स्तम्भः:hover { transform: translateY(-10px); border-color: var(--accent-blue); background: rgba(0, 212, 255, 0.05); }
+.सम्पर्क-स्तम्भः h3 { margin-top: 0; font-size: 1.4rem; color: var(--पाठ-गौणः); margin-bottom: 25px; letter-spacing: 1px; }
+.सम्पर्क-स्तम्भः p { color: var(--पाठ-गौणः); margin-bottom: 20px; }
+
+/* --- Electric Blue Glow Button --- */
+.दीप्ति-कुञ्जिका {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 2px solid var(--accent-blue);
+  color: var(--accent-blue);
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.4s ease;
+  background: transparent;
+}
+
+.दीप्ति-कुञ्जिका:hover {
+  background: rgba(0, 212, 255, 0.1);
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 20px var(--accent-blue), 0 0 40px rgba(0, 212, 255, 0.4);
+  transform: translateY(-3px);
+}
+
+.भरित-कुञ्जिका { background: var(--accent-blue); color: var(--bg-dark); }
+.भरित-कुञ्जिका:hover { background: #ffffff; color: var(--bg-dark); }
+
+/* --- Content Sections (styled like Success Stories) --- */
+.खण्डः { padding: 60px 0; }
+.हल्का-पृष्ठम् { background: rgba(255, 255, 255, 0.02); border-top: 1px solid var(--सीमा-रङ्गः); border-bottom: 1px solid var(--सीमा-रङ्गः); }
 
 .खण्ड-शीर्षम् {
   display: flex;
@@ -208,132 +380,424 @@ body {
   align-items: flex-end;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 
-.खण्ड-शीर्षम् h2 { margin: 0 0 6px; font-size: 26px; }
-.खण्ड-शीर्षम् p { margin: 0; color: var(--पाठ-गौणः); font-size: 14px; }
+.खण्ड-शीर्षम् h2 { margin: 0 0 6px; font-size: 2rem; color: var(--accent-blue); }
+.खण्ड-शीर्षम् p { margin: 0; color: var(--पाठ-गौणः); font-size: 0.95rem; }
 
 .प्रगति-पट्टिका {
-  background: #DCFCE7;
-  color: var(--मुख्य-गाढः);
-  font-weight: 600;
-  font-size: 13px;
-  padding: 6px 12px;
-  border-radius: 999px;
+  background: rgba(0, 212, 255, 0.15);
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 12px;
 }
 
-.जाल-त्रयम् {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
+.जाल-त्रयम् { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
 .पाठ-कार्ड, .प्रयोग-कार्ड, .विशेषता-कार्ड {
-  background: var(--पट्टिका-रङ्गः);
+  background: var(--कार्ड-पृष्ठम्);
   border: 1px solid var(--सीमा-रङ्गः);
   border-radius: 10px;
-  padding: 18px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 
-.पाठ-कार्ड { cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
-.पाठ-कार्ड:hover { border-color: var(--मुख्य-रङ्गः); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); }
-.पाठ-कार्ड.पूर्णम् { border-color: var(--मुख्य-रङ्गः); background: #F0FDF4; }
-
-.कार्ड-शीर्षम् {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  color: var(--पाठ-गौणः);
+.पाठ-कार्ड:hover, .प्रयोग-कार्ड:hover, .विशेषता-कार्ड:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-blue);
+  background: rgba(0, 212, 255, 0.05);
 }
+
+.पाठ-कार्ड { cursor: pointer; }
+.पाठ-कार्ड.पूर्णम् { border-color: #00ffaa; background: rgba(0, 255, 170, 0.06); }
+.पाठ-कार्ड.पूर्णम् .कार्ड-शीर्षम् span:last-child { color: #00ffaa; font-weight: 600; }
+
+.कार्ड-शीर्षम् { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--पाठ-मन्दः); }
 
 .स्तर-पट्टिका {
-  background: #F1F5F9;
-  color: #334155;
-  padding: 2px 8px;
-  border-radius: 999px;
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--accent-blue);
+  padding: 2px 10px;
+  border-radius: 12px;
   font-weight: 600;
   text-transform: capitalize;
 }
 
-.पाठ-कार्ड h3, .प्रयोग-कार्ड h3, .विशेषता-कार्ड h3 {
-  margin: 0;
-  font-size: 16px;
-}
+.पाठ-कार्ड h3, .प्रयोग-कार्ड h3, .विशेषता-कार्ड h3 { margin: 0; font-size: 1.1rem; color: #ffffff; }
 
-.पाठ-कार्ड p, .प्रयोग-कार्ड p, .विशेषता-कार्ड p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--पाठ-गौणः);
-  flex: 1;
-}
+.पाठ-कार्ड p, .प्रयोग-कार्ड p, .विशेषता-कार्ड p { margin: 0; font-size: 0.9rem; color: var(--पाठ-गौणः); line-height: 1.6; flex: 1; }
 
 .छानन-समूहः { display: flex; gap: 8px; }
 
 .छानन-बटन् {
-  border: 1px solid var(--सीमा-रङ्गः);
-  background: var(--पट्टिका-रङ्गः);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  background: transparent;
   color: var(--पाठ-गौणः);
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.छानन-बटन्.सक्रिय-छाननम् {
-  background: var(--मुख्य-रङ्गः);
-  border-color: var(--मुख्य-रङ्गः);
-  color: #FFFFFF;
-}
+.छानन-बटन्:hover { color: #ffffff; border-color: var(--accent-blue); box-shadow: 0 0 10px rgba(0, 212, 255, 0.4); }
+.छानन-बटन्.सक्रिय-छाननम् { background: var(--accent-blue); border-color: var(--accent-blue); color: var(--bg-dark); }
 
-.प्रयोग-क्रियाः {
-  display: flex;
-  gap: 10px;
-  margin-top: 8px;
-  font-size: 13px;
-}
+.प्रयोग-क्रियाः { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 0.85rem; }
+.प्रयोग-क्रियाः a { color: var(--accent-blue); font-weight: 600; text-decoration: none; transition: color 0.2s; }
+.प्रयोग-क्रियाः a:hover { color: #ffffff; text-decoration: underline; }
 
-.प्रयोग-क्रियाः a {
-  color: var(--मुख्य-रङ्गः);
+/* --- Topic tags on module / lab cards --- */
+.विषय-समूहः { display: flex; flex-wrap: wrap; gap: 6px; }
+.विषय-समूहः:empty { display: none; }
+.विषय-समूहः span {
+  font-size: 0.72rem;
   font-weight: 600;
-  text-decoration: none;
+  color: var(--पाठ-गौणः);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--सीमा-रङ्गः);
+  padding: 2px 8px;
+  border-radius: 10px;
 }
 
-.प्रयोग-क्रियाः a:hover { text-decoration: underline; }
+/* --- Centered section heading --- */
+.केन्द्रित-शीर्षम् { justify-content: center; text-align: center; }
+.केन्द्रित-शीर्षम् p { max-width: 640px; margin: 0 auto; }
 
-.पाद-पट्टिका {
-  padding: 32px 0 20px;
-  border-top: 1px solid var(--सीमा-रङ्गः);
-  background: #0F172A;
-  color: #CBD5E1;
-  font-size: 13px;
-}
-
-.पाद-सामग्री {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+/* --- How It Works steps --- */
+.चरण-जालम् {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #1E293B;
+  counter-reset: none;
 }
 
-.पाद-खण्डः h4 { margin: 0 0 8px; color: #FFFFFF; font-size: 15px; }
-.पाद-खण्डः p { margin: 0; color: #94A3B8; max-width: 320px; }
+.चरण-कार्ड {
+  position: relative;
+  background: var(--कार्ड-पृष्ठम्);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  border-radius: 15px;
+  padding: 28px 22px 24px;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
 
-.पाद-कडयः { display: flex; flex-wrap: wrap; gap: 14px; }
-.पाद-कडयः a { color: #CBD5E1; text-decoration: none; font-weight: 500; }
-.पाद-कडयः a:hover { color: #4ADE80; }
+.चरण-कार्ड:hover { transform: translateY(-8px); border-color: var(--accent-blue); background: rgba(0, 212, 255, 0.05); }
 
-.पाद-अधः { padding-top: 14px; color: #64748B; font-size: 12px; }
+.चरण-अङ्कः {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-blue);
+  color: var(--accent-blue);
+  font-weight: 700;
+  margin-bottom: 14px;
+  box-shadow: 0 0 14px rgba(0, 212, 255, 0.35);
+}
+
+.चरण-कार्ड h3 { margin: 0 0 8px; font-size: 1.1rem; color: #ffffff; }
+.चरण-कार्ड p { margin: 0; font-size: 0.9rem; color: var(--पाठ-गौणः); }
+
+/* --- Feature icon --- */
+.विशेषता-चिह्नम् {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--accent-blue);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* --- Who-is-it-for (Success Stories style) --- */
+.success-stories { padding: 60px 5%; text-align: center; background: rgba(255, 255, 255, 0.02); border-top: 1px solid var(--सीमा-रङ्गः); }
+.success-stories h2 { font-size: 2rem; color: var(--accent-blue); margin: 0 0 40px; }
+.testimonials-container { display: flex; justify-content: center; gap: 30px; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; }
+
+.testimonial-card {
+  background: var(--कार्ड-पृष्ठम्);
+  padding: 30px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 250px;
+  border: 1px solid var(--सीमा-रङ्गः);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover { transform: translateY(-5px); }
+.testimonial-card h4 { color: var(--accent-blue); margin: 0 0 12px; font-size: 1.15rem; }
+.testimonial-card p { font-style: italic; color: var(--पाठ-गौणः); margin: 0; line-height: 1.6; }
+
+/* --- FAQ --- */
+.प्रश्न-आवरणम् { max-width: 860px; }
+
+.प्रश्न-कार्ड {
+  background: var(--कार्ड-पृष्ठम्);
+  border: 1px solid var(--सीमा-रङ्गः);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  transition: border-color 0.3s ease;
+}
+
+.प्रश्न-कार्ड[open], .प्रश्न-कार्ड:hover { border-color: var(--accent-blue); }
+
+.प्रश्न-कार्ड summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 48px 16px 20px;
+  font-weight: 600;
+  color: #ffffff;
+  position: relative;
+}
+
+.प्रश्न-कार्ड summary::-webkit-details-marker { display: none; }
+
+.प्रश्न-कार्ड summary::after {
+  content: '+';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent-blue);
+  font-size: 1.4rem;
+  transition: transform 0.3s ease;
+}
+
+.प्रश्न-कार्ड[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.प्रश्न-कार्ड p { margin: 0; padding: 0 20px 18px; color: var(--पाठ-गौणः); font-size: 0.93rem; }
+.प्रश्न-कार्ड a { color: var(--accent-blue); }
+
+/* --- Final call to action --- */
+.आह्वान-विभागः { text-align: center; }
+.आह्वान-विभागः h2 { margin: 0 0 10px; font-size: 1.8rem; color: #ffffff; }
+.आह्वान-विभागः p { margin: 0 auto 26px; max-width: 620px; color: var(--पाठ-गौणः); }
+
+/* --- Footer Section --- */
+.site-footer {
+  background: #030610;
+  padding: 40px 5% 20px;
+  border-top: 1px solid var(--सीमा-रङ्गः);
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  gap: 20px;
+}
+
+.footer-section { min-width: 200px; margin-bottom: 20px; }
+.footer-section h4 { color: var(--accent-blue); font-size: 1.2rem; margin-bottom: 15px; }
+.footer-section p, .footer-section a { color: var(--पाठ-गौणः); text-decoration: none; line-height: 1.6; display: block; }
+.footer-section a:hover { color: #ffffff; text-decoration: underline; }
+
+.social-links { margin-top: 15px; display: flex; gap: 15px; justify-content: center; }
+.social-links a { display: inline-flex; align-items: center; transition: transform 0.3s; }
+.social-links a:hover { transform: scale(1.2); text-decoration: none; }
+.social-links .social-yt { color: #ff0000; }
+.social-links .social-li { color: #0077b5; }
+.social-links .social-gh { color: #ffffff; }
+
+.footer-bottom { border-top: 1px solid var(--सीमा-रङ्गः); padding-top: 20px; color: #888; font-size: 0.9rem; }
+
+/* --- Arattai Floating Button --- */
+.arattai-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #ffffff;
+  border-radius: 50px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.arattai-float:hover { transform: scale(1.1); box-shadow: 2px 2px 15px rgba(0, 212, 255, 0.6); }
+.arattai-icon { width: 100%; height: 100%; object-fit: cover; }
+
+@keyframes slideUpFade {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Hamburger button (hidden on desktop) --- */
+#मार्ग-कुञ्जिका {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px 8px;
+  background: transparent;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#मार्ग-कुञ्जिका span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--accent-blue);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#मार्ग-कुञ्जिका.मार्ग-उद्घाटितम् span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+#मार्ग-कुञ्जिका.मार्ग-उद्घाटितम् span:nth-child(2) { opacity: 0; }
+#मार्ग-कुञ्जिका.मार्ग-उद्घाटितम् span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  #मार्गसञ्चारकडी { gap: 18px; }
+  #मार्गसञ्चारकडी a { font-size: 0.92rem; }
+  .जाल-त्रयम् { grid-template-columns: repeat(2, 1fr); }
+  .चरण-जालम् { grid-template-columns: repeat(2, 1fr); }
+}
 
 @media (max-width: 900px) {
-  .परिचय-जालम् { grid-template-columns: 1fr; }
+  .परिचय-जालम् { grid-template-columns: 1fr; gap: 28px; }
+  .परिचय-पाठः h1 { font-size: 1.9rem; }
+  .चित्र-प्रकाशः { padding: 32px; }
+}
+
+/* Tablets / large phones: switch to hamburger menu */
+@media (max-width: 900px) {
+  #शीर्षपट्टिका { padding: 5px 12px 5px 5px; }
+  #चिह्नम्:hover { transform: none; }
+  #मार्ग-कुञ्जिका { display: flex; }
+
+  #मार्गसञ्चारकडी {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(6, 11, 26, 0.98);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    z-index: 1001;
+  }
+
+  #मार्गसञ्चारकडी.मार्ग-उद्घाटितम् { max-height: 420px; }
+
+  #मार्गसञ्चारकडी li { border-top: 1px solid var(--सीमा-रङ्गः); }
+
+  #मार्गसञ्चारकडी a {
+    display: block;
+    padding: 14px 24px;
+    font-size: 1rem;
+  }
+
+  #मार्गसञ्चारकडी a:hover { transform: none; background: rgba(0, 212, 255, 0.08); }
+
   .जाल-त्रयम् { grid-template-columns: 1fr; }
-  .परिचय-पाठः h1 { font-size: 28px; }
+  .सम्पर्क-पङ्क्तिः { flex-direction: column; gap: 24px; }
+  .सम्पर्क-स्तम्भः { padding: 30px 22px; }
+  .सम्पर्क-स्तम्भः:hover { transform: translateY(-4px); }
+  .खण्ड-शीर्षम् { flex-direction: column; align-items: flex-start; }
+  .खण्ड-शीर्षम् h2 { font-size: 1.6rem; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  :root { --ticker-height: 36px; }
+
+  .workshop-ticker-wrap { padding: 0 10px; gap: 10px; }
+  .ticker-badge { font-size: 0.65rem; padding: 2px 8px; }
+  .ticker-text { font-size: 0.82rem; animation-duration: 18s; }
+  .ticker-action-btn { display: none; }
+
+  .संस्थाचित्र-पात्रम् { padding-top: calc(var(--nav-height) + var(--ticker-height) + 20px); padding-bottom: 30px; }
+  .चित्र-प्रकाशः { width: 94%; padding: 22px 18px; border-radius: 12px; }
+  .परिचय-पट्टिका { font-size: 0.68rem; }
+  .परिचय-पाठः h1 { font-size: 1.5rem; }
+  .परिचय-पाठः p { font-size: 0.93rem; }
+
+  .क्रिया-समूहः { flex-direction: column; gap: 12px; }
+  .क्रिया-समूहः .दीप्ति-कुञ्जिका { text-align: center; width: 100%; }
+  .दीप्ति-कुञ्जिका { padding: 11px 20px; font-size: 0.85rem; }
+
+  .संख्या-पट्टी { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; text-align: center; }
+  .संख्या-पट्टी strong { font-size: 1.25rem; }
+  .संख्या-पट्टी span { font-size: 0.7rem; line-height: 1.3; display: block; }
+
+  .कोड-शीर्षम् { font-size: 11px; padding: 8px 12px; }
+  .कोड-दृश्यम् { font-size: 11.5px; padding: 12px; }
+
+  .शीघ्रसम्पर्क-विभागः { padding: 40px 4%; }
+  .प्रदर्शन-विभागः { padding: 0 0 36px; }
+  .प्रदर्शन-शीर्षम् { padding: 8px 12px; font-size: 0.78rem; gap: 8px; }
+  .प्रदर्शन-बिन्दवः { display: none; }
+  .सम्पर्क-स्तम्भः h3 { font-size: 1.2rem; margin-bottom: 14px; }
+
+  .खण्डः { padding: 40px 0; }
+  .आवरणम् { padding: 0 4%; }
+  .खण्ड-शीर्षम् h2 { font-size: 1.4rem; }
+  .छानन-समूहः { width: 100%; }
+  .छानन-बटन् { flex: 1; padding: 8px 6px; font-size: 0.72rem; }
+  .पाठ-कार्ड, .प्रयोग-कार्ड, .विशेषता-कार्ड { padding: 18px; }
+
+  .चरण-जालम् { grid-template-columns: 1fr; gap: 16px; }
+  .चरण-कार्ड { padding: 22px 18px; }
+  .success-stories { padding: 40px 4%; }
+  .success-stories h2 { font-size: 1.4rem; margin-bottom: 24px; }
+  .testimonials-container { gap: 16px; }
+  .testimonial-card { min-width: 0; flex-basis: 100%; padding: 22px; }
+  .प्रश्न-कार्ड summary { padding: 14px 44px 14px 16px; font-size: 0.93rem; }
+  .प्रश्न-कार्ड p { padding: 0 16px 16px; font-size: 0.88rem; }
+  .आह्वान-विभागः h2 { font-size: 1.35rem; }
+  .आह्वान-विभागः .दीप्ति-कुञ्जिका { width: 100%; text-align: center; }
+
+  .footer-content { flex-direction: column; align-items: center; gap: 0; margin-bottom: 16px; }
+  .footer-section { min-width: 0; width: 100%; }
+  .footer-section h4 { margin-bottom: 8px; font-size: 1.05rem; }
+
+  .arattai-float { width: 50px; height: 50px; bottom: 18px; right: 18px; }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .ticker-badge { display: none; }
+  .परिचय-पाठः h1 { font-size: 1.3rem; }
+  .कोड-दृश्यम् { font-size: 10.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-text { animation: none; padding-left: 0; }
+  .चित्र-प्रकाशः { animation: none; opacity: 1; }
 }
