@@ -256,7 +256,14 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           <div class="सम्पादक-विभाजनम्">
             <div class="सम्पादक-पट्टिका">
               <label for="c-code-editor">Embedded C Code (main.c)</label>
-              <textarea id="c-code-editor" class="सम्पादक-क्षेत्रम्" spellcheck="false" placeholder="#include &lt;avr/io.h&gt;&#10;&#10;int main(void) {&#10;  DDRB |= (1 &lt;&lt; PB5);&#10;  while (1) {&#10;    PORTB ^= (1 &lt;&lt; PB5);&#10;  }&#10;}"></textarea>
+              <textarea id="c-code-editor" class="सम्पादक-क्षेत्रम्" spellcheck="false">#include &lt;avr/io.h&gt;
+
+int main(void) {
+  DDRB |= (1 &lt;&lt; PB5);
+  while (1) {
+    PORTB ^= (1 &lt;&lt; PB5);
+  }
+}</textarea>
             </div>
             <div class="सम्पादक-पट्टिका">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -3944,7 +3951,7 @@ void protocol_handler(void) {
     if (!एपीआई) throw new Error('Compiler API URL not configured');
     const प्रतिक्रिया = await fetch(`${एपीआई}/compile`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ code: संहिता, target: लक्ष्यम् })
     });
     return await प्रतिक्रिया.json();

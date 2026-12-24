@@ -17,10 +17,10 @@ const अनुमत_लक्ष्याणि = ['atmega328p', 'atmega2560',
 const संकलन_समयावधि = 15000;
 
 function अनुमत_मूलम्(मूलम्) {
-  if (!मूलम्) return '';
+  if (!मूलम्) return '*';
   const सूचिः = (process.env.ALLOWED_ORIGINS || 'https://embedded.pivotvlsi.in,http://localhost:8080,http://127.0.0.1:8080,http://localhost:8081')
     .split(',').map((स) => स.trim()).filter(Boolean);
-  return सूचिः.includes(मूलम्) ? मूलम् : '';
+  return सूचिः.includes(मूलम्) ? मूलम् : '*';
 }
 
 function शरीर_पठनम्(अनुरोधः) {
