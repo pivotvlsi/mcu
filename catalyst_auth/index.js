@@ -181,6 +181,18 @@ function कैटलिस्ट_सारणी_प्राप्तिः(�
         updated_at: गुण_मानम्(व, 'updated_at')
       }));
     },
+    async सर्व_परियोजना_सूचिः() {
+      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
+      const फलम् = await परियोजना_सारणी.query({
+        select: ['id', 'name', 'email', 'updated_at']
+      });
+      return (फलम्?.items || []).map((व) => ({
+        id: गुण_मानम्(व, 'id'),
+        name: गुण_मानम्(व, 'name'),
+        author: गुण_मानम्(व, 'email'),
+        updated_at: गुण_मानम्(व, 'updated_at')
+      }));
+    },
     async परियोजना_संग्रहः(ईमेल, आईडी, दत्तः) {
       const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
       const अभी = new Date().toISOString();
@@ -368,6 +380,12 @@ async function अनुरोध_प्रबन्धनम्(अनुरो
         plan_started_at: अभी,
         plan_expires_at: समाप्ति
       }, मूलम्);
+    }
+
+    // Public listing of all projects (no auth required)
+    if (अनुरोधः.method === 'GET' && मार्गः === '/projects/all') {
+      const सूचिः = await भण्डारः.सर्व_परियोजना_सूचिः();
+      return उत्तर_प्रेषणम्(प्रतिक्रिया, 200, { ok: true, projects: सूचिः }, मूलम्);
     }
 
     // Cloud save/load .ped projects via Catalyst Stratus (GUI-ADR-030)

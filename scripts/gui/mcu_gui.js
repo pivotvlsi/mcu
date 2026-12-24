@@ -517,6 +517,19 @@ int main(void) {
             </div>
           </div>
         </div>
+        <div class="गुण-संवाद-आवरणम्" id="cloud-import-dialog" role="dialog" aria-modal="true" aria-label="Open from Cloud" hidden>
+          <div class="गुण-संवाद-कोष्ठम्" style="min-width: 380px; max-width: 500px;">
+            <div class="गुण-संवाद-शीर्षम्">Open from Cloud</div>
+            <div class="गुण-संवाद-शरीरम्" style="flex-direction: column; align-items: stretch; gap: 8px;">
+              <div id="cloud-import-list" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;">
+                <div style="color: #aaa; text-align: center; padding: 24px;">Loading projects…</div>
+              </div>
+            </div>
+            <div class="गुण-संवाद-क्रियाः">
+              <button class="छोटा-बटन्" id="cloud-import-cancel-btn">Cancel</button>
+            </div>
+          </div>
+        </div>
         <div class="गुण-संवाद-आवरणम्" id="protocol-editor-dialog" role="dialog" aria-modal="true" aria-label="Protocol Editor" hidden>
           <div class="गुण-संवाद-कोष्ठम्" style="min-width: 500px; max-width: 700px;">
             <div class="गुण-संवाद-शीर्षम्">Custom Protocol Editor (SPI/I2C)</div>
@@ -2660,47 +2673,78 @@ void protocol_handler(void) {
       }
     }
 
-    // Import (.ped) button & file input (GUI-ADR-023)
+    // Import (.ped) button — cloud-first, local fallback (GUI-ADR-023 + GUI-ADR-030)
     const आयात_बटन् = this.querySelector('#import-ped-btn');
     const आयात_निवेश = this.querySelector('#ped-file-input');
-    if (आयात_बटन् && आयात_निवेश) {
-      आयात_बटन्.addEventListener('click', async () => {
-        if (typeof window.showOpenFilePicker === 'function') {
-          try {
-            const [हस्तकः] = await window.showOpenFilePicker({
-              types: [{ description: 'PivotVLSI Electronic Design (.ped)', accept: { 'application/json': ['.ped'] } }],
-              multiple: false
-            });
-            const सञ्चिका = await हस्तकः.getFile();
-            const पाठः = await सञ्चिका.text();
-            const दत्तः = JSON.parse(पाठः);
-            this._सञ्चिका_हस्तकः = हस्तकः;
-            this._अन्तिम_सञ्चिका_नाम = (सञ्चिका.name || 'circuit').replace(/\.ped$/i, '');
-            if (नाम_ped) नाम_ped.value = this._अन्तिम_सञ्चिका_नाम;
-            this._ped_आयातम्(दत्तः);
-            return;
-          } catch (त्रुटिः) {
-            if (त्रुटिः && त्रुटिः.name === 'AbortError') return;
-          }
+    const मेघ_आयात_संवाद = this.querySelector('#cloud-import-dialog');
+    const मेघ_आयात_सूची = this.querySelector('#cloud-import-list');
+    const _मेघ_परियोजना_खोलनम् = async (आईडी) => {
+      const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
+      const एपीआई = window.पीवोट_प्रमाणीकरणम्?.पूर्वनिर्धारित_एपीआई || '';
+      if (!सत्र?.token || !एपीआई) return;
+      मेघ_आयात_संवाद.hidden = true;
+      _सूचना_प्रदर्शनम्('Loading project…');
+      try {
+        const प्रतिक्रिया = await fetch(`${एपीआई}/projects/${आईडी}`, {
+          headers: { 'Authorization': `Bearer ${सत्र.token}` }
+        });
+        const फलम् = await प्रतिक्रिया.json();
+        if (फलम_.ok && फलम_.data) {
+          this._मेघ_परियोजना_आईडी = आईडी;
+          this._अन्तिम_सञ्चिका_नाम = फलम_.data.name || 'circuit';
+          if (नाम_ped) नाम_ped.value = this._अन्तिम_सञ्चिका_नाम;
+          this._ped_आयातम्(फलम_.data);
+          _सूचना_प्रदर्शनम्(`Opened: ${this._अन्तिम_सञ्चिका_नाम}.ped`);
+        } else {
+          _सूचना_प्रदर्शनम्(`Failed to load project: ${फलम_.error || 'unknown'}`, true);
         }
-        आयात_निवेश.click();
+      } catch (_) {
+        _सूचना_प्रदर्शनम्('Failed to load project — check connection', true);
+      }
+    };
+    if (आयात_बटन्) {
+      आयात_बटन्.addEventListener('click', async () => {
+        const एपीआई = window.पीवोट_प्रमाणीकरणम्?.पूर्वनिर्धारित_एपीआई || '';
+        मेघ_आयात_संवाद.hidden = false;
+        if (!एपीआई) {
+          मेघ_आयात_सूची.innerHTML = '<div style="color:#aaa;text-align:center;padding:24px;">Cloud storage not configured</div>';
+          return;
+        }
+        मेघ_आयात_सूची.innerHTML = '<div style="color:#aaa;text-align:center;padding:24px;">Loading projects…</div>';
+        try {
+          const प्रतिक्रिया = await fetch(`${एपीआई}/projects/all`);
+          const फलम् = await प्रतिक्रिया.json();
+          if (फलम_.ok && Array.isArray(फलम_.projects) && फलम_.projects.length > 0) {
+            मेघ_आयात_सूची.innerHTML = '';
+            for (const प of फलम_.projects) {
+              const पंक्तिः = document.createElement('button');
+              पंक्तिः.className = 'छोटा-बटन्';
+              पंक्तिः.style.cssText = 'text-align:left;padding:8px 12px;display:flex;flex-direction:column;gap:2px;width:100%;';
+              const नाम_लेबल = document.createElement('span');
+              नाम_लेबल.style.cssText = 'font-weight:600;color:var(--accent-primary,#00bcd4);';
+              नाम_लेबल.textContent = `${प.name || प.id}.ped`;
+              पंक्तिः.appendChild(नाम_लेबल);
+              const मेटा_लेबल = document.createElement('span');
+              मेटा_लेबल.style.cssText = 'font-size:11px;color:#888;';
+              const भागाः = [];
+              if (प.author) भागाः.push(`by ${प.author}`);
+              if (प.updated_at || प.created_at) भागाः.push(new Date(प.updated_at || प.created_at).toLocaleString());
+              मेटा_लेबल.textContent = भागाः.join(' · ');
+              if (भागाः.length) पंक्तिः.appendChild(मेटा_लेबल);
+              पंक्तिः.addEventListener('click', () => _मेघ_परियोजना_खोलनम_(प.id));
+              मेघ_आयात_सूची.appendChild(पंक्तिः);
+            }
+          } else {
+            मेघ_आयात_सूची.innerHTML = '<div style="color:#aaa;text-align:center;padding:24px;">No saved projects yet</div>';
+          }
+        } catch (_) {
+          मेघ_आयात_सूची.innerHTML = '<div style="color:#f44;text-align:center;padding:24px;">Failed to load projects</div>';
+        }
       });
-      आयात_निवेश.addEventListener('change', (घटना) => {
-        const सञ्चिका = घटना.target.files[0];
-        if (!सञ्चिका || !सञ्चिका.name.toLowerCase().endsWith('.ped')) return;
-        const पाठकः = new FileReader();
-        पाठकः.onload = () => {
-          try {
-            const दत्तः = JSON.parse(पाठकः.result);
-            this._सञ्चिका_हस्तकः = null;
-            this._अन्तिम_सञ्चिका_नाम = (सञ्चिका.name || 'circuit').replace(/\.ped$/i, '');
-            if (नाम_ped) नाम_ped.value = this._अन्तिम_सञ्चिका_नाम;
-            this._ped_आयातम्(दत्तः);
-          } catch (_) { /* ignore malformed .ped */ }
-        };
-        पाठकः.readAsText(सञ्चिका);
-        आयात_निवेश.value = '';
-      });
+      if (मेघ_आयात_संवाद) {
+        this.querySelector('#cloud-import-cancel-btn').addEventListener('click', () => { मेघ_आयात_संवाद.hidden = true; });
+        मेघ_आयात_संवाद.addEventListener('click', (घटना) => { if (घटना.target === मेघ_आयात_संवाद) मेघ_आयात_संवाद.hidden = true; });
+      }
     }
   }
 
