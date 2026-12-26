@@ -2781,7 +2781,7 @@ void protocol_handler(void) {
         if (प.updated_at || प.created_at) भागाः.push(new Date(प.updated_at || प.created_at).toLocaleString());
         मेटा_लेबल.textContent = भागाः.join(' · ');
         if (भागाः.length) पंक्तिः.appendChild(मेटा_लेबल);
-        पंक्तिः.addEventListener('click', () => _मेघ_परियोजना_खोलनम_(प.id, प्रमाणित));
+        पंक्तिः.addEventListener('click', () => _मेघ_परियोजना_खोलनम्(प.id, प्रमाणित));
         return पंक्तिः;
       };
 
