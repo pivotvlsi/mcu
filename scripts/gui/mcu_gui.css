@@ -511,3 +511,125 @@ html, body {
   cursor: pointer;
 }
 #शीर्षपट्टिका .निर्गमन-बटन्:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* --- Editable MCU Clock input in Simulator CPU strip --- */
+#debug-tab-panel .घड़ी-समूहः {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#debug-tab-panel .घड़ी-निवेशः {
+  width: 54px;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dbg-accent);
+  background: #F8FAFC;
+  text-align: right;
+}
+#debug-tab-panel .घड़ी-निवेशः:focus {
+  outline: none;
+  border-color: var(--dbg-accent);
+  background: #FFFFFF;
+}
+
+/* --- Wave (.pawfs) Tab Panel --- */
+.तरङ्ग-पटलम् {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  background: #F3F5F8;
+  min-height: calc(100vh - 140px);
+}
+.तरङ्ग-पटलम्[hidden] { display: none; }
+
+.तरङ्ग-शीर्षपट्टी {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1px solid #DDE2EA;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.तरङ्ग-शीर्ष-वामः { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.तरङ्ग-शीर्षकम् { font-size: 15px; font-weight: 700; color: #1F2937; }
+.तरङ्ग-सूचकः {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1565C0;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+}
+.तरङ्ग-क्रियाः { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.तरङ्ग-क्रियाः .छोटा-बटन् {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #DDE2EA;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #1F2937;
+  cursor: pointer;
+}
+.तरङ्ग-क्रियाः .छोटा-बटन्:hover { background: #EFF6FF; border-color: #93C5FD; color: #1565C0; }
+.तरङ्ग-क्रियाः .तरङ्ग-मुख्य-बटन् { background: #1565C0; color: #FFFFFF; border-color: #1565C0; }
+.तरङ्ग-क्रियाः .तरङ्ग-मुख्य-बटन्:hover { background: #0D47A1; color: #FFFFFF; }
+
+.तरङ्ग-संकेत-पट्टी {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #FFFFFF;
+  border: 1px solid #DDE2EA;
+  border-radius: 8px;
+}
+.तरङ्ग-चिप् {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #64748B;
+  cursor: pointer;
+  user-select: none;
+}
+.तरङ्ग-चिप्.सक्रिय { background: #E0F2FE; border-color: #38BDF8; color: #0369A1; }
+.तरङ्ग-चिप् input { margin: 0; }
+
+.तरङ्ग-आवरणम् {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid #1E293B;
+  border-radius: 8px;
+  background: #0B1220;
+  min-height: 360px;
+}
+#wave-canvas { display: block; cursor: crosshair; }
+
+.तरङ्ग-पादपट्टी {
+  padding: 6px 12px;
+  background: #0F172A;
+  color: #CBD5E1;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}

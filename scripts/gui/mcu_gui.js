@@ -34,6 +34,7 @@ class अनुप्रयोगकवचम् extends HTMLElement {
           <button class="पटल-बटन् सक्रिय-पटलम्" role="tab" aria-selected="true" data-tab="circuit">Circuit</button>
           <button class="पटल-बटन्" role="tab" aria-selected="false" data-tab="firmware">Firmware</button>
           <button class="पटल-बटन्" role="tab" aria-selected="false" data-tab="debug">Simulator</button>
+          <button class="पटल-बटन्" role="tab" aria-selected="false" data-tab="wave">Wave (.pawfs)</button>
         </div>
 
         <main class="मुख्य-क्षेत्रम्" id="circuit-tab-panel">
@@ -327,7 +328,7 @@ int main(void) {
             </div>
           </div>
           <div class="दोष-मापक-पट्टी" aria-label="CPU status">
-            <div class="दोष-मापकः"><span>MCU</span><strong>ATmega328P @ 16 MHz</strong></div>
+            <div class="दोष-मापकः"><span>MCU Clock</span><strong class="घड़ी-समूहः">ATmega328P @ <input type="number" id="sim-clock-mhz" class="घड़ी-निवेशः" value="16" min="0.1" max="32" step="0.5" title="Edit MCU Clock Frequency (MHz)" aria-label="MCU Clock Frequency in MHz" /> MHz</strong></div>
             <div class="दोष-मापकः"><span>PC</span><strong id="dbg-pc">0x0000</strong></div>
             <div class="दोष-मापकः"><span>SP</span><strong id="dbg-sp">0x08FF</strong></div>
             <div class="दोष-मापकः"><span>SREG</span><strong id="dbg-sreg">--------</strong></div>
@@ -388,6 +389,32 @@ int main(void) {
           </div>
         </section>
 
+        <section class="तरङ्ग-पटलम्" id="wave-tab-panel" hidden>
+          <div class="तरङ्ग-शीर्षपट्टी">
+            <div class="तरङ्ग-शीर्ष-वामः">
+              <span class="तरङ्ग-शीर्षकम्">Waveform Viewer (.pawfs)</span>
+              <span class="तरङ्ग-सूचकः" id="wave-sample-count">0 transitions</span>
+              <span class="तरङ्ग-सूचकः" id="wave-clock-label">16 MHz</span>
+            </div>
+            <div class="तरङ्ग-क्रियाः">
+              <button class="छोटा-बटन्" id="wave-zoom-in" type="button" title="Zoom In Waveform">+</button>
+              <button class="छोटा-बटन्" id="wave-zoom-out" type="button" title="Zoom Out Waveform">−</button>
+              <button class="छोटा-बटन्" id="wave-zoom-fit" type="button" title="Fit Entire Trace">Fit</button>
+              <button class="छोटा-बटन्" id="wave-clear-btn" type="button" title="Clear Recorded Trace">Clear</button>
+              <button class="छोटा-बटन्" id="wave-import-btn" type="button" title="Import .pawfs Waveform File">Import .pawfs</button>
+              <input type="file" id="wave-file-input" accept=".pawfs,.json" hidden />
+              <button class="छोटा-बटन् तरङ्ग-मुख्य-बटन्" id="wave-export-btn" type="button" title="Export .pawfs Waveform File">Export .pawfs</button>
+            </div>
+          </div>
+          <div class="तरङ्ग-संकेत-पट्टी" id="wave-signal-bar" aria-label="Waveform signal visibility"></div>
+          <div class="तरङ्ग-आवरणम्" id="wave-canvas-wrap">
+            <canvas id="wave-canvas" height="440"></canvas>
+          </div>
+          <div class="तरङ्ग-पादपट्टी">
+            <span id="wave-cursor-info">Hover over the waveform to inspect cycle, time, and pin values. Run or Step the simulator to record live transitions.</span>
+          </div>
+        </section>
+
         <div class="क्रमदर्शक-क्षेत्रम्" id="serial-area" style="display:none">
           <div class="क्रमदर्शक-शीर्षम्">
             <span>Serial Monitor</span>
@@ -423,7 +450,7 @@ int main(void) {
           <span class="स्थिति-विभाजकः">│</span>
           <span class="स्थिति-खण्डः" id="sim-time">0.000 000 s</span>
           <span class="स्थिति-विभाजकः">│</span>
-          <span class="स्थिति-खण्डः">16 MHz</span>
+          <span class="स्थिति-खण्डः" id="status-clock">16 MHz</span>
           <span class="स्थिति-विभाजकः">│</span>
           <span class="स्थिति-खण्डः" id="connection-status">Disconnected</span>
           <span class="स्थिति-विभाजकः">│</span>
@@ -1529,7 +1556,8 @@ void protocol_handler(void) {
     const पटल_मानचित्रम् = {
       circuit: this.querySelector('#circuit-tab-panel'),
       firmware: this.querySelector('#firmware-tab-panel'),
-      debug: this.querySelector('#debug-tab-panel')
+      debug: this.querySelector('#debug-tab-panel'),
+      wave: this.querySelector('#wave-tab-panel')
     };
     पटल_बटनानि.forEach((बटन्) => {
       बटन्.addEventListener('click', () => {
@@ -1566,6 +1594,8 @@ void protocol_handler(void) {
           if (उपकरणपट्टी) { उपकरणपट्टी.hidden = false; उपकरणपट्टी.style.display = ''; }
           const जाँच_बटन् = this.querySelector('#check-save-btn');
           if (जाँच_बटन्) जाँच_बटन्.hidden = false;
+        } else if (लक्ष्य === 'wave') {
+          this._तरङ्ग_चित्रणम्();
         }
         window.scrollTo(0, 0);
       });
@@ -2718,26 +2748,27 @@ void protocol_handler(void) {
     const आयात_निवेश = this.querySelector('#ped-file-input');
     const मेघ_आयात_संवाद = this.querySelector('#cloud-import-dialog');
     const मेघ_आयात_सूची = this.querySelector('#cloud-import-list');
-    const _मेघ_परियोजना_खोलनम् = async (आईडी) => {
+    const _मेघ_परियोजना_खोलनम् = async (आईडी, निजी = false) => {
       const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
       const एपीआई = window.पीवोट_प्रमाणीकरणम्?.एपीआई_आधारः?.() || '';
       if (!एपीआई) return;
-      if (!सत्र?.token) {
-        _सूचना_प्रदर्शनम्('Sign in to open cloud projects', true, 5000);
+      if (निजी && !सत्र?.token) {
+        _सूचना_प्रदर्शनम्('Sign in to open your projects', true, 5000);
         return;
       }
       मेघ_आयात_संवाद.hidden = true;
       _सूचना_प्रदर्शनम्('Loading project…');
       try {
-        const प्रतिक्रिया = await fetch(`${एपीआई}/projects/${आईडी}`, {
-          headers: { 'Authorization': `Bearer ${सत्र.token}` }
-        });
+        const यूआरएल = निजी ? `${एपीआई}/projects/${आईडी}` : `${एपीआई}/projects/public/${आईडी}`;
+        const विकल्पाः = निजी ? { headers: { 'Authorization': `Bearer ${सत्र.token}` } } : {};
+        const प्रतिक्रिया = await fetch(यूआरएल, विकल्पाः);
         const फलम् = await प्रतिक्रिया.json();
-        if (फलम्.ok && फलम्.data) {
+        const दत्तः = फलम्.data || फलम्.project;
+        if (फलम्.ok && दत्तः) {
           this._मेघ_परियोजना_आईडी = आईडी;
-          this._अन्तिम_सञ्चिका_नाम = फलम्.data.name || 'circuit';
+          this._अन्तिम_सञ्चिका_नाम = दत्तः.name || दत्तः?.metadata?.name || 'circuit';
           if (नाम_ped) नाम_ped.value = this._अन्तिम_सञ्चिका_नाम;
-          this._ped_आयातम्(फलम्.data);
+          this._ped_आयातम्(दत्तः);
           _सूचना_प्रदर्शनम्(`Opened: ${this._अन्तिम_सञ्चिका_नाम}.ped`);
         } else {
           _सूचना_प्रदर्शनम्(`Failed to load project: ${फलम्.error || 'unknown'}`, true);
@@ -2780,7 +2811,7 @@ void protocol_handler(void) {
         if (प.updated_at || प.created_at) भागाः.push(new Date(प.updated_at || प.created_at).toLocaleString());
         मेटा_लेबल.textContent = भागाः.join(' · ');
         if (भागाः.length) पंक्तिः.appendChild(मेटा_लेबल);
-        पंक्तिः.addEventListener('click', () => _मेघ_परियोजना_खोलनम_(प.id));
+        पंक्तिः.addEventListener('click', () => _मेघ_परियोजना_खोलनम_(प.id, प्रमाणित));
         return पंक्तिः;
       };
 
@@ -4206,8 +4237,10 @@ void protocol_handler(void) {
     स्थापय('#dbg-sp', षोडश_रूपम्(स.sp, 4));
     स्थापय('#dbg-sreg', ['I', 'T', 'H', 'S', 'V', 'N', 'Z', 'C'].map((ध, इ) => ((स्रेग >> (7 - इ)) & 1) ? ध : '-').join(''));
     const चक्राः = Number(स.cycles) || 0;
+    this._अन्तिम_चक्राः = चक्राः;
+    const घड़ी_हर्ट्ज = Number(स.clockHz) || this._घड़ी_हर्ट्ज || 16e6;
     स्थापय('#dbg-cycles', चक्राः.toLocaleString('en-US'));
-    स्थापय('#dbg-time', `${(चक्राः / 16000).toFixed(3)} ms`);
+    स्थापय('#dbg-time', `${(चक्राः / (घड़ी_हर्ट्ज / 1000)).toFixed(3)} ms`);
   }
 
   _पिन_जाल_अद्यतनम्(पिनाः = {}) {
@@ -4452,6 +4485,7 @@ void protocol_handler(void) {
       } else if (स.type === 'GPIO_CHANGE') {
         this._पिन_अवस्था[स.boardId] = स.pins || {};
         this._परिपथ_अद्यतनम्();
+        this._तरङ्ग_अभिलेखनम्(स.cycles || 0, स.pins || {});
         const अभिलेखः = this.querySelector('#debug-log');
         if (अभिलेखः && स.pins && स.pins.D13) {
           const पङ्क्तयः = अभिलेखः.textContent.split('\n').slice(-20);
@@ -4678,6 +4712,242 @@ void protocol_handler(void) {
       गति.addEventListener('change', () => {
         if (this._कर्मकरः) this._कर्मकरः.postMessage({ type: 'SET_SPEED', speed: parseFloat(गति.value) || 1 });
       });
+    }
+
+    // Editable MCU clock (MHz)
+    this._घड़ी_हर्ट्ज = 16e6;
+    const घड़ी_निवेशः = this.querySelector('#sim-clock-mhz');
+    if (घड़ी_निवेशः) {
+      const घड़ी_अद्यतनम् = () => {
+        const मानम् = Math.min(32, Math.max(0.1, parseFloat(घड़ी_निवेशः.value) || 16));
+        this._घड़ी_हर्ट्ज = Math.round(मानम् * 1e6);
+        const पाठः = `${Number(मानम्.toFixed(2))} MHz`;
+        const स्थिति_घड़ी = this.querySelector('#status-clock');
+        if (स्थिति_घड़ी) स्थिति_घड़ी.textContent = पाठः;
+        const तरङ्ग_घड़ी = this.querySelector('#wave-clock-label');
+        if (तरङ्ग_घड़ी) तरङ्ग_घड़ी.textContent = पाठः;
+        const समय_तत्त्व = this.querySelector('#dbg-time');
+        if (समय_तत्त्व && typeof this._अन्तिम_चक्राः === 'number') {
+          समय_तत्त्व.textContent = `${(this._अन्तिम_चक्राः / (this._घड़ी_हर्ट्ज / 1000)).toFixed(3)} ms`;
+        }
+        if (this._कर्मकरः) this._कर्मकरः.postMessage({ type: 'SET_CLOCK', clockHz: this._घड़ी_हर्ट्ज });
+        this._तरङ्ग_चित्रणम्();
+      };
+      घड़ी_निवेशः.addEventListener('change', घड़ी_अद्यतनम्);
+      घड़ी_निवेशः.addEventListener('input', घड़ी_अद्यतनम्);
+    }
+
+    this._तरङ्ग_प्रारम्भः();
+  }
+
+  // --- .pawfs Waveform Viewer ---
+  _तरङ्ग_प्रारम्भः() {
+    this._तरङ्ग_अभिलेखः = [];
+    this._तरङ्ग_दृश्य_पिनाः = new Set(['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12', 'D13']);
+    this._तरङ्ग_ज़ूम = 1;
+    const संकेत_पट्टी = this.querySelector('#wave-signal-bar');
+    if (संकेत_पट्टी && !संकेत_पट्टी.children.length) {
+      संकेत_पट्टी.innerHTML = Array.from({ length: 14 }, (_, अ) => {
+        const पि = `D${अ}`;
+        return `<label class="तरङ्ग-चिप् सक्रिय"><input type="checkbox" data-sig="${पि}" checked />${पि}</label>`;
+      }).join('');
+      संकेत_पट्टी.addEventListener('change', (घटना) => {
+        const चेक = घटना.target.closest('input[data-sig]');
+        if (!चेक) return;
+        const पि = चेक.dataset.sig;
+        if (चेक.checked) this._तरङ्ग_दृश्य_पिनाः.add(पि);
+        else this._तरङ्ग_दृश्य_पिनाः.delete(पि);
+        चेक.parentElement.classList.toggle('सक्रिय', चेक.checked);
+        this._तरङ्ग_चित्रणम्();
+      });
+    }
+    const योजय = (परिचयः, कार्य) => { const त = this.querySelector(परिचयः); if (त) त.addEventListener('click', कार्य); };
+    योजय('#wave-zoom-in', () => { this._तरङ्ग_ज़ूम = Math.min(32, this._तरङ्ग_ज़ूम * 1.5); this._तरङ्ग_चित्रणम्(); });
+    योजय('#wave-zoom-out', () => { this._तरङ्ग_ज़ूम = Math.max(0.25, this._तरङ्ग_ज़ूम / 1.5); this._तरङ्ग_चित्रणम्(); });
+    योजय('#wave-zoom-fit', () => { this._तरङ्ग_ज़ूम = 1; this._तरङ्ग_चित्रणम्(); });
+    योजय('#wave-clear-btn', () => { this._तरङ्ग_अभिलेखः = []; this._तरङ्ग_चित्रणम्(); });
+    योजय('#wave-export-btn', () => this._pawfs_निर्यातः());
+    const फ़ाइल_निवेशः = this.querySelector('#wave-file-input');
+    योजय('#wave-import-btn', () => { if (फ़ाइल_निवेशः) फ़ाइल_निवेशः.click(); });
+    if (फ़ाइल_निवेशः) {
+      फ़ाइल_निवेशः.addEventListener('change', async () => {
+        const सञ्चिका = फ़ाइल_निवेशः.files?.[0];
+        if (!सञ्चिका) return;
+        const पाठः = await सञ्चिका.text();
+        this._pawfs_आयातः(पाठः);
+        फ़ाइल_निवेशः.value = '';
+      });
+    }
+    const कैनवास = this.querySelector('#wave-canvas');
+    if (कैनवास) {
+      कैनवास.addEventListener('mousemove', (घटना) => this._तरङ्ग_सूचक_अद्यतनम्(घटना));
+    }
+  }
+
+  _तरङ्ग_अभिलेखनम्(चक्राः, पिनाः) {
+    if (!this._तरङ्ग_अभिलेखः) this._तरङ्ग_अभिलेखः = [];
+    const मानचित्रम् = {};
+    for (let अ = 0; अ < 14; अ++) {
+      const पि = `D${अ}`;
+      मानचित्रम्[पि] = पिनाः[पि] === 'HIGH' ? 1 : 0;
+    }
+    const घड़ी = this._घड़ी_हर्ट्ज || 16e6;
+    this._तरङ्ग_अभिलेखः.push({ cycle: Number(चक्राः) || 0, time_us: Number(((चक्राः || 0) / (घड़ी / 1e6)).toFixed(3)), pins: मानचित्रम् });
+    if (this._तरङ्ग_अभिलेखः.length > 20000) this._तरङ्ग_अभिलेखः.splice(0, this._तरङ्ग_अभिलेखः.length - 20000);
+    const गणकः = this.querySelector('#wave-sample-count');
+    if (गणकः) गणकः.textContent = `${this._तरङ्ग_अभिलेखः.length} transitions`;
+    const तरङ्ग_पटल = this.querySelector('#wave-tab-panel');
+    if (तरङ्ग_पटल && !तरङ्ग_पटल.hidden) this._तरङ्ग_चित्रणम्();
+  }
+
+  _तरङ्ग_चित्रणम्() {
+    const कैनवास = this.querySelector('#wave-canvas');
+    const आवरणम् = this.querySelector('#wave-canvas-wrap');
+    if (!कैनवास || !आवरणम्) return;
+    const संकेतसूचिः = Array.from({ length: 14 }, (_, अ) => `D${अ}`).filter((पि) => this._तरङ्ग_दृश्य_पिनाः?.has(पि));
+    const पंक्ति_ऊँचाई = 30;
+    const शीर्ष_ऊँचाई = 28;
+    const गटर_चौड़ाई = 88;
+    const आधार_चौड़ाई = Math.max(760, (आवरणम्.clientWidth || 900) - 2);
+    const कुल_चौड़ाई = Math.round(आधार_चौड़ाई * (this._तरङ्ग_ज़ूम || 1));
+    const कुल_ऊँचाई = Math.max(180, शीर्ष_ऊँचाई + संकेतसूचिः.length * पंक्ति_ऊँचाई + 12);
+    कैनवास.width = कुल_चौड़ाई;
+    कैनवास.height = कुल_ऊँचाई;
+    const स = कैनवास.getContext('2d');
+    if (!स) return;
+
+    स.fillStyle = '#0B1220';
+    स.fillRect(0, 0, कुल_चौड़ाई, कुल_ऊँचाई);
+    स.fillStyle = '#111A2E';
+    स.fillRect(0, 0, गटर_चौड़ाई, कुल_ऊँचाई);
+    स.fillRect(0, 0, कुल_चौड़ाई, शीर्ष_ऊँचाई);
+
+    const अभिलेखः = this._तरङ्ग_अभिलेखः || [];
+    const घड़ी = this._घड़ी_हर्ट्ज || 16e6;
+    const गणकः = this.querySelector('#wave-sample-count');
+    if (गणकः) गणकः.textContent = `${अभिलेखः.length} transitions`;
+
+    const न्यूनतम_चक्र = अभिलेखः.length ? अभिलेखः[0].cycle : 0;
+    const अधिकतम_चक्र = अभिलेखः.length > 1 ? Math.max(अभिलेखः[अभिलेखः.length - 1].cycle, न्यूनतम_चक्र + 1) : न्यूनतम_चक्र + 1000;
+    const चित्र_चौड़ाई = कुल_चौड़ाई - गटर_चौड़ाई - 16;
+    const x_मान = (चक्र) => गटर_चौड़ाई + ((चक्र - न्यूनतम_चक्र) / (अधिकतम_चक्र - न्यूनतम_चक्र)) * चित्र_चौड़ाई;
+
+    स.strokeStyle = 'rgba(148,163,184,0.16)';
+    स.fillStyle = '#94A3B8';
+    स.font = '11px Consolas, monospace';
+    const विभाजनम् = 8;
+    for (let अ = 0; अ <= विभाजनम्; अ++) {
+      const x = Math.round(गटर_चौड़ाई + (अ / विभाजनम्) * चित्र_चौड़ाई) + 0.5;
+      स.beginPath(); स.moveTo(x, शीर्ष_ऊँचाई); स.lineTo(x, कुल_ऊँचाई); स.stroke();
+      const चक्र = न्यूनतम_चक्र + (अ / विभाजनम्) * (अधिकतम_चक्र - न्यूनतम_चक्र);
+      const समय_ms = चक्र / (घड़ी / 1000);
+      const लेबल = समय_ms >= 1 ? `${समय_ms.toFixed(2)}ms` : `${(समय_ms * 1000).toFixed(0)}µs`;
+      स.fillText(लेबल, x + 3, 18);
+    }
+
+    संकेतसूचिः.forEach((पि, क्रमः) => {
+      const y0 = शीर्ष_ऊँचाई + क्रमः * पंक्ति_ऊँचाई;
+      const yउच्च = y0 + 6;
+      const yनिम्न = y0 + पंक्ति_ऊँचाई - 6;
+      स.strokeStyle = 'rgba(148,163,184,0.12)';
+      स.beginPath(); स.moveTo(0, y0 + पंक्ति_ऊँचाई); स.lineTo(कुल_चौड़ाई, y0 + पंक्ति_ऊँचाई); स.stroke();
+
+      स.fillStyle = '#E2E8F0';
+      स.font = 'bold 12px Consolas, monospace';
+      स.fillText(पि, 12, y0 + 19);
+      const पोर्ट = क्रमः < 8 ? `PD${क्रमः}` : `PB${क्रमः - 8}`;
+      स.fillStyle = '#64748B';
+      स.font = '10.5px Consolas, monospace';
+      स.fillText(पोर्ट, 46, y0 + 19);
+
+      if (!अभिलेखः.length) return;
+      स.strokeStyle = पि === 'D13' ? '#22C55E' : '#00D4FF';
+      स.lineWidth = 1.75;
+      स.beginPath();
+      let पूर्व_मान = अभिलेखः[0].pins[पि] ? 1 : 0;
+      स.moveTo(गटर_चौड़ाई, पूर्व_मान ? yउच्च : yनिम्न);
+      for (let अ = 1; अ < अभिलेखः.length; अ++) {
+        const x = x_मान(अभिलेखः[अ].cycle);
+        const नव_मान = अभिलेखः[अ].pins[पि] ? 1 : 0;
+        स.lineTo(x, पूर्व_मान ? yउच्च : yनिम्न);
+        if (नव_मान !== पूर्व_मान) {
+          स.lineTo(x, नव_मान ? yउच्च : yनिम्न);
+          पूर्व_मान = नव_मान;
+        }
+      }
+      स.lineTo(गटर_चौड़ाई + चित्र_चौड़ाई, पूर्व_मान ? yउच्च : yनिम्न);
+      स.stroke();
+      स.lineWidth = 1;
+    });
+
+    if (!अभिलेखः.length) {
+      स.fillStyle = '#94A3B8';
+      स.font = '13px Segoe UI, sans-serif';
+      स.fillText('No waveform transitions recorded yet. Start or Step the simulator, or click Import .pawfs.', गटर_चौड़ाई + 24, शीर्ष_ऊँचाई + 40);
+    }
+  }
+
+  _तरङ्ग_सूचक_अद्यतनम्(घटना) {
+    const कैनवास = this.querySelector('#wave-canvas');
+    const सूचना = this.querySelector('#wave-cursor-info');
+    const अभिलेखः = this._तरङ्ग_अभिलेखः || [];
+    if (!कैनवास || !सूचना || !अभिलेखः.length) return;
+    const आयत = कैनवास.getBoundingClientRect();
+    const x = घटना.clientX - आयत.left;
+    const गटर = 88;
+    const चित्र_चौड़ाई = कैनवास.width - गटर - 16;
+    if (x < गटर || चित्र_चौड़ाई <= 0) return;
+    const अनुपात = Math.min(1, Math.max(0, (x - गटर) / चित्र_चौड़ाई));
+    const न्यूनतम = अभिलेखः[0].cycle;
+    const अधिकतम = Math.max(अभिलेखः[अभिलेखः.length - 1].cycle, न्यूनतम + 1);
+    const लक्ष्य_चक्र = Math.round(न्यूनतम + अनुपात * (अधिकतम - न्यूनतम));
+    let नमूना = अभिलेखः[0];
+    for (let अ = 0; अ < अभिलेखः.length; अ++) {
+      if (अभिलेखः[अ].cycle <= लक्ष्य_चक्र) नमूना = अभिलेखः[अ]; else break;
+    }
+    const घड़ी = this._घड़ी_हर्ट्ज || 16e6;
+    const समय_ms = (लक्ष्य_चक्र / (घड़ी / 1000)).toFixed(3);
+    const उच्च_पिनाः = Object.entries(नमूना.pins).filter(([, व]) => व === 1).map(([क]) => क).join(', ') || 'none';
+    सूचना.textContent = `Cycle: ${लक्ष्य_चक्र.toLocaleString('en-US')}  |  Time: ${समय_ms} ms  |  HIGH: ${उच्च_पिनाः}`;
+  }
+
+  _pawfs_निर्यातः() {
+    const नाम_तत्त्व = this.querySelector('.योजना-नाम');
+    const आधार = ((नाम_तत्त्व?.textContent || 'waveform').replace(/\.ped$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '_') || 'waveform');
+    const दत्तः = {
+      format: 'pawfs',
+      version: '1.0',
+      metadata: { name: आधार, created_at: new Date().toISOString() },
+      clock_hz: this._घड़ी_हर्ट्ज || 16e6,
+      signals: Array.from({ length: 14 }, (_, अ) => `D${अ}`),
+      transitions: this._तरङ्ग_अभिलेखः || []
+    };
+    const खण्ड = new Blob([JSON.stringify(दत्तः, null, 2)], { type: 'application/json' });
+    const कडी = document.createElement('a');
+    कडी.href = URL.createObjectURL(खण्ड);
+    कडी.download = `${आधार}.pawfs`;
+    कडी.click();
+    setTimeout(() => URL.revokeObjectURL(कडी.href), 1000);
+  }
+
+  _pawfs_आयातः(पाठः) {
+    try {
+      const दत्तः = JSON.parse(पाठः);
+      if (!दत्तः || दत्तः.format !== 'pawfs' || !Array.isArray(दत्तः.transitions)) {
+        throw new Error('Invalid .pawfs file');
+      }
+      this._तरङ्ग_अभिलेखः = दत्तः.transitions;
+      if (Number(दत्तः.clock_hz) >= 100000) {
+        this._घड़ी_हर्ट्ज = Number(दत्तः.clock_hz);
+        const घड़ी_निवेशः = this.querySelector('#sim-clock-mhz');
+        if (घड़ी_निवेशः) घड़ी_निवेशः.value = Number((this._घड़ी_हर्ट्ज / 1e6).toFixed(2));
+        const पाठ_घड़ी = `${Number((this._घड़ी_हर्ट्ज / 1e6).toFixed(2))} MHz`;
+        const स्थ = this.querySelector('#status-clock'); if (स्थ) स्थ.textContent = पाठ_घड़ी;
+        const तर = this.querySelector('#wave-clock-label'); if (तर) तर.textContent = पाठ_घड़ी;
+      }
+      this._तरङ्ग_चित्रणम्();
+    } catch (त्रुटिः) {
+      alert(`Could not load .pawfs file: ${त्रुटिः.message}`);
     }
   }
 

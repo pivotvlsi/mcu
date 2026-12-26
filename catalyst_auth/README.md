@@ -50,6 +50,49 @@ Set your deployed function URL (e.g. `https://<project>.catalystserverless.in/se
 | `PUT` | `/projects/:id` | Bearer | Overwrite `.ped` in Stratus + update metadata |
 | `DELETE` | `/projects/:id` | Bearer | Delete `.ped` from Stratus + remove metadata |
 | `GET` | `/health` | Public | Health check & configured `stratus_bucket` |
+| `GET` | `/seed` | Public | Seed a single demo `.ped` to Stratus (for testing) |
+| `GET` | `/seed-examples` | Public | Bulk-seed all 6 example `.ped` from GitHub `examples/` into Stratus |
+
+## Seeding Example Projects
+
+The `/seed-examples` endpoint uploads the 6 example `.ped` circuits from the `examples/` directory (fetched from GitHub `main` branch) into Stratus under `demo@pivotvlsi.in` with `listing: 'public'`:
+
+| Example | Description |
+|---|---|
+| `led_blink` | LED Blink on D13 (PB5) |
+| `button_led` | Push Button on D2 controls LED on D13 |
+| `led_chaser` | 4-LED Running Light Chaser on D8..D11 |
+| `binary_counter_4bit` | 4-Bit Binary Counter on 4 LEDs |
+| `traffic_light` | 3-LED Traffic Light Controller |
+| `seg8_counter` | 7-Segment Display Counter |
+
+### Prerequisites
+1. The Stratus bucket `pivotvlsi-ped-projects` **must exist** before seeding — create it in the Catalyst Console (see §2).
+2. The `projects` NoSQL table must exist with partition key `email` and sort key `id`.
+3. The function must be deployed: `catalyst deploy --only functions`
+
+### How to Seed
+```bash
+curl https://pasupathi-vlsi-60087793496.development.catalystserverless.in/server/pivotvlsi_mcu_auth/seed-examples
+```
+
+The response reports success/failure per example:
+```json
+{
+  "ok": true,
+  "seeded": [
+    { "id": "led_blink", "ok": true, "stratus_key": "projects/<hash>/led_blink.ped" },
+    ...
+  ]
+}
+```
+
+### Why Bucket Creation Is Console-Only
+Zoho Catalyst Stratus does not expose a create-bucket API — neither the Node.js SDK (`zcatalyst-sdk-node` v3.4) nor the CLI (`catalyst` v1.27) support it. The SDK provides `listBuckets()`, `headBucket()`, and `bucket()` (reference), but no `createBucket()`. Bucket creation must be done manually in:
+
+**Catalyst Console → CloudScale → Stratus → Create Bucket**
+
+This is a one-time setup step per environment.
 
 ## Local Unit Tests
 ```bash

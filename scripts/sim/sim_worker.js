@@ -32,6 +32,7 @@ export class सिमुलेशन_कर्मकरः {
     this._फलकानि = new Map();
     this._सक्रियः = false;
     this._गतिः = 1;
+    this._घड़ी_हर्ट्ज = 16e6;
     this._चक्र_अन्तरालः = null;
   }
 
@@ -81,6 +82,7 @@ export class सिमुलेशन_कर्मकरः {
       sp: सी.SP,
       sreg: सी.SREG,
       cycles: सी.cycles,
+      clockHz: this._घड़ी_हर्ट्ज,
       regs: Array.from(सी.data.slice(0, 32)),
       pins: { ...स्थितिः.पिन_स्थितिः },
       watches: निगरानी_फलम्,
@@ -126,7 +128,7 @@ export class सिमुलेशन_कर्मकरः {
       const पोर्टC = new AVRIOPort(सीपीयू, portCConfig);
       const पोर्टD = new AVRIOPort(सीपीयू, portDConfig);
       const कालगणक0 = new AVRTimer(सीपीयू, timer0Config);
-      const क्रम_सञ्चारः = new AVRUSART(सीपीयू, usart0Config, 16e6);
+      const क्रम_सञ्चारः = new AVRUSART(सीपीयू, usart0Config, this._घड़ी_हर्ट्ज);
       क्रम_सञ्चारः.onByteTransmit = (बाइटः) => {
         this._प्रेषकः({ type: 'SERIAL_OUT', boardId, char: String.fromCharCode(बाइटः) });
       };
@@ -178,6 +180,15 @@ export class सिमुलेशन_कर्मकरः {
       }
     } else if (type === 'SET_SPEED') {
       this._गतिः = Number(सन्देशः.speed) || 1;
+    } else if (type === 'SET_CLOCK') {
+      const नव_हर्ट्ज = Number(सन्देशः.clockHz);
+      if (Number.isFinite(नव_हर्ट्ज) && नव_हर्ट्ज >= 100000 && नव_हर्ट्ज <= 64000000) {
+        this._घड़ी_हर्ट्ज = नव_हर्ट्ज;
+        for (const [परिचयः, स्थितिः] of this._फलकानि.entries()) {
+          if (स्थितिः.क्रम_सञ्चारः) स्थितिः.क्रम_सञ्चारः.freqCPU = नव_हर्ट्ज;
+          this._स्थिति_प्रेषणम्(परिचयः);
+        }
+      }
     } else if (type === 'SET_BREAKPOINT') {
       const स्थितिः = this._फलकानि.get(boardId);
       if (स्थितिः) {

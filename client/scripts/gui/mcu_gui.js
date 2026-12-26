@@ -2718,26 +2718,27 @@ void protocol_handler(void) {
     const आयात_निवेश = this.querySelector('#ped-file-input');
     const मेघ_आयात_संवाद = this.querySelector('#cloud-import-dialog');
     const मेघ_आयात_सूची = this.querySelector('#cloud-import-list');
-    const _मेघ_परियोजना_खोलनम् = async (आईडी) => {
+    const _मेघ_परियोजना_खोलनम् = async (आईडी, निजी = false) => {
       const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
       const एपीआई = window.पीवोट_प्रमाणीकरणम्?.एपीआई_आधारः?.() || '';
       if (!एपीआई) return;
-      if (!सत्र?.token) {
-        _सूचना_प्रदर्शनम्('Sign in to open cloud projects', true, 5000);
+      if (निजी && !सत्र?.token) {
+        _सूचना_प्रदर्शनम्('Sign in to open your projects', true, 5000);
         return;
       }
       मेघ_आयात_संवाद.hidden = true;
       _सूचना_प्रदर्शनम्('Loading project…');
       try {
-        const प्रतिक्रिया = await fetch(`${एपीआई}/projects/${आईडी}`, {
-          headers: { 'Authorization': `Bearer ${सत्र.token}` }
-        });
+        const यूआरएल = निजी ? `${एपीआई}/projects/${आईडी}` : `${एपीआई}/projects/public/${आईडी}`;
+        const विकल्पाः = निजी ? { headers: { 'Authorization': `Bearer ${सत्र.token}` } } : {};
+        const प्रतिक्रिया = await fetch(यूआरएल, विकल्पाः);
         const फलम् = await प्रतिक्रिया.json();
-        if (फलम्.ok && फलम्.data) {
+        const दत्तः = फलम्.data || फलम्.project;
+        if (फलम्.ok && दत्तः) {
           this._मेघ_परियोजना_आईडी = आईडी;
-          this._अन्तिम_सञ्चिका_नाम = फलम्.data.name || 'circuit';
+          this._अन्तिम_सञ्चिका_नाम = दत्तः.name || दत्तः?.metadata?.name || 'circuit';
           if (नाम_ped) नाम_ped.value = this._अन्तिम_सञ्चिका_नाम;
-          this._ped_आयातम्(फलम्.data);
+          this._ped_आयातम्(दत्तः);
           _सूचना_प्रदर्शनम्(`Opened: ${this._अन्तिम_सञ्चिका_नाम}.ped`);
         } else {
           _सूचना_प्रदर्शनम्(`Failed to load project: ${फलम्.error || 'unknown'}`, true);
@@ -2780,7 +2781,7 @@ void protocol_handler(void) {
         if (प.updated_at || प.created_at) भागाः.push(new Date(प.updated_at || प.created_at).toLocaleString());
         मेटा_लेबल.textContent = भागाः.join(' · ');
         if (भागाः.length) पंक्तिः.appendChild(मेटा_लेबल);
-        पंक्तिः.addEventListener('click', () => _मेघ_परियोजना_खोलनम_(प.id));
+        पंक्तिः.addEventListener('click', () => _मेघ_परियोजना_खोलनम_(प.id, प्रमाणित));
         return पंक्तिः;
       };
 
