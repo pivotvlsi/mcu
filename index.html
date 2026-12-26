@@ -87,13 +87,7 @@
           </p>
           <div class="क्रिया-समूहः">
             <a href="scripts/gui/mcu_gui.html" class="दीप्ति-कुञ्जिका भरित-कुञ्जिका">Launch Simulator</a>
-            <a href="#labs" class="दीप्ति-कुञ्जिका">Browse Labs</a>
-          </div>
-          <div class="संख्या-पट्टी">
-            <div><strong>6</strong><span>Guided Modules</span></div>
-            <div><strong>6</strong><span>Ready .ped Labs</span></div>
-            <div><strong>8</strong><span>ERC Rules</span></div>
-            <div><strong>0</strong><span>Installs Needed</span></div>
+            <a href="educational_program/educational_program.html" class="दीप्ति-कुञ्जिका">Codelabs</a>
           </div>
         </div>
         <div class="परिचय-कार्ड चित्रपट-कार्ड">
@@ -102,188 +96,6 @@
       </div>
     </section>
 
-    <!-- Quick links (same card style as pivotvlsi.in) -->
-    <section class="शीघ्रसम्पर्क-विभागः">
-      <div class="सम्पर्क-पङ्क्तिः">
-        <div class="सम्पर्क-स्तम्भः">
-          <h3>Arduino AVR Simulator</h3>
-          <p>A real ATmega328P emulator running in your browser. Draw schematics, load <code>.c</code>, <code>.asm</code>, or <code>.hex</code> firmware, and watch LEDs, 8-segment displays, GPIO pins, and the Serial Monitor respond in real time.</p>
-          <a href="scripts/gui/mcu_gui.html" class="दीप्ति-कुञ्जिका">Open Simulator</a>
-        </div>
-        <div class="सम्पर्क-स्तम्भः">
-          <h3>Embedded Curriculum</h3>
-          <p>Six step-by-step modules from bare-metal GPIO to UART and source-level debugging, each paired with a hands-on circuit lab you can open in one click.</p>
-          <a href="#modules" class="दीप्ति-कुञ्जिका">Start Learning</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section id="how-it-works" class="खण्डः">
-      <div class="आवरणम्">
-        <div class="खण्ड-शीर्षम् केन्द्रित-शीर्षम्">
-          <div>
-            <h2>How It Works</h2>
-            <p>The same workflow embedded engineers use on real hardware — schematic, firmware, verification, and debug — in four steps.</p>
-          </div>
-        </div>
-        <ol class="चरण-जालम्">
-          <li class="चरण-कार्ड">
-            <span class="चरण-अङ्कः">01</span>
-            <h3>Build the Circuit</h3>
-            <p>Drag Arduino Uno boards, LEDs, push buttons, 8-segment displays, voltage sources, and GND onto the canvas. Wire pins with orthogonal wires (<code>w</code>) and name nets with labels (<code>l</code>).</p>
-          </li>
-          <li class="चरण-कार्ड">
-            <span class="चरण-अङ्कः">02</span>
-            <h3>Write the Firmware</h3>
-            <p>Open the <strong>Firmware</strong> tab to write Embedded C or AVR Assembly, or upload a compiled Intel HEX. Inspect the generated ASM and HEX side by side.</p>
-          </li>
-          <li class="चरण-कार्ड">
-            <span class="चरण-अङ्कः">03</span>
-            <h3>Check &amp; Save</h3>
-            <p>Run the ERC/DRC suite to catch shorts, floating wires, missing grounds, and 3.3V/5V/VIN mismatches, then save everything into a single portable <code>.ped</code> file.</p>
-          </li>
-          <li class="चरण-कार्ड">
-            <span class="चरण-अङ्कः">04</span>
-            <h3>Simulate &amp; Debug</h3>
-            <p>Start, pause, step, stop, or reset the CPU. Set breakpoints in <code>main.c</code>, watch C variables in SRAM, track pins <code>D0–D13</code>, and read UART output.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Modules -->
-    <section id="modules" class="खण्डः हल्का-पृष्ठम्">
-      <div class="आवरणम्">
-        <div class="खण्ड-शीर्षम्">
-          <div>
-            <h2>Course Curriculum</h2>
-            <p>Step-by-step modules from bare-metal GPIO to multi-peripheral debugging. Click any module to mark it complete.</p>
-          </div>
-          <div class="प्रगति-पट्टिका" id="प्रगति-सूचकः">0 / 6 Completed</div>
-        </div>
-        <div class="जाल-त्रयम्" id="पाठ्यक्रम-सूचिः"></div>
-      </div>
-    </section>
-
-    <!-- Labs -->
-    <section id="labs" class="खण्डः">
-      <div class="आवरणम्">
-        <div class="खण्ड-शीर्षम्">
-          <div>
-            <h2>Hands-On Circuit Labs (.ped)</h2>
-            <p>Every lab is a pre-wired, ERC-clean <code>.ped</code> bundle with Embedded C source. Open it from <strong>Examples ▾</strong> in the simulator or download and <strong>Import</strong> it.</p>
-          </div>
-          <div class="छानन-समूहः" role="group" aria-label="Filter labs by level">
-            <button class="छानन-बटन् सक्रिय-छाननम्" data-level="all" type="button">All</button>
-            <button class="छानन-बटन्" data-level="beginner" type="button">Beginner</button>
-            <button class="छानन-बटन्" data-level="intermediate" type="button">Intermediate</button>
-          </div>
-        </div>
-        <div class="जाल-त्रयम्" id="प्रयोग-सूचिः"></div>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section id="features" class="खण्डः हल्का-पृष्ठम्">
-      <div class="आवरणम्">
-        <div class="खण्ड-शीर्षम्">
-          <div>
-            <h2>Built-In MCU Simulator Capabilities</h2>
-            <p>Professional EDA ergonomics with beginner-friendly feedback — designed for students, hobbyists, and VLSI/embedded engineers.</p>
-          </div>
-        </div>
-        <div class="जाल-त्रयम्">
-          <article class="विशेषता-कार्ड">
-            <span class="विशेषता-चिह्नम्" aria-hidden="true">⌁</span>
-            <h3>Virtuoso-Style Schematic Editor</h3>
-            <p>Modal tools with keyboard shortcuts (<code>w</code>, <code>l</code>, <code>r</code>, <code>d</code>, <code>q</code>), 0°/90° wiring, T-junction solder dots, multi-select, group move, zoom, and multi-board canvases.</p>
-          </article>
-          <article class="विशेषता-कार्ड">
-            <span class="विशेषता-चिह्नम्" aria-hidden="true">✓</span>
-            <h3>ERC / DRC Suite</h3>
-            <p>Eight electrical rules (ERC-001 … ERC-008) flag short circuits, floating wires, conflicting labels, unconnected LED/segment pins, and every 3.3V, 5V, VIN, and GND pin.</p>
-          </article>
-          <article class="विशेषता-कार्ड">
-            <span class="विशेषता-चिह्नम्" aria-hidden="true">{ }</span>
-            <h3>Embedded C, ASM &amp; HEX</h3>
-            <p>Write C or AVR Assembly in the Firmware tab, convert to Intel HEX, view syntax-highlighted ASM and HEX, and bundle it all with the schematic in one <code>.ped</code>.</p>
-          </article>
-          <article class="विशेषता-कार्ड">
-            <span class="विशेषता-चिह्नम्" aria-hidden="true">▶</span>
-            <h3>Real AVR Execution</h3>
-            <p>Firmware runs on an ATmega328P emulator (avr8js) inside a Web Worker, with Start, Pause, Step, Stop, and Reset controls and live LED / 8-segment rendering.</p>
-          </article>
-          <article class="विशेषता-कार्ड">
-            <span class="विशेषता-चिह्नम्" aria-hidden="true">◉</span>
-            <h3>Source-Level Debugging</h3>
-            <p>Toggle breakpoints on <code>main.c</code> lines, pick C variables to watch straight from SRAM, and follow every GPIO pin from <code>D0</code> to <code>D13</code>.</p>
-          </article>
-          <article class="विशेषता-कार्ड">
-            <span class="विशेषता-चिह्नम्" aria-hidden="true">⇄</span>
-            <h3>Serial Monitor</h3>
-            <p>See UART0 output at 9600 baud, send input back to the firmware, and choose line endings — exactly like the Arduino IDE Serial Monitor.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Who is it for (Success Stories style) -->
-    <section class="success-stories">
-      <h2>Who Is This Course For?</h2>
-      <div class="testimonials-container">
-        <div class="testimonial-card">
-          <h4>Engineering Students</h4>
-          <p>ECE, EEE, and CSE students who want to understand what really happens inside a microcontroller — registers, ports, and peripherals — before buying any hardware.</p>
-        </div>
-        <div class="testimonial-card">
-          <h4>Aspiring Embedded Engineers</h4>
-          <p>Learners preparing for embedded firmware roles who need hands-on practice with bare-metal Embedded C, UART, and debugging workflows used in industry.</p>
-        </div>
-        <div class="testimonial-card">
-          <h4>VLSI &amp; Hardware Designers</h4>
-          <p>Digital designers who want to connect RTL and silicon knowledge to the firmware side — seeing how software drives the hardware they design.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="खण्डः">
-      <div class="आवरणम् प्रश्न-आवरणम्">
-        <div class="खण्ड-शीर्षम् केन्द्रित-शीर्षम्">
-          <div>
-            <h2>Frequently Asked Questions</h2>
-          </div>
-        </div>
-        <details class="प्रश्न-कार्ड">
-          <summary>Do I need an Arduino board or any software installed?</summary>
-          <p>No. The schematic editor, firmware editor, and ATmega328P simulator all run in your browser. A modern desktop browser (Chrome, Edge, or Firefox) is all you need.</p>
-        </details>
-        <details class="प्रश्न-कार्ड">
-          <summary>Which microcontroller and components are supported?</summary>
-          <p>The Arduino Uno (ATmega328P, 16 MHz) with LEDs, push buttons, 8-segment displays, voltage sources (3.3V / 5V), and ground. You can place multiple Uno boards on one canvas.</p>
-        </details>
-        <details class="प्रश्न-कार्ड">
-          <summary>What is a <code>.ped</code> file?</summary>
-          <p>A <code>.ped</code> (PivotVLSI Electronic Design) file stores your schematic together with its Embedded C, AVR Assembly, and Intel HEX firmware, so a complete project can be shared or re-opened in one click.</p>
-        </details>
-        <details class="प्रश्न-कार्ड">
-          <summary>Why does the simulator ask me to Check &amp; Save before running?</summary>
-          <p>Just like a real tape-out flow, the circuit must pass the Electrical Rule Check first. This catches shorts and power mistakes that would damage real hardware, and teaches good design habits.</p>
-        </details>
-        <details class="प्रश्न-कार्ड">
-          <summary>Is the course free?</summary>
-          <p>The simulator and the hands-on labs on this page are free to use. For mentored VLSI programs, see the <a href="educational_program/educational_program.html">PIVOT educational programs</a>.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- Call to action -->
-    <section class="शीघ्रसम्पर्क-विभागः आह्वान-विभागः">
-      <h2>Ready to blink your first LED?</h2>
-      <p>Open the simulator, pick <strong>Examples ▾ → LED Blink</strong>, press <strong>Check &amp; Save</strong>, and hit <strong>▶ Start</strong>.</p>
-      <a href="scripts/gui/mcu_gui.html" class="दीप्ति-कुञ्जिका भरित-कुञ्जिका">Launch Simulator</a>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -295,10 +107,6 @@
       <div class="footer-section">
         <h4>Quick Links</h4>
         <a href="index.html">Home</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#modules">Modules</a>
-        <a href="#labs">Hands-On Labs</a>
-        <a href="#faq">FAQ</a>
         <a href="scripts/gui/mcu_gui.html">Arduino Simulator</a>
         <a href="educational_program/educational_program.html">Codelabs</a>
         <a href="https://pivotvlsi.in/">PIVOT VLSI Main Site</a>
