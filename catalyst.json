@@ -8,5 +8,8 @@
       "README.md"
     ],
     "source": "."
+  },
+  "client": {
+    "source": "client"
   }
 }

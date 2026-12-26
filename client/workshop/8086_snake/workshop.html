@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8086 Snake Game: Workshop &amp; Assembly Session | PIVOT Embedded</title>
+
+    <meta name="description"
+        content="Join the PIVOT Embedded workshop on 8086 assembly programming. Build a Snake game from scratch, learn x86 real-mode architecture, memory segmentation, and interrupt-driven I/O.">
+    <meta name="keywords"
+        content="8086 Workshop, 8086 Assembly, Snake Game, x86 Architecture, PIVOT Embedded, Microprocessor Programming">
+    <meta name="author" content="PIVOT">
+
+    <meta property="og:title" content="8086 Snake Game: Workshop &amp; Assembly Session | PIVOT Embedded">
+    <meta property="og:description"
+        content="Hands-on workshop: build a Snake game in 8086 assembly. Learn real-mode architecture, segment registers, BIOS interrupts, and game loop design.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://embedded.pivotvlsi.in/workshop/8086_snake/workshop.html">
+    <meta property="og:image" content="https://embedded.pivotvlsi.in/home_page/company_logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="canonical" href="https://embedded.pivotvlsi.in/workshop/8086_snake/workshop.html">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="workshop.css">
+</head>
+
+<body>
+    <header id="शीर्षपट्टिका">
+        <div id="चिह्नपात्रम्">
+            <img src="../../home_page/company_logo.png" alt="PIVOT VLSI Embedded Logo" id="चिह्नम्">
+        </div>
+        <ul id="मार्गसञ्चारकडी">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a></li>
+            <li><a href="../../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a></li>
+            <li><a href="workshop.html">Workshops</a></li>
+            <li><a href="../../about_us/about_us.html">About</a></li>
+            <li><a href="../../home_page/contact.html">Contact</a></li>
+        </ul>
+    </header>
+
+    <main id="मुख्यपृष्ठम्">
+        <section class="workshop-hero">
+            <span class="workshop-badge">
+                <i class="fas fa-gamepad"></i> Hands-On Assembly Workshop
+            </span>
+            <h1>8086 Snake Game: <span>Assembly Workshop &amp; Deep Dive</span></h1>
+            <p>
+                Build a fully playable Snake game in Intel 8086 assembly from scratch. Learn real-mode architecture,
+                segment registers, BIOS/DOS interrupts, keyboard I/O, video memory mapping, and game loop design
+                through hands-on coding on our interactive 8086 simulator.
+            </p>
+        </section>
+
+        <section class="workshop-layout">
+            <div class="details-column">
+                <div class="info-card">
+                    <h2><i class="fas fa-compass"></i> Session Overview</h2>
+                    <p>
+                        In this hands-on session, we walk through the <strong>Intel 8086 microprocessor architecture</strong>
+                        and build a complete Snake game in assembly language. You will learn how segment registers, the Bus
+                        Interface Unit (BIU), Execution Unit (EU), and interrupt vector table work together &mdash; then
+                        apply that knowledge to create a real-time game with keyboard input, video output, and collision detection.
+                    </p>
+                    <div class="key-takeaways">
+                        <div class="takeaway-pill">
+                            <strong><i class="fas fa-microchip"></i> 8086 Architecture</strong>
+                            <span>Segment registers, BIU/EU pipeline, real-mode memory model</span>
+                        </div>
+                        <div class="takeaway-pill">
+                            <strong><i class="fas fa-keyboard"></i> BIOS &amp; DOS Interrupts</strong>
+                            <span>INT 10h video, INT 16h keyboard, INT 21h DOS services</span>
+                        </div>
+                        <div class="takeaway-pill">
+                            <strong><i class="fas fa-code"></i> Assembly Programming</strong>
+                            <span>MOV, LOOP, CMP, JMP, PUSH/POP, procedures &amp; macros</span>
+                        </div>
+                        <div class="takeaway-pill">
+                            <strong><i class="fas fa-gamepad"></i> Game Development</strong>
+                            <span>Snake logic, collision detection, score tracking &amp; game loop</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h2><i class="fas fa-list-check"></i> Workshop Curriculum: 8086 Assembly &amp; Snake Game</h2>
+                    <p>
+                        Step-by-step curriculum covering 8086 architecture fundamentals through game development:
+                    </p>
+                    <ul class="agenda-list">
+                        <li><strong>8086 Architecture Overview:</strong> 16-bit datapath, segment:offset addressing, BIU/EU pipeline, register file (AX, BX, CX, DX, SI, DI, SP, BP, CS, DS, ES, SS, IP, FLAGS).</li>
+                        <li><strong>Real-Mode Memory Model:</strong> 1MB address space, segment register mechanics, stack segment setup, and memory-mapped video at B800:0000.</li>
+                        <li><strong>BIOS &amp; DOS Interrupt Services:</strong> INT 10h for video mode and character output, INT 16h for keyboard scanning, INT 21h for DOS termination and I/O.</li>
+                        <li><strong>Snake Game Architecture:</strong> Game state in memory (snake body array, direction, food position), main game loop with timer-based movement, keyboard polling.</li>
+                        <li><strong>Building the Snake Step by Step:</strong> Drawing the border, spawning food, moving the snake, growing on eat, collision detection (walls &amp; self), score display.</li>
+                        <li><strong>Live Simulator Demo &amp; Q&amp;A:</strong> Run the completed Snake game on the PIVOT 8086 Simulator, debug with register/memory inspection, and open Q&amp;A.</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h2><i class="fas fa-user-graduate"></i> Who Should Attend</h2>
+                    <p>
+                        Students (undergraduate &amp; graduate) learning microprocessor architecture, embedded systems
+                        enthusiasts who want hands-on assembly experience, and engineers preparing for hardware/firmware
+                        interviews that test low-level programming skills. Basic programming knowledge is helpful but not required.
+                    </p>
+                </div>
+            </div>
+
+            <div class="पञ्जीकरणस्तम्भः">
+                <div class="पञ्जीकरणफलकम्">
+                    <h2>Reserve Your Spot</h2>
+                    <p class="उपशीर्षकम्">Join our intensive live workshop: build a Snake game in 8086 assembly from scratch.</p>
+
+                    <div class="सत्रविवरणपेटिका">
+                        <div class="सत्रपदम्">
+                            <span class="सत्रसंख्या">1 Live Session</span>
+                            <span class="सत्रविवरणम्">8086 Assembly &amp; Snake Game Deep-Dive</span>
+                        </div>
+                        <div class="सत्रपदम्">
+                            <span class="सत्रसंख्या">Core Focus</span>
+                            <span class="सत्रविवरणम्">8086 Architecture, Interrupts &amp; Game Dev</span>
+                        </div>
+                        <div class="सत्रपदम्">
+                            <span class="सत्रसंख्या">Time Slot</span>
+                            <span class="सत्रविवरणम्">TBA &bull; 7:00 PM &ndash; 9:00 PM IST</span>
+                        </div>
+                        <div class="सत्रपदम्">
+                            <span class="सत्रसंख्या">Cost</span>
+                            <span class="सत्रविवरणम्" style="color: #4ade80; font-weight: 600;">100% Free (&#8377;100 Refundable Token Deposit)</span>
+                        </div>
+                    </div>
+
+                    <div class="स्थानआरक्षणपेटिका">
+                        <a href="reserve_spot.html" class="स्थानआरक्षणकुञ्चिका" id="स्थानआरक्षणकुञ्चिका">
+                            <i class="fas fa-ticket-alt"></i> Reserve Your Spot
+                        </a>
+                        <p class="आरक्षणसूचना">Clicking takes you to the reservation page with spot confirmation and payment details.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="github-showcase-section">
+            <div class="github-card" style="margin-bottom: 24px;">
+                <div class="github-card-content">
+                    <div class="github-badge">
+                        <i class="fas fa-gamepad"></i> Interactive Simulator &amp; Game
+                    </div>
+                    <h3>8086 Snake Game on PIVOT Simulator</h3>
+                    <p>
+                        Play the 8086 Snake game built during this workshop on our interactive browser-based 8086 simulator.
+                        Inspect registers, memory, and step through assembly instructions in real time.
+                    </p>
+                </div>
+                <div class="github-card-action" style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="../../8085_emulator/8085_emulator.html" class="github-btn">
+                        <i class="fas fa-play"></i> Launch 8085 Simulator
+                    </a>
+                    <a href="../../8085_snake/8085_snake.html" class="github-btn" style="background: rgba(14, 165, 233, 0.2); border-color: #38bdf8; color: #38bdf8;">
+                        <i class="fas fa-gamepad"></i> Play 8085 Snake
+                    </a>
+                </div>
+            </div>
+            <div class="github-card">
+                <div class="github-card-content">
+                    <div class="github-badge">
+                        <i class="fab fa-github"></i> Open Source Repository
+                    </div>
+                    <h3>PIVOT Embedded Simulators</h3>
+                    <p>
+                        Explore our open-source 8085/8086 simulators, assembly games, and microprocessor tools on GitHub.
+                        Review source code, contribute, and build your own assembly programs.
+                    </p>
+                </div>
+                <div class="github-card-action">
+                    <a href="https://github.com/pivotvlsi" target="_blank" rel="noopener noreferrer" class="github-btn">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>PIVOT VLSI Embedded</h4>
+                <p>Hands-on microprocessor education through interactive simulators and assembly programming workshops.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="../../index.html">Home</a>
+                <a href="../../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a>
+                <a href="../../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a>
+                <a href="workshop.html">Workshops</a>
+                <a href="../../about_us/about_us.html">About</a>
+                <a href="../../home_page/contact.html">Contact</a>
+                <a href="../../sitemap.xml">Sitemap</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal &amp; Policies</h4>
+                <a href="../../policies/terms_of_service.html">Terms of Service</a>
+                <a href="../../policies/refund_and_cancellation_policy.html">Refund &amp; Cancellation Policy</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>Email: info@pivotvlsi.in</p>
+                <div style="margin-top: 15px; display: flex; gap: 15px;">
+                    <a href="https://www.youtube.com/@PIVOT-vlsi" target="_blank" rel="noopener noreferrer"
+                        style="color: #ff0000; display: inline-flex; align-items: center; transition: 0.3s;"
+                        onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"
+                        aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/pivot-vlsi/" target="_blank" rel="noopener noreferrer"
+                        style="color: #0077b5; display: inline-flex; align-items: center; transition: 0.3s;"
+                        onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"
+                        aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="https://github.com/pivotvlsi" target="_blank" rel="noopener noreferrer"
+                        style="color: #ffffff; display: inline-flex; align-items: center; transition: 0.3s;"
+                        onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"
+                        aria-label="GitHub">
+                        <i class="fab fa-github" style="font-size: 22px;"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 PIVOT VLSI. All rights reserved.
+        </div>
+    </footer>
+
+    <a href="https://chat.arattai.in/groups/u43545f313436383531353034333735383534313038305f32303032393831373630372d47437c3031303032313133343232313137383734393339353938343430"
+        class="arattai-float" target="_blank" rel="noopener noreferrer" title="Join our Arattai Group">
+        <img src="../../home_page/Arattai_logo.png" alt="Join Arattai Group" class="arattai-icon">
+    </a>
+</body>
+
+</html>

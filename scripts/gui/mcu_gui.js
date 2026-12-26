@@ -2644,11 +2644,11 @@ void protocol_handler(void) {
           body: JSON.stringify(दत्तः)
         });
         const फलम् = await प्रतिक्रिया.json();
-        if (फलम_.ok) {
-          if (फलम_.id) this._मेघ_परियोजना_आईडी = फलम_.id;
+        if (फलम्.ok) {
+          if (फलम्.id) this._मेघ_परियोजना_आईडी = फलम्.id;
           _सूचना_प्रदर्शनम्(`Saved to cloud: ${नाम}.ped`);
         } else {
-          _सूचना_प्रदर्शनम्(`Cloud save failed: ${फलम_.error || 'unknown error'}`, true);
+          _सूचना_प्रदर्शनम्(`Cloud save failed: ${फलम्.error || 'unknown error'}`, true);
         }
       } catch (त्रुटिः) {
         _सूचना_प्रदर्शनम्(`Cloud save failed — check connection`, true);
@@ -2733,14 +2733,14 @@ void protocol_handler(void) {
           headers: { 'Authorization': `Bearer ${सत्र.token}` }
         });
         const फलम् = await प्रतिक्रिया.json();
-        if (फलम_.ok && फलम_.data) {
+        if (फलम्.ok && फलम्.data) {
           this._मेघ_परियोजना_आईडी = आईडी;
-          this._अन्तिम_सञ्चिका_नाम = फलम_.data.name || 'circuit';
+          this._अन्तिम_सञ्चिका_नाम = फलम्.data.name || 'circuit';
           if (नाम_ped) नाम_ped.value = this._अन्तिम_सञ्चिका_नाम;
-          this._ped_आयातम्(फलम_.data);
+          this._ped_आयातम्(फलम्.data);
           _सूचना_प्रदर्शनम्(`Opened: ${this._अन्तिम_सञ्चिका_नाम}.ped`);
         } else {
-          _सूचना_प्रदर्शनम्(`Failed to load project: ${फलम_.error || 'unknown'}`, true);
+          _सूचना_प्रदर्शनम्(`Failed to load project: ${फलम्.error || 'unknown'}`, true);
         }
       } catch (_) {
         _सूचना_प्रदर्शनम्('Failed to load project — check connection', true);
@@ -2808,8 +2808,8 @@ void protocol_handler(void) {
                 headers: { 'Authorization': `Bearer ${सत्र.token}` }
               });
               const फलम् = await प्रतिक्रिया.json();
-              if (फलम_.ok && Array.isArray(फलम_.projects) && फलम_.projects.length > 0) {
-                for (const प of फलम_.projects) मेघ_आयात_सूची.appendChild(_परियोजना_पंक्ति_निर्माणम्(प, true));
+              if (फलम्.ok && Array.isArray(फलम्.projects) && फलम्.projects.length > 0) {
+                for (const प of फलम्.projects) मेघ_आयात_सूची.appendChild(_परियोजना_पंक्ति_निर्माणम्(प, true));
               } else {
                 const खाली = document.createElement('div');
                 खाली.style.cssText = 'color:#666;text-align:center;padding:8px;font-size:12px;';
@@ -2831,8 +2831,8 @@ void protocol_handler(void) {
 
           const सार्व_प्रतिक्रिया = await fetch(`${एपीआई}/projects/all`);
           const सार्व_फलम् = await सार्व_प्रतिक्रिया.json();
-          if (सार्व_फलम_.ok && Array.isArray(सार्व_फलम_.projects) && सार्व_फलम_.projects.length > 0) {
-            for (const प of सार्व_फलम_.projects) मेघ_आयात_सूची.appendChild(_परियोजना_पंक्ति_निर्माणम्(प));
+          if (सार्व_फलम्.ok && Array.isArray(सार्व_फलम्.projects) && सार्व_फलम्.projects.length > 0) {
+            for (const प of सार्व_फलम्.projects) मेघ_आयात_सूची.appendChild(_परियोजना_पंक्ति_निर्माणम्(प));
           } else {
             const खाली = document.createElement('div');
             खाली.style.cssText = 'color:#666;text-align:center;padding:8px;font-size:12px;';

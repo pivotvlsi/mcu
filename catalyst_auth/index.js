@@ -202,27 +202,38 @@ function कैटलिस्ट_सारणी_प्राप्तिः(�
     },
     async परियोजना_सूचिः(ईमेल) {
       const परियोजना_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
-      const फलम् = await परियोजना_सारणी.query({
-        select: ['id', 'name', 'updated_at'],
-        where: { email: { eq: ईमेल } }
+      const फलम् = await परियोजना_सारणी.queryTable({
+        select_columns: ['id', 'name', 'updated_at'],
+        table_query: {
+          hash_column: { column_name: 'email', value: ईमेल }
+        }
       });
-      return (फलम्?.items || []).map((व) => ({
-        id: गुण_मानम्(व, 'id'),
-        name: गुण_मानम्(व, 'name'),
-        updated_at: गुण_मानम्(व, 'updated_at')
+      const पङ्क्तयः = फलम्?.get || फलम्?.getResponseData?.() || [];
+      return पङ्क्तयः.map((व) => ({
+        id: गुण_मानम्(व, 'id') || व?.id,
+        name: गुण_मानम्(व, 'name') || व?.name,
+        updated_at: गुण_मानम्(व, 'updated_at') || व?.updated_at
       }));
     },
     async सर्व_परियोजना_सूचिः() {
-      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
-      const फलम् = await परियोजना_सारणी.query({
-        select: ['id', 'name', 'email', 'updated_at']
-      });
-      return (फलम्?.items || []).map((व) => ({
-        id: गुण_मानम्(व, 'id'),
-        name: गुण_मानम्(व, 'name'),
-        author: गुण_मानम्(व, 'email'),
-        updated_at: गुण_मानम्(व, 'updated_at')
-      }));
+      const सूची_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
+      try {
+        const फलम् = await सूची_सारणी.queryTable({
+          select_columns: ['id', 'name', 'email', 'updated_at'],
+          table_query: {
+            hash_column: { column_name: 'listing', value: 'public' }
+          }
+        });
+        const पङ्क्तयः = फलम्?.get || फलम्?.getResponseData?.() || [];
+        return पङ्क्तयः.map((व) => ({
+          id: गुण_मानम्(व, 'id') || व?.id,
+          name: गुण_मानम्(व, 'name') || व?.name,
+          author: गुण_मानम्(व, 'email') || व?.email,
+          updated_at: गुण_मानम्(व, 'updated_at') || व?.updated_at
+        }));
+      } catch (_) {
+        return [];
+      }
     },
     async परियोजना_संग्रहः(ईमेल, आईडी, दत्तः) {
       const परियोजना_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
@@ -302,6 +313,56 @@ async function अनुरोध_प्रबन्धनम्(अनुरो
   try {
     if (अनुरोधः.method === 'GET' && मार्गः.endsWith('/health')) {
       return उत्तर_प्रेषणम्(प्रतिक्रिया, 200, { ok: true, service: 'pivotvlsi-mcu-auth', stratus_bucket: स्ट्रैटस_बाल्टी_नाम() }, मूलम्);
+    }
+
+    if (अनुरोधः.method === 'GET' && मार्गः.endsWith('/seed')) {
+      const catalyst = require('zcatalyst-sdk-node');
+      const { NoSQLItem, NoSQLEnum } = require('zcatalyst-sdk-node/lib/no-sql');
+      const अनुप्रयोगः = catalyst.initialize(अनुरोधः);
+      const परिणामः = { steps: [] };
+      const ईमेल = 'demo@pivotvlsi.in';
+      const आईडी = 'led-blink-demo';
+      const कुञ्जी = स्ट्रैटस_कुञ्जी(ईमेल, आईडी);
+      const परीक्षा_दत्तम् = {
+        metadata: { name: 'LED Blink Demo', version: '1.0' },
+        circuit: {
+          components: [
+            { type: 'arduino_uno', id: 'U1', x: 300, y: 200 },
+            { type: 'led', id: 'D1', x: 500, y: 200, color: 'red' },
+            { type: 'resistor', id: 'R1', x: 450, y: 200, value: 220 }
+          ],
+          wires: [
+            { from: 'U1.D13', to: 'R1.1' },
+            { from: 'R1.2', to: 'D1.anode' },
+            { from: 'D1.cathode', to: 'U1.GND' }
+          ]
+        },
+        firmware: {
+          source: 'void setup(){pinMode(13,OUTPUT);}void loop(){digitalWrite(13,HIGH);delay(1000);digitalWrite(13,LOW);delay(1000);}',
+          language: 'arduino'
+        }
+      };
+      try {
+        const बाल्टी = अनुप्रयोगः.stratus().bucket(स्ट्रैटस_बाल्टी_नाम());
+        await बाल्टी.putObject(कुञ्जी, JSON.stringify(परीक्षा_दत्तम्));
+        परिणामः.steps.push({ step: 'stratus_upload', ok: true, key: कुञ्जी });
+      } catch (e) {
+        परिणामः.steps.push({ step: 'stratus_upload', ok: false, error: e.message });
+      }
+      try {
+        const सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
+        const item = NoSQLItem.from({
+          email: ईमेल, id: आईडी, name: 'LED Blink Demo',
+          stratus_path: कुञ्जी,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        });
+        await सारणी.insertItems({ item, return: NoSQLEnum.NoSQLReturnValue.NEW });
+        परिणामः.steps.push({ step: 'nosql_insert', ok: true });
+      } catch (e) {
+        परिणामः.steps.push({ step: 'nosql_insert', ok: false, error: e.message });
+      }
+      return उत्तर_प्रेषणम्(प्रतिक्रिया, 200, { ok: true, seed: परिणामः }, मूलम्);
     }
 
     const भण्डारः = भण्डारः_प्राप्तिः();

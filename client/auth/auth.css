@@ -1,0 +1,229 @@
+/* Login & Sign-Up page — matches pivotvlsi.in dark navy + cyan template */
+:root {
+  --bg-dark: #060b1a;
+  --accent-blue: #00d4ff;
+  --nav-height: 50px;
+  --पाठ-गौणः: #cbd5e1;
+  --पाठ-मन्दः: #94a3b8;
+  --सीमा-रङ्गः: rgba(255, 255, 255, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(circle at 20% 15%, rgba(0, 212, 255, 0.12), transparent 50%),
+                    radial-gradient(circle at 85% 85%, rgba(0, 212, 255, 0.08), transparent 45%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+}
+
+#शीर्षपट्टिका {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 1000;
+  background: rgba(6, 11, 26, 0.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--सीमा-रङ्गः);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 20px 5px 8px;
+}
+
+#चिह्नपात्रम् a { display: block; line-height: 0; }
+#चिह्नम् { width: 40px; height: 40px; border-radius: 50%; object-fit: contain; }
+
+#मार्गसञ्चारकडी {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+#मार्गसञ्चारकडी a {
+  color: var(--पाठ-गौणः);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.25s;
+}
+
+#मार्गसञ्चारकडी a:hover { color: yellow; }
+
+.प्रवेश-मुख्यम् {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-height) + 32px) 16px 36px;
+}
+
+.प्रवेश-कार्ड {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(155deg, rgba(12, 24, 54, 0.94) 0%, rgba(6, 11, 26, 0.96) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  border-radius: 16px;
+  padding: 32px 28px 26px;
+  box-shadow: 0 18px 56px rgba(0, 0, 0, 0.75), 0 0 36px rgba(0, 212, 255, 0.1);
+}
+
+.प्रवेश-शीर्षम् { text-align: center; margin-bottom: 22px; }
+
+.प्रवेश-पट्टिका {
+  display: inline-block;
+  background: rgba(0, 212, 255, 0.14);
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 3px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.प्रवेश-शीर्षम् h1 { margin: 0 0 8px; font-size: 1.65rem; }
+.प्रवेश-शीर्षम् p { margin: 0; font-size: 0.88rem; color: var(--पाठ-गौणः); }
+
+.प्रवेश-पटल-सूचिः {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--सीमा-रङ्गः);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 18px;
+}
+
+.प्रवेश-पटल-बटन् {
+  border: none;
+  background: transparent;
+  color: var(--पाठ-गौणः);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.प्रवेश-पटल-बटन्.सक्रिय-पटलम् {
+  background: var(--accent-blue);
+  color: var(--bg-dark);
+}
+
+.प्रवेश-सन्देशः {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  margin-bottom: 16px;
+  border: 1px solid transparent;
+}
+
+.प्रवेश-सन्देशः.त्रुटिः {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fecaca;
+}
+
+.प्रवेश-सन्देशः.सफलता {
+  background: rgba(0, 255, 170, 0.12);
+  border-color: rgba(0, 255, 170, 0.5);
+  color: #a7f3d0;
+}
+
+.प्रवेश-प्रपत्रम् { display: flex; flex-direction: column; gap: 15px; }
+.प्रवेश-प्रपत्रम्[hidden] { display: none; }
+
+.क्षेत्र-समूहः { display: flex; flex-direction: column; gap: 6px; }
+.क्षेत्र-समूहः label { font-size: 0.84rem; font-weight: 600; color: var(--पाठ-गौणः); }
+.संकेत-पाठः { font-weight: 400; color: var(--पाठ-मन्दः); font-size: 0.78rem; }
+
+.क्षेत्र-समूहः input {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--सीमा-रङ्गः);
+  background: rgba(3, 6, 16, 0.85);
+  color: #ffffff;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.क्षेत्र-समूहः input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.18);
+}
+
+.कूटशब्द-आवरणम् { position: relative; display: flex; align-items: center; }
+.कूटशब्द-आवरणम् input { padding-right: 64px; }
+
+.कूटशब्द-दर्शकः {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: var(--accent-blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.कूटशब्द-दर्शकः:hover { color: #ffffff; }
+
+.दीप्ति-कुञ्जिका {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid var(--accent-blue);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.भरित-कुञ्जिका { background: var(--accent-blue); color: var(--bg-dark); }
+.भरित-कुञ्जिका:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 20px var(--accent-blue);
+  transform: translateY(-2px);
+}
+.भरित-कुञ्जिका:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.प्रवेश-बटन् { width: 100%; margin-top: 4px; }
+.कूटशब्द-विस्मृति-कडी { text-align: center; margin-top: 12px; }
+.कूटशब्द-विस्मृति-कडी a { color: var(--accent-blue); font-size: 0.85rem; text-decoration: none; }
+.कूटशब्द-विस्मृति-कडी a:hover { text-decoration: underline; }
+.विस्मृति-निर्देशः { color: var(--पाठ-गौणः); font-size: 0.9rem; margin: 0 0 16px; }
+
+.प्रवेश-पादम् {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--सीमा-रङ्गः);
+  text-align: center;
+  font-size: 0.84rem;
+}
+
+.प्रवेश-पादम् a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+.प्रवेश-पादम् a:hover { color: #ffffff; text-decoration: underline; }
+
+@media (max-width: 500px) {
+  .प्रवेश-कार्ड { padding: 24px 18px 20px; }
+  #मार्गसञ्चारकडी { gap: 14px; font-size: 0.9rem; }
+}
