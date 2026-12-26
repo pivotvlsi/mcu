@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "targets": [
+      "catalyst_auth"
+    ],
+    "ignore": [
+      "test_auth.js",
+      "README.md"
+    ],
+    "source": "."
+  }
+}

@@ -5,13 +5,16 @@ const assert = require('assert');
 process.env.AUTH_TOKEN_SECRET = 'test-secret-key-for-unit-tests-only-1234567890';
 process.env.ALLOWED_ORIGINS = 'https://embedded.pivotvlsi.in,http://localhost:8080';
 
+const { Readable } = require('stream');
 const {
   अनुरोध_प्रबन्धनम्,
   कूटशब्द_निर्माणम्,
   कूटशब्द_सत्यापनम्,
   टोकन_निर्माणम्,
   टोकन_सत्यापनम्,
-  पंक्ति_निष्कर्षणम्
+  पंक्ति_निष्कर्षणम्,
+  स्ट्रैटस_कुञ्जी,
+  धारा_पठनम्
 } = require('./index.js');
 
 function नकली_भण्डारः() {
@@ -217,7 +220,19 @@ async function परीक्षा_चालनम्() {
   await अनुरोध_प्रबन्धनम्({ method: 'GET', url: '/projects', headers: {} }, प्र, { भण्डारः });
   assert.strictEqual(प्र.उत्तरम्.status, 401);
 
-  console.log('ALL 22 Zoho Catalyst NoSQL Auth tests passed.');
+  // 23. Stratus object key format & stream reader
+  const कुञ्जी = स्ट्रैटस_कुञ्जी('Ravi@PivotVLSI.in', 'proj_42');
+  assert.ok(/^projects\/[0-9a-f]{16}\/proj_42\.ped$/.test(कुञ्जी), `Unexpected Stratus key: ${कुञ्जी}`);
+  const पठितम् = await धारा_पठनम्(Readable.from([Buffer.from('{"format":"ped"}')]));
+  assert.strictEqual(पठितम्, '{"format":"ped"}');
+
+  // 24. GET /health exposes configured Stratus bucket
+  प्र = नकली_प्रतिक्रिया();
+  await अनुरोध_प्रबन्धनम्({ method: 'GET', url: '/health', headers: {} }, प्र, { भण्डारः });
+  assert.strictEqual(प्र.उत्तरम्.status, 200);
+  assert.strictEqual(प्र.उत्तरम्.body.stratus_bucket, 'pivotvlsi-ped-projects');
+
+  console.log('ALL 24 Zoho Catalyst NoSQL + Stratus tests passed.');
 }
 
 परीक्षा_चालनम्().catch((त्रुटिः) => {

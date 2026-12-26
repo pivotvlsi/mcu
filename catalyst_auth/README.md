@@ -1,36 +1,55 @@
-# Zoho Catalyst NoSQL Auth Backend (`catalyst_auth`)
+# Zoho Catalyst Auth & Stratus Cloud Storage (`catalyst_auth`)
 
-Advanced I/O Node.js function for **PIVOT VLSI Embedded** login & sign-up, backed by **Zoho Catalyst NoSQL**.
+Advanced I/O Node.js function for **PIVOT VLSI Embedded** login, sign-up, and `.ped` cloud project storage backed by **Zoho Catalyst NoSQL** + **Zoho Catalyst Stratus**.
 
-## 1. Create the NoSQL Table in Zoho Catalyst Console
-1. Open your project in the **Zoho Catalyst Console** → **CloudScale** → **NoSQL**.
-2. Click **Create Table**:
-   - **Table Name:** `users`
-   - **Partition Key:** `email` (Type: `String`)
-   - *(No sort key needed)*
+## 1. Create the NoSQL Tables in Zoho Catalyst Console
+Open **Zoho Catalyst Console** → **CloudScale** → **NoSQL**:
+1. **`users`** table:
+   - **Partition Key:** `email` (`String`)
+2. **`projects`** table (stores project index & Stratus key):
+   - **Partition Key:** `email` (`String`)
+   - **Sort Key:** `id` (`String`)
 
-## 2. Configure Environment Variables
+## 2. Create the Stratus Bucket
+Open **Zoho Catalyst Console** → **CloudScale** → **Stratus**:
+1. Click **Create Bucket**:
+   - **Bucket Name:** `pivotvlsi-ped-projects` (must match `STRATUS_PED_BUCKET`)
+   - **Access:** Private (only this Catalyst function reads/writes `.ped` objects)
+2. `.ped` files are stored as JSON objects at `projects/<sha256(email)[0..15]>/<project_id>.ped`.
+
+## 3. Configure Environment Variables
+> `catalyst-config.json` is **git-ignored** because it holds `AUTH_TOKEN_SECRET`. Create it locally from the template:
+> `copy catalyst-config.example.json catalyst-config.json` and set a real secret. Never commit it.
+
 In Catalyst Console → **Functions** → `pivotvlsi_mcu_auth` → **Environment Variables** (or `catalyst-config.json`):
 - `NOSQL_USERS_TABLE`: `users`
-- `AUTH_TOKEN_SECRET`: a strong random secret (e.g. `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`)
+- `NOSQL_PROJECTS_TABLE`: `projects`
+- `STRATUS_PED_BUCKET`: `pivotvlsi-ped-projects`
+- `AUTH_TOKEN_SECRET`: a strong random secret (`node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`)
 - `ALLOWED_ORIGINS`: `https://embedded.pivotvlsi.in,http://localhost:8080,http://127.0.0.1:8080`
 
-## 3. Deploy with Catalyst CLI
+## 4. Deploy with Catalyst CLI
 ```bash
 npm install
 catalyst deploy --only functions:pivotvlsi_mcu_auth
 ```
 
-## 4. Connect the Frontend
-Copy your deployed function URL (e.g. `https://<project>.catalystserverless.in/server/pivotvlsi_mcu_auth`) into `auth/auth.js` (`प्रमाणीकरण_एपीआई_आधारः`).
+## 5. Connect the Frontend
+Set your deployed function URL (e.g. `https://<project>.catalystserverless.in/server/pivotvlsi_mcu_auth`) in `auth/auth.js` (`पूर्वनिर्धारित_एपीआई`).
 
 ## Endpoints
-| Method | Route | Body / Header | Response |
+| Method | Route | Auth | Description |
 |---|---|---|---|
-| `POST` | `/signup` | `{ "name", "email", "password" }` | `201 { ok, token, user }` |
-| `POST` | `/login` | `{ "email", "password" }` | `200 { ok, token, user }` |
-| `GET` | `/me` | `Authorization: Bearer <token>` | `200 { ok, user }` |
-| `GET` | `/health` | — | `200 { ok, service }` |
+| `POST` | `/signup` | Public | Create user in NoSQL `users` table |
+| `POST` | `/login` | Public | Verify password & issue 7-day Bearer token |
+| `GET` | `/me` | Bearer | Return current user profile |
+| `GET` | `/projects/all` | Public | List public project metadata |
+| `GET` | `/projects` | Bearer | List signed-in user's `.ped` projects |
+| `POST` | `/projects` | Bearer | Save new `.ped` to Stratus + index in NoSQL `projects` |
+| `GET` | `/projects/:id` | Bearer | Download `.ped` from Stratus |
+| `PUT` | `/projects/:id` | Bearer | Overwrite `.ped` in Stratus + update metadata |
+| `DELETE` | `/projects/:id` | Bearer | Delete `.ped` from Stratus + remove metadata |
+| `GET` | `/health` | Public | Health check & configured `stratus_bucket` |
 
 ## Local Unit Tests
 ```bash

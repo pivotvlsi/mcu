@@ -5,6 +5,8 @@
     "type": "advancedio",
     "env_variables": {
       "NOSQL_USERS_TABLE": "users",
+      "NOSQL_PROJECTS_TABLE": "projects",
+      "STRATUS_PED_BUCKET": "pivotvlsi-ped-projects",
       "AUTH_TOKEN_SECRET": "REPLACE_WITH_LONG_RANDOM_SECRET",
       "ALLOWED_ORIGINS": "https://embedded.pivotvlsi.in,http://localhost:8080,http://127.0.0.1:8080"
     }

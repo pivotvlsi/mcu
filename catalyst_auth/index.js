@@ -7,7 +7,27 @@
 const crypto = require('crypto');
 
 const सारणी_नाम = () => process.env.NOSQL_USERS_TABLE || 'users';
+const परियोजना_सारणी_नाम = () => process.env.NOSQL_PROJECTS_TABLE || 'projects';
+const स्ट्रैटस_बाल्टी_नाम = () => process.env.STRATUS_PED_BUCKET || 'pivotvlsi-ped-projects';
 const टोकन_अवधि_सेकण्ड = 7 * 24 * 60 * 60; // 7 days
+const अधिकतम_शरीर_बाइट = 1024 * 1024; // 1 MB max (.ped with full ASM/HEX)
+
+function स्ट्रैटस_कुञ्जी(ईमेल, आईडी) {
+  const संक्षेपः = crypto.createHash('sha256').update(ईमेल_सामान्यीकरणम्(ईमेल)).digest('hex').slice(0, 16);
+  const शुद्ध_आईडी = String(आईडी || '').replace(/[^a-zA-Z0-9_-]/g, '');
+  return `projects/${संक्षेपः}/${शुद्ध_आईडी}.ped`;
+}
+
+function धारा_पठनम्(धारा) {
+  if (typeof धारा === 'string') return Promise.resolve(धारा);
+  if (Buffer.isBuffer(धारा)) return Promise.resolve(धारा.toString('utf8'));
+  return new Promise((समाधानम्, अस्वीकृतिः) => {
+    const खण्डाः = [];
+    धारा.on('data', (ख) => खण्डाः.push(Buffer.isBuffer(ख) ? ख : Buffer.from(ख)));
+    धारा.on('end', () => समाधानम्(Buffer.concat(खण्डाः).toString('utf8')));
+    धारा.on('error', अस्वीकृतिः);
+  });
+}
 
 function गुप्त_कुञ्जी() {
   const कुञ्जी = process.env.AUTH_TOKEN_SECRET || '';
@@ -105,7 +125,9 @@ function पंक्ति_निष्कर्षणम्(फलम्) {
     created_at: गुण_मानम्(वस्तु, 'created_at'),
     plan: गुण_मानम्(वस्तु, 'plan') || 'community',
     plan_started_at: गुण_मानम्(वस्तु, 'plan_started_at') || '',
-    plan_expires_at: गुण_मानम्(वस्तु, 'plan_expires_at') || ''
+    plan_expires_at: गुण_मानम्(वस्तु, 'plan_expires_at') || '',
+    reset_otp: गुण_मानम्(वस्तु, 'reset_otp') || '',
+    reset_otp_expires: गुण_मानम्(वस्तु, 'reset_otp_expires') || ''
   };
 }
 
@@ -114,7 +136,7 @@ function शरीर_पठनम्(अनुरोधः) {
     let दत्तः = '';
     अनुरोधः.on('data', (खण्डः) => {
       दत्तः += खण्डः;
-      if (दत्तः.length > 32 * 1024) अस्वीकृतिः(new Error('Request body too large'));
+      if (दत्तः.length > अधिकतम_शरीर_बाइट) अस्वीकृतिः(new Error('Request body too large'));
     });
     अनुरोधः.on('end', () => {
       if (!दत्तः) return समाधानम्({});
@@ -145,7 +167,8 @@ function उत्तर_प्रेषणम्(प्रतिक्रिय
 
 function कैटलिस्ट_सारणी_प्राप्तिः(अनुरोधः) {
   const catalyst = require('zcatalyst-sdk-node');
-  const { NoSQLItem, NoSQLReturnValue } = require('zcatalyst-sdk-node/lib/no-sql');
+  const { NoSQLItem, NoSQLEnum } = require('zcatalyst-sdk-node/lib/no-sql');
+  const NoSQLReturnValue = NoSQLEnum.NoSQLReturnValue;
   const अनुप्रयोगः = catalyst.initialize(अनुरोधः);
   const सारणी = अनुप्रयोगः.nosql().table(सारणी_नाम());
   return {
@@ -169,8 +192,16 @@ function कैटलिस्ट_सारणी_प्राप्तिः(�
       }
       await सारणी.updateItem({ item: वस्तु, return: NoSQLReturnValue.NEW });
     },
+    async ईमेल_प्रेषणम्(प्राप्तकर्ता, विषयः, विषयवस्तु) {
+      await अनुप्रयोगः.email().sendMail({
+        from_email: process.env.ZOHO_MAIL_FROM || 'noreply@pivotvlsi.in',
+        to_email: प्राप्तकर्ता,
+        subject: विषयः,
+        content: विषयवस्तु
+      });
+    },
     async परियोजना_सूचिः(ईमेल) {
-      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
+      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
       const फलम् = await परियोजना_सारणी.query({
         select: ['id', 'name', 'updated_at'],
         where: { email: { eq: ईमेल } }
@@ -182,7 +213,7 @@ function कैटलिस्ट_सारणी_प्राप्तिः(�
       }));
     },
     async सर्व_परियोजना_सूचिः() {
-      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
+      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
       const फलम् = await परियोजना_सारणी.query({
         select: ['id', 'name', 'email', 'updated_at']
       });
@@ -194,17 +225,17 @@ function कैटलिस्ट_सारणी_प्राप्तिः(�
       }));
     },
     async परियोजना_संग्रहः(ईमेल, आईडी, दत्तः) {
-      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
+      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
       const अभी = new Date().toISOString();
-      const संचिका_नाम = `${ईमेल}/${आईडी}.ped`;
-      const स्ट्रेटस_फोल्डर = अनुप्रयोगः.filestore().folder(process.env.STRATUS_FOLDER_ID || 1);
-      await स्ट्रेटस_फोल्डर.uploadFile({ name: संचिका_नाम, data: Buffer.from(JSON.stringify(दत्तः), 'utf8') });
+      const कुञ्जी = स्ट्रैटस_कुञ्जी(ईमेल, आईडी);
+      const बाल्टी = अनुप्रयोगः.stratus().bucket(स्ट्रैटस_बाल्टी_नाम());
+      await बाल्टी.putObject(कुञ्जी, JSON.stringify(दत्तः));
       await परियोजना_सारणी.insertItems({
         item: NoSQLItem.from({
           email: ईमेल,
           id: आईडी,
-          name: दत्तः.meta?.name || 'Untitled',
-          stratus_path: संचिका_नाम,
+          name: दत्तः?.metadata?.name || दत्तः?.meta?.name || 'Untitled',
+          stratus_path: कुञ्जी,
           created_at: अभी,
           updated_at: अभी
         }),
@@ -212,44 +243,44 @@ function कैटलिस्ट_सारणी_प्राप्तिः(�
       });
     },
     async परियोजना_प्राप्तिः(ईमेल, आईडी) {
-      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
+      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
       const फलम् = await परियोजना_सारणी.fetchItem({
         keys: [new NoSQLItem().addString('email', ईमेल).addString('id', आईडी)],
         consistent_read: true
       });
-      const वस्तु = Array.isArray(फलम्?.get) ? फलम_.get[0] : फलम्?.item || null;
+      const वस्तु = Array.isArray(फलम्?.get) ? फलम्.get[0]
+        : Array.isArray(फलम्?.items) ? फलम्.items[0]
+        : फलम्?.item || null;
       if (!वस्तु) return null;
-      const संचिका_नाम = गुण_मानम्(वस्तु, 'stratus_path');
-      if (!संचिका_नाम) {
+      const कुञ्जी = गुण_मानम्(वस्तु, 'stratus_path') || स्ट्रैटस_कुञ्जी(ईमेल, आईडी);
+      if (!कुञ्जी) {
         const ped_str = गुण_मानम्(वस्तु, 'ped_data');
         try { return JSON.parse(ped_str); } catch (_) { return null; }
       }
-      const स्ट्रेटस_फोल्डर = अनुप्रयोगः.filestore().folder(process.env.STRATUS_FOLDER_ID || 1);
-      const संचिका_सूचिः = await स्ट्रेटस_फोल्डर.getFileDetails({ name: संचिका_नाम });
-      if (!संचिका_सूचिः) return null;
-      const डाउनलोड = await स्ट्रेटस_फोल्डर.downloadFile(संचिका_सूचिः.id);
-      try { return JSON.parse(डाउनलोड.toString('utf8')); } catch (_) { return null; }
+      const बाल्टी = अनुप्रयोगः.stratus().bucket(स्ट्रैटस_बाल्टी_नाम());
+      const धारा = await बाल्टी.getObject(कुञ्जी);
+      const पाठः = await धारा_पठनम्(धारा);
+      try { return JSON.parse(पाठः); } catch (_) { return null; }
     },
     async परियोजना_अद्यतनम्(ईमेल, आईडी, दत्तः) {
-      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
-      const संचिका_नाम = `${ईमेल}/${आईडी}.ped`;
-      const स्ट्रेटस_फोल्डर = अनुप्रयोगः.filestore().folder(process.env.STRATUS_FOLDER_ID || 1);
-      await स्ट्रेटस_फोल्डर.uploadFile({ name: संचिका_नाम, data: Buffer.from(JSON.stringify(दत्तः), 'utf8') });
+      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
+      const कुञ्जी = स्ट्रैटस_कुञ्जी(ईमेल, आईडी);
+      const बाल्टी = अनुप्रयोगः.stratus().bucket(स्ट्रैटस_बाल्टी_नाम());
+      await बाल्टी.putObject(कुञ्जी, JSON.stringify(दत्तः));
       const वस्तु = new NoSQLItem()
         .addString('email', ईमेल)
         .addString('id', आईडी)
-        .addString('name', दत्तः.meta?.name || 'Untitled')
-        .addString('stratus_path', संचिका_नाम)
+        .addString('name', दत्तः?.metadata?.name || दत्तः?.meta?.name || 'Untitled')
+        .addString('stratus_path', कुञ्जी)
         .addString('updated_at', new Date().toISOString());
       await परियोजना_सारणी.updateItem({ item: वस्तु, return: NoSQLReturnValue.NEW });
     },
     async परियोजना_विलोपनम्(ईमेल, आईडी) {
-      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(process.env.NOSQL_PROJECTS_TABLE || 'projects');
+      const परियोजना_सारणी = अनुप्रयोगः.nosql().table(परियोजना_सारणी_नाम());
       try {
-        const संचिका_नाम = `${ईमेल}/${आईडी}.ped`;
-        const स्ट्रेटस_फोल्डर = अनुप्रयोगः.filestore().folder(process.env.STRATUS_FOLDER_ID || 1);
-        const संचिका_सूचिः = await स्ट्रेटस_फोल्डर.getFileDetails({ name: संचिका_नाम });
-        if (संचिका_सूचिः) await स्ट्रेटस_फोल्डर.deleteFile(संचिका_सूचिः.id);
+        const कुञ्जी = स्ट्रैटस_कुञ्जी(ईमेल, आईडी);
+        const बाल्टी = अनुप्रयोगः.stratus().bucket(स्ट्रैटस_बाल्टी_नाम());
+        await बाल्टी.deleteObject(कुञ्जी);
       } catch (_) {}
       await परियोजना_सारणी.deleteItem({
         keys: [new NoSQLItem().addString('email', ईमेल).addString('id', आईडी)]
@@ -265,12 +296,15 @@ async function अनुरोध_प्रबन्धनम्(अनुरो
   }
 
   const मार्गः = (अनुरोधः.url || '/').split('?')[0].replace(/\/+$/, '') || '/';
-  const भण्डारः = विकल्पः.भण्डारः || कैटलिस्ट_सारणी_प्राप्तिः(अनुरोधः);
+  let _भण्डारः = विकल्पः.भण्डारः || null;
+  const भण्डारः_प्राप्तिः = () => (_भण्डारः || (_भण्डारः = कैटलिस्ट_सारणी_प्राप्तिः(अनुरोधः)));
 
   try {
     if (अनुरोधः.method === 'GET' && मार्गः.endsWith('/health')) {
-      return उत्तर_प्रेषणम्(प्रतिक्रिया, 200, { ok: true, service: 'pivotvlsi-mcu-auth' }, मूलम्);
+      return उत्तर_प्रेषणम्(प्रतिक्रिया, 200, { ok: true, service: 'pivotvlsi-mcu-auth', stratus_bucket: स्ट्रैटस_बाल्टी_नाम() }, मूलम्);
     }
+
+    const भण्डारः = भण्डारः_प्राप्तिः();
 
     if (अनुरोधः.method === 'POST' && मार्गः.endsWith('/signup')) {
       const शरीरम् = विकल्पः.शरीरम् || await शरीर_पठनम्(अनुरोधः);
@@ -350,6 +384,66 @@ async function अनुरोध_प्रबन्धनम्(अनुरो
         ok: true,
         user: { email: विवरणम्.email, name: विवरणम्.name, plan: योजना }
       }, मूलम्);
+    }
+
+    // Forgot Password — generate OTP, send via Zoho Mail
+    if (अनुरोधः.method === 'POST' && मार्गः.endsWith('/forgot-password')) {
+      const शरीरम् = विकल्पः.शरीरम् || await शरीर_पठनम्(अनुरोधः);
+      const ईमेल = ईमेल_सामान्यीकरणम्(शरीरम्.email);
+      if (!ईमेल_वैधम्(ईमेल)) {
+        return उत्तर_प्रेषणम्(प्रतिक्रिया, 400, { ok: false, error: 'Please enter a valid email address.' }, मूलम्);
+      }
+      const उपयोगकर्ता = await भण्डारः.उपयोगकर्ता_प्राप्तिः(ईमेल);
+      if (!उपयोगकर्ता || !उपयोगकर्ता.email) {
+        return उत्तर_प्रेषणम्(प्रतिक्रिया, 200, { ok: true, message: 'If this email is registered, an OTP has been sent.' }, मूलम्);
+      }
+      const ओटीपी = String(Math.floor(100000 + Math.random() * 900000));
+      const समाप्तिः = new Date(Date.now() + 10 * 60 * 1000).toISOString();
+      await भण्डारः.उपयोगकर्ता_अद्यतनम_(ईमेल, { reset_otp: ओटीपी, reset_otp_expires: समाप्तिः });
+      try {
+        await भण्डारः.ईमेल_प्रेषणम्(ईमेल, 'PIVOT VLSI — Password Reset OTP',
+          `<div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;">
+            <h2 style="color:#00bcd4;">PIVOT VLSI Password Reset</h2>
+            <p>Your one-time password (OTP) is:</p>
+            <div style="font-size:32px;font-weight:bold;letter-spacing:8px;color:#00bcd4;padding:16px;background:#0a1929;border-radius:8px;text-align:center;">${ओटीपी}</div>
+            <p style="color:#888;margin-top:16px;">This OTP expires in 10 minutes. If you did not request this, please ignore this email.</p>
+          </div>`);
+      } catch (मेल_त्रुटिः) {
+        console.error('Mail send error:', मेल_त्रुटिः);
+      }
+      return उत्तर_प्रेषणम्(प्रतिक्रिया, 200, { ok: true, message: 'If this email is registered, an OTP has been sent.' }, मूलम्);
+    }
+
+    // Reset Password — verify OTP, update password
+    if (अनुरोधः.method === 'POST' && मार्गः.endsWith('/reset-password')) {
+      const शरीरम् = विकल्पः.शरीरम् || await शरीर_पठनम्(अनुरोधः);
+      const ईमेल = ईमेल_सामान्यीकरणम्(शरीरम्.email);
+      const ओटीपी = String(शरीरम्.otp || '').trim();
+      const नव_कूटशब्दः = String(शरीरम्.password || '');
+      if (!ईमेल_वैधम्(ईमेल) || !ओटीपी || !नव_कूटशब्दः) {
+        return उत्तर_प्रेषणम्(प्रतिक्रिया, 400, { ok: false, error: 'Email, OTP and new password are required.' }, मूलम्);
+      }
+      if (नव_कूटशब्दः.length < 8) {
+        return उत्तर_प्रेषणम्(प्रतिक्रिया, 400, { ok: false, error: 'Password must be at least 8 characters.' }, मूलम्);
+      }
+      const उपयोगकर्ता = await भण्डारः.उपयोगकर्ता_प्राप्तिः(ईमेल);
+      if (!उपयोगकर्ता || !उपयोगकर्ता.email) {
+        return उत्तर_प्रेषणम्(प्रतिक्रिया, 400, { ok: false, error: 'Invalid request.' }, मूलम्);
+      }
+      if (उपयोगकर्ता.reset_otp !== ओटीपी) {
+        return उत्तर_प्रेषणम्(प्रतिक्रिया, 400, { ok: false, error: 'Invalid OTP.' }, मूलम्);
+      }
+      if (!उपयोगकर्ता.reset_otp_expires || new Date(उपयोगकर्ता.reset_otp_expires) < new Date()) {
+        return उत्तर_प्रेषणम्(प्रतिक्रिया, 400, { ok: false, error: 'OTP has expired. Please request a new one.' }, मूलम्);
+      }
+      const { लवणम्, सारांशः } = कूटशब्द_निर्माणम्(नव_कूटशब्दः);
+      await भण्डारः.उपयोगकर्ता_अद्यतनम_(ईमेल, {
+        password_hash: सारांशः,
+        password_salt: लवणम्,
+        reset_otp: '',
+        reset_otp_expires: ''
+      });
+      return उत्तर_प्रेषणम्(प्रतिक्रिया, 200, { ok: true, message: 'Password has been reset. You can now sign in.' }, मूलम्);
     }
 
     // Subscribe / change plan (GUI-ADR-033)
@@ -434,10 +528,22 @@ async function अनुरोध_प्रबन्धनम्(अनुरो
   }
 }
 
-module.exports = (अनुरोधः, प्रतिक्रिया) => अनुरोध_प्रबन्धनम्(अनुरोधः, प्रतिक्रिया);
+const express = require('express');
+const अनुप्रयोगः = express();
+अनुप्रयोगः.use((अनुरोधः, प्रतिक्रिया) => {
+  अनुरोध_प्रबन्धनम्(अनुरोधः, प्रतिक्रिया).catch((त्रुटिः) => {
+    if (!प्रतिक्रिया.headersSent) {
+      उत्तर_प्रेषणम्(प्रतिक्रिया, 500, { ok: false, error: त्रुटिः.message || 'Unhandled error' }, '');
+    }
+  });
+});
+
+module.exports = अनुप्रयोगः;
 module.exports.अनुरोध_प्रबन्धनम् = अनुरोध_प्रबन्धनम्;
 module.exports.कूटशब्द_निर्माणम् = कूटशब्द_निर्माणम्;
 module.exports.कूटशब्द_सत्यापनम् = कूटशब्द_सत्यापनम्;
 module.exports.टोकन_निर्माणम् = टोकन_निर्माणम्;
 module.exports.टोकन_सत्यापनम् = टोकन_सत्यापनम्;
 module.exports.पंक्ति_निष्कर्षणम् = पंक्ति_निष्कर्षणम्;
+module.exports.स्ट्रैटस_कुञ्जी = स्ट्रैटस_कुञ्जी;
+module.exports.धारा_पठनम् = धारा_पठनम्;

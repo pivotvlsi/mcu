@@ -4,7 +4,7 @@
 (function () {
   // Set your deployed Zoho Catalyst Advanced I/O function URL here (no trailing slash), e.g.:
   // 'https://pivotvlsi-123456.catalystserverless.in/server/pivotvlsi_mcu_auth'
-  const पूर्वनिर्धारित_एपीआई = '';
+  const पूर्वनिर्धारित_एपीआई = 'https://pasupathi-vlsi-60087793496.development.catalystserverless.in/server/pivotvlsi_mcu_auth';
   const सत्र_कुञ्जी = 'pivotvlsi_auth_session';
   const एपीआई_कुञ्जी = 'pivotvlsi_auth_api';
 
@@ -189,8 +189,96 @@
       }
     });
 
+    // Forgot Password flow
+    const विस्मृति_प्रपत्रम् = document.getElementById('विस्मृति-प्रपत्रम्');
+    const विस्मृति_बटन् = document.getElementById('कूटशब्द-विस्मृति-बटन्');
+    const विस्मृति_वापसी = document.getElementById('विस्मृति-वापसी-बटन्');
+    const विस्मृति_प्रेषण = document.getElementById('विस्मृति-प्रेषण-बटन्');
+    const विस्मृति_निर्देशः = document.getElementById('विस्मृति-निर्देशः');
+    const ओटीपी_क्षेत्रम् = document.getElementById('विस्मृति-ओटीपी-क्षेत्रम्');
+    const नव_कूट_क्षेत्रम् = document.getElementById('विस्मृति-नव-कूटशब्द-क्षेत्रम्');
+    const पटल_सूचिः = document.querySelector('.प्रवेश-पटल-सूचिः');
+    let विस्मृति_चरणम् = 'email';
+
+    const विस्मृति_दृश्यम् = () => {
+      लॉगिन_प्रपत्रम्.hidden = true;
+      पञ्जीकरण_प्रपत्रम्.hidden = true;
+      विस्मृति_प्रपत्रम्.hidden = false;
+      if (पटल_सूचिः) पटल_सूचिः.hidden = true;
+      if (शीर्षकम्) शीर्षकम्.textContent = 'Reset Password';
+      if (उपशीर्षकम्) उपशीर्षकम्.textContent = 'We will send a 6-digit OTP to your email.';
+      सन्देश_प्रदर्शनम्('');
+      विस्मृति_चरणम् = 'email';
+      ओटीपी_क्षेत्रम्.hidden = true;
+      नव_कूट_क्षेत्रम्.hidden = true;
+      विस्मृति_प्रेषण.textContent = 'Send OTP';
+      विस्मृति_निर्देशः.textContent = 'Enter your email to receive a one-time password (OTP).';
+    };
+
+    if (विस्मृति_बटन्) {
+      विस्मृति_बटन्.addEventListener('click', (e) => { e.preventDefault(); विस्मृति_दृश्यम्(); });
+    }
+    if (विस्मृति_वापसी) {
+      विस्मृति_वापसी.addEventListener('click', (e) => {
+        e.preventDefault();
+        विस्मृति_प्रपत्रम्.hidden = true;
+        if (पटल_सूचिः) पटल_सूचिः.hidden = false;
+        पटल_परिवर्तनम्('login');
+      });
+    }
+
+    if (विस्मृति_प्रपत्रम्) {
+      विस्मृति_प्रपत्रम्.addEventListener('submit', async (घटना) => {
+        घटना.preventDefault();
+        सन्देश_प्रदर्शनम्('');
+        const ईमेल = (document.getElementById('विस्मृति-ईमेल')?.value || '').trim();
+
+        if (विस्मृति_चरणम् === 'email') {
+          if (!ईमेल) return सन्देश_प्रदर्शनम्('Please enter your email address.');
+          विस्मृति_प्रेषण.disabled = true;
+          विस्मृति_प्रेषण.textContent = 'Sending...';
+          try {
+            await एपीआई_आह्वानम्('/forgot-password', { email: ईमेल });
+            सन्देश_प्रदर्शनम्('OTP sent to your email. Check your inbox.', 'सफलता');
+            विस्मृति_चरणम् = 'otp';
+            ओटीपी_क्षेत्रम्.hidden = false;
+            नव_कूट_क्षेत्रम्.hidden = false;
+            विस्मृति_प्रेषण.textContent = 'Reset Password';
+            विस्मृति_निर्देशः.textContent = 'Enter the OTP sent to your email and your new password.';
+          } catch (त्रुटिः) {
+            सन्देश_प्रदर्शनम्(त्रुटिः.message || 'Could not send OTP.');
+          } finally {
+            विस्मृति_प्रेषण.disabled = false;
+            if (विस्मृति_चरणम् === 'email') विस्मृति_प्रेषण.textContent = 'Send OTP';
+          }
+        } else {
+          const ओटीपी = (document.getElementById('विस्मृति-ओटीपी')?.value || '').trim();
+          const नव_कूट = document.getElementById('विस्मृति-नव-कूटशब्दः')?.value || '';
+          if (!ओटीपी || ओटीपी.length !== 6) return सन्देश_प्रदर्शनम्('Please enter the 6-digit OTP.');
+          if (नव_कूट.length < 8) return सन्देश_प्रदर्शनम्('New password must be at least 8 characters.');
+          विस्मृति_प्रेषण.disabled = true;
+          विस्मृति_प्रेषण.textContent = 'Resetting...';
+          try {
+            const फलम् = await एपीआई_आह्वानम्('/reset-password', { email: ईमेल, otp: ओटीपी, password: नव_कूट });
+            सन्देश_प्रदर्शनम्(फलम्.message || 'Password has been reset. You can now sign in.', 'सफलता');
+            setTimeout(() => {
+              विस्मृति_प्रपत्रम्.hidden = true;
+              if (पटल_सूचिः) पटल_सूचिः.hidden = false;
+              पटल_परिवर्तनम्('login');
+            }, 2000);
+          } catch (त्रुटिः) {
+            सन्देश_प्रदर्शनम्(त्रुटिः.message || 'Could not reset password.');
+          } finally {
+            विस्मृति_प्रेषण.disabled = false;
+            विस्मृति_प्रेषण.textContent = 'Reset Password';
+          }
+        }
+      });
+    }
+
     const मोड_पैरा = new URLSearchParams(window.location.search).get('mode');
     if (मोड_पैरा === 'signup') पटल_परिवर्तनम्('signup');
+    if (मोड_पैरा === 'forgot') विस्मृति_दृश्यम्();
   }
 
   window.पीवोट_प्रमाणीकरणम् = {

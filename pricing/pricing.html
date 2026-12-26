@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pricing | PIVOT VLSI Arduino Simulator</title>
-  <meta name="description" content="Choose a plan for the PIVOT VLSI Arduino Simulator — free for open-source projects, or upgrade to Hobbyist for private projects and fast builds." />
+  <meta name="description" content="PIVOT VLSI Arduino Simulator pricing — free forever for open-source and learning projects." />
   <link rel="icon" href="../home_page/company_logo.png" type="image/png" />
   <link rel="stylesheet" href="../home_page/home_page.css" />
   <style>
@@ -89,7 +89,9 @@
 
     .मूल्य-जालम् {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
+      max-width: 460px;
+      margin: 0 auto;
       gap: 24px;
       align-items: start;
     }
@@ -287,63 +289,32 @@
   <main class="मूल्य-विभागः">
     <div class="मूल्य-शीर्षम्">
       <h1>Simple, <span>Transparent</span> Pricing</h1>
-      <p>Start simulating for free. Upgrade when you need private projects, fast builds, and custom libraries.</p>
-    </div>
-
-    <div class="बिलिंग-टॉगल">
-      <label class="मासिक-लेबल सक्रिय" id="मासिक-लेबल">Monthly</label>
-      <div class="टॉगल-स्विच" id="बिलिंग-स्विच" role="switch" aria-checked="false" tabindex="0" aria-label="Toggle annual billing"></div>
-      <label class="वार्षिक-लेबल" id="वार्षिक-लेबल">Annual</label>
-      <span class="बचत-चिह्नम्">Save 20%</span>
+      <p>Start simulating ATmega328P / Arduino Uno circuits right in your browser — completely free.</p>
     </div>
 
     <div class="मूल्य-जालम्">
       <!-- Free Plan -->
-      <div class="मूल्य-कार्ड">
+      <div class="मूल्य-कार्ड प्रमुख">
         <p class="योजना-नाम">Community</p>
-        <p class="योजना-विवरणम्">For open-source & learning projects</p>
+        <p class="योजना-विवरणम्">For open-source &amp; learning projects</p>
         <div class="मूल्य-पङ्क्तिः">
           <span class="मूल्य-मुद्रा">₹</span>
           <span class="मूल्य-अंकः">0</span>
         </div>
         <p class="मूल्य-अवधिः">Free forever</p>
         <p class="मूल्य-टिप्पणी">&nbsp;</p>
-        <a href="../scripts/gui/mcu_gui.html" class="मूल्य-बटन्">Get Started Free</a>
+        <a href="../scripts/gui/mcu_gui.html" class="मूल्य-बटन् भरित">Get Started Free</a>
         <ul class="सुविधा-सूचिः">
           <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Unlimited simulations</li>
           <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Unlimited public projects</li>
           <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Full schematic editor</li>
-          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Embedded C, ASM & HEX</li>
+          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Embedded C, ASM &amp; HEX</li>
           <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> ERC / DRC rule checks</li>
           <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Source-level debugger</li>
           <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Serial Monitor</li>
           <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> .ped import / export</li>
           <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> 6 ready-to-run labs</li>
           <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Community support</li>
-        </ul>
-      </div>
-
-      <!-- Hobbyist Plan -->
-      <div class="मूल्य-कार्ड प्रमुख">
-        <span class="लोकप्रिय-चिह्नम्">Most Popular</span>
-        <p class="योजना-नाम">Hobbyist</p>
-        <p class="योजना-विवरणम्">For personal & private projects</p>
-        <div class="मूल्य-पङ्क्तिः">
-          <span class="मूल्य-मुद्रा">₹</span>
-          <span class="मूल्य-अंकः" id="हॉबी-मूल्यम्">199</span>
-          <span class="मूल्य-अवधिः" id="हॉबी-अवधिः">/mo</span>
-        </div>
-        <p class="मूल्य-टिप्पणी" id="हॉबी-टिप्पणी">Billed monthly</p>
-        <a href="../auth/login.html?next=/pricing/pricing.html&plan=hobbyist" class="मूल्य-बटन् भरित" id="हॉबी-बटन्">Choose Hobbyist</a>
-        <ul class="सुविधा-सूचिः">
-          <li><span class="सुविधा-चिह्नम् चिह्न-नीलम्">★</span> Everything in Community, plus:</li>
-          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> 100 monthly fast build minutes</li>
-          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Private (unlisted) projects</li>
-          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Upload custom libraries</li>
-          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Cloud project sync</li>
-          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Priority simulation queue</li>
-          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Extended component library</li>
-          <li><span class="सुविधा-चिह्नम् चिह्न-हरित">✓</span> Email support</li>
         </ul>
       </div>
     </div>
@@ -373,45 +344,5 @@
   </footer>
 
   <script src="../auth/auth.js"></script>
-  <script>
-    (function () {
-      const मासिक_मूल्यम् = 199;
-      const वार्षिक_मूल्यम् = 159;
-      const स्विच = document.getElementById('बिलिंग-स्विच');
-      const मासिक = document.getElementById('मासिक-लेबल');
-      const वार्षिक = document.getElementById('वार्षिक-लेबल');
-      const मूल्यम् = document.getElementById('हॉबी-मूल्यम्');
-      const अवधिः = document.getElementById('हॉबी-अवधिः');
-      const टिप्पणी = document.getElementById('हॉबी-टिप्पणी');
-      let वार्षिक_मोड = false;
-
-      function अद्यतनम्() {
-        if (वार्षिक_मोड) {
-          स्विच.classList.add('वार्षिक');
-          स्विच.setAttribute('aria-checked', 'true');
-          मासिक.classList.remove('सक्रिय');
-          वार्षिक.classList.add('सक्रिय');
-          मूल्यम्.textContent = वार्षिक_मूल्यम्;
-          अवधिः.textContent = '/mo';
-          टिप्पणी.textContent = `Billed annually (₹${वार्षिक_मूल्यम् * 12}/yr)`;
-        } else {
-          स्विच.classList.remove('वार्षिक');
-          स्विच.setAttribute('aria-checked', 'false');
-          वार्षिक.classList.remove('सक्रिय');
-          मासिक.classList.add('सक्रिय');
-          मूल्यम्.textContent = मासिक_मूल्यम्;
-          अवधिः.textContent = '/mo';
-          टिप्पणी.textContent = 'Billed monthly';
-        }
-      }
-
-      स्विच.addEventListener('click', () => { वार्षिक_मोड = !वार्षिक_मोड; अद्यतनम्(); });
-      स्विच.addEventListener('keydown', (ग) => {
-        if (ग.key === 'Enter' || ग.key === ' ') { ग.preventDefault(); वार्षिक_मोड = !वार्षिक_मोड; अद्यतनम्(); }
-      });
-      मासिक.addEventListener('click', () => { वार्षिक_मोड = false; अद्यतनम्(); });
-      वार्षिक.addEventListener('click', () => { वार्षिक_मोड = true; अद्यतनम्(); });
-    })();
-  </script>
 </body>
 </html>

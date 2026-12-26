@@ -207,6 +207,10 @@ body {
 .भरित-कुञ्जिका:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .प्रवेश-बटन् { width: 100%; margin-top: 4px; }
+.कूटशब्द-विस्मृति-कडी { text-align: center; margin-top: 12px; }
+.कूटशब्द-विस्मृति-कडी a { color: var(--accent-blue); font-size: 0.85rem; text-decoration: none; }
+.कूटशब्द-विस्मृति-कडी a:hover { text-decoration: underline; }
+.विस्मृति-निर्देशः { color: var(--पाठ-गौणः); font-size: 0.9rem; margin: 0 0 16px; }
 
 .प्रवेश-पादम् {
   margin-top: 20px;

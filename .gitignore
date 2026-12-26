@@ -1,3 +1,74 @@
+# ============================================================
+# PIVOT VLSI Embedded (mcu) — files that must NOT be committed
+# ============================================================
+
+# --- Private docs, architecture notes & internal test harness (AGENTS.md: keep private) ---
 mcu-private/
+
+# --- Editor / agent local settings ---
 .claude/
 .vscode/
+.idea/
+.gemini/
+*.code-workspace
+
+# --- Secrets & credentials (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.json
+# Zoho Catalyst function config holds AUTH_TOKEN_SECRET -> use catalyst-config.example.json as the template
+catalyst_auth/catalyst-config.json
+
+# --- Zoho Catalyst CLI local state (account/org/project IDs, active env) ---
+.catalystrc
+**/.catalystrc
+.catalyst/
+# AppSail / function deploy build output
+*.zip
+
+# --- Node.js ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.eslintcache
+
+# --- Test, coverage & scratch artifacts ---
+coverage/
+.nyc_output/
+test-results/
+screenshots/
+scratch/
+probe_*.html
+*_probe.*
+*.bak
+*.orig
+*.rej
+*.tmp
+*.temp
+*.log
+
+# --- Selenium / browser driver binaries & profiles ---
+chromedriver*
+chromedriver-win64/
+edgeprof*/
+chrome-profile/
+
+# --- Python / Perl local caches ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- OS & editor junk ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
