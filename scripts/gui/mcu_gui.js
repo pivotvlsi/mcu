@@ -511,18 +511,32 @@ int main(void) {
                 <input type="text" id="ped-desc-input" placeholder="Optional circuit description" />
               </label>
             </div>
-            <div class="गुण-संवाद-क्रियाः">
+            <div class="गुण-संवाद-क्रियाः" style="justify-content:space-between;">
               <button class="छोटा-बटन्" id="ped-cancel-btn">Cancel</button>
-              <button class="छोटा-बटन् मुख्य-बटन्" id="ped-save-confirm-btn">Save</button>
+              <div style="display:flex;gap:8px;">
+                <button class="छोटा-बटन्" id="ped-save-local-btn" title="Download .ped file">Save to Local</button>
+                <button class="छोटा-बटन् मुख्य-बटन्" id="ped-save-confirm-btn" title="Save to Zoho Catalyst Stratus">Save to Cloud</button>
+              </div>
             </div>
           </div>
         </div>
-        <div class="गुण-संवाद-आवरणम्" id="cloud-import-dialog" role="dialog" aria-modal="true" aria-label="Open from Cloud" hidden>
+        <div class="गुण-संवाद-आवरणम्" id="cloud-import-dialog" role="dialog" aria-modal="true" aria-label="Import Project" hidden>
           <div class="गुण-संवाद-कोष्ठम्" style="min-width: 380px; max-width: 500px;">
-            <div class="गुण-संवाद-शीर्षम्">Open from Cloud</div>
+            <div class="गुण-संवाद-शीर्षम्">Import Project</div>
+            <div style="display:flex;gap:0;border-bottom:2px solid #222;margin-bottom:8px;">
+              <button id="import-tab-local" class="छोटा-बटन्" style="flex:1;border-radius:6px 6px 0 0;border-bottom:2px solid var(--accent-primary,#00bcd4);font-weight:600;color:var(--accent-primary,#00bcd4);background:transparent;">From Local</button>
+              <button id="import-tab-cloud" class="छोटा-बटन्" style="flex:1;border-radius:6px 6px 0 0;border-bottom:2px solid transparent;font-weight:400;color:#888;background:transparent;">From Cloud</button>
+            </div>
             <div class="गुण-संवाद-शरीरम्" style="flex-direction: column; align-items: stretch; gap: 8px;">
-              <div id="cloud-import-list" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;">
-                <div style="color: #aaa; text-align: center; padding: 24px;">Loading projects…</div>
+              <div id="import-local-panel" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 0;">
+                <div style="font-size:36px;">📂</div>
+                <p style="color:#aaa;text-align:center;margin:0;">Select a <strong>.ped</strong> file from your computer</p>
+                <button class="छोटा-बटन् मुख्य-बटन्" id="import-local-browse-btn" style="padding:8px 24px;">Browse Files</button>
+              </div>
+              <div id="import-cloud-panel" style="display:none;flex-direction:column;align-items:stretch;gap:4px;">
+                <div id="cloud-import-list" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;">
+                  <div style="color: #aaa; text-align: center; padding: 24px;">Loading projects…</div>
+                </div>
               </div>
             </div>
             <div class="गुण-संवाद-क्रियाः">
@@ -2592,7 +2606,7 @@ void protocol_handler(void) {
     };
     const संग्रह_निष्पादनम् = async () => {
       const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
-      const एपीआई = window.पीवोट_प्रमाणीकरणम्?.पूर्वनिर्धारित_एपीआई || '';
+      const एपीआई = window.पीवोट_प्रमाणीकरणम्?.एपीआई_आधारः?.() || '';
       if (!सत्र?.token) {
         संग्रह_संवाद.hidden = true;
         _सूचना_प्रदर्शनम्('Sign in to save your project to cloud', true, 5000);
@@ -2655,7 +2669,8 @@ void protocol_handler(void) {
     }
     if (संग्रह_बटन् && संग्रह_संवाद) {
       संग्रह_बटन्.addEventListener('click', async () => {
-        if (this._मेघ_परियोजना_आईडी || this._अन्तिम_सञ्चिका_नाम) {
+        const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
+        if (सत्र?.token && (this._मेघ_परियोजना_आईडी || this._अन्तिम_सञ्चिका_नाम)) {
           await संग्रह_निष्पादनम्();
           return;
         }
@@ -2665,6 +2680,31 @@ void protocol_handler(void) {
       this.querySelector('#ped-cancel-btn').addEventListener('click', () => { संग्रह_संवाद.hidden = true; });
       संग्रह_संवाद.addEventListener('click', (घटना) => { if (घटना.target === संग्रह_संवाद) संग्रह_संवाद.hidden = true; });
       this.querySelector('#ped-save-confirm-btn').addEventListener('click', संग्रह_निष्पादनम्);
+
+      const स्थानीय_संग्रह_बटन् = this.querySelector('#ped-save-local-btn');
+      if (स्थानीय_संग्रह_बटन्) {
+        स्थानीय_संग्रह_बटन्.addEventListener('click', () => {
+          const नाम = ((नाम_ped ? नाम_ped.value : '').trim() || this._अन्तिम_सञ्चिका_नाम || 'circuit').replace(/\.ped$/i, '');
+          const दत्तः = this._ped_निर्माणम्({
+            name: नाम,
+            author: (लेखक_ped ? लेखक_ped.value : '').trim(),
+            description: (विवरण_ped ? विवरण_ped.value : '').trim()
+          });
+          this._अन्तिम_ped = दत्तः;
+          this._अन्तिम_सञ्चिका_नाम = नाम;
+          try { sessionStorage.setItem('mcu_gui_last_ped', JSON.stringify(दत्तः)); } catch (_) {}
+          const शीर्षनाम = this.querySelector('.योजना-नाम');
+          if (शीर्षनाम) शीर्षनाम.textContent = `${नाम}.ped`;
+          संग्रह_संवाद.hidden = true;
+          const ब्लॉब = new Blob([JSON.stringify(दत्तः, null, 2)], { type: 'application/json' });
+          const कड़ी = document.createElement('a');
+          कड़ी.href = URL.createObjectURL(ब्लॉब);
+          कड़ी.download = `${नाम}.ped`;
+          कड़ी.click();
+          URL.revokeObjectURL(कड़ी.href);
+          _सूचना_प्रदर्शनम्(`Downloaded: ${नाम}.ped`);
+        });
+      }
       if (नाम_ped) {
         नाम_ped.addEventListener('keydown', (घटना) => {
           if (घटना.key === 'Enter') { घटना.preventDefault(); संग्रह_निष्पादनम्(); }
@@ -2680,8 +2720,12 @@ void protocol_handler(void) {
     const मेघ_आयात_सूची = this.querySelector('#cloud-import-list');
     const _मेघ_परियोजना_खोलनम् = async (आईडी) => {
       const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
-      const एपीआई = window.पीवोट_प्रमाणीकरणम्?.पूर्वनिर्धारित_एपीआई || '';
-      if (!सत्र?.token || !एपीआई) return;
+      const एपीआई = window.पीवोट_प्रमाणीकरणम्?.एपीआई_आधारः?.() || '';
+      if (!एपीआई) return;
+      if (!सत्र?.token) {
+        _सूचना_प्रदर्शनम्('Sign in to open cloud projects', true, 5000);
+        return;
+      }
       मेघ_आयात_संवाद.hidden = true;
       _सूचना_प्रदर्शनम्('Loading project…');
       try {
@@ -2703,44 +2747,139 @@ void protocol_handler(void) {
       }
     };
     if (आयात_बटन्) {
-      आयात_बटन्.addEventListener('click', async () => {
-        const एपीआई = window.पीवोट_प्रमाणीकरणम्?.पूर्वनिर्धारित_एपीआई || '';
-        मेघ_आयात_संवाद.hidden = false;
+      const स्थानीय_फलक = this.querySelector('#import-local-panel');
+      const मेघ_फलक = this.querySelector('#import-cloud-panel');
+      const स्थानीय_टैब = this.querySelector('#import-tab-local');
+      const मेघ_टैब = this.querySelector('#import-tab-cloud');
+      const स्थानीय_ब्राउज़ = this.querySelector('#import-local-browse-btn');
+
+      const _टैब_चयनम् = (चयनम्) => {
+        const स्थानीय = चयनम् === 'local';
+        स्थानीय_फलक.style.display = स्थानीय ? 'flex' : 'none';
+        मेघ_फलक.style.display = स्थानीय ? 'none' : 'flex';
+        स्थानीय_टैब.style.borderBottomColor = स्थानीय ? 'var(--accent-primary,#00bcd4)' : 'transparent';
+        स्थानीय_टैब.style.color = स्थानीय ? 'var(--accent-primary,#00bcd4)' : '#888';
+        स्थानीय_टैब.style.fontWeight = स्थानीय ? '600' : '400';
+        मेघ_टैब.style.borderBottomColor = स्थानीय ? 'transparent' : 'var(--accent-primary,#00bcd4)';
+        मेघ_टैब.style.color = स्थानीय ? '#888' : 'var(--accent-primary,#00bcd4)';
+        मेघ_टैब.style.fontWeight = स्थानीय ? '400' : '600';
+      };
+
+      const _परियोजना_पंक्ति_निर्माणम् = (प, प्रमाणित = false) => {
+        const पंक्तिः = document.createElement('button');
+        पंक्तिः.className = 'छोटा-बटन्';
+        पंक्तिः.style.cssText = 'text-align:left;padding:8px 12px;display:flex;flex-direction:column;gap:2px;width:100%;';
+        const नाम_लेबल = document.createElement('span');
+        नाम_लेबल.style.cssText = 'font-weight:600;color:var(--accent-primary,#00bcd4);';
+        नाम_लेबल.textContent = `${प.name || प.id}.ped`;
+        पंक्तिः.appendChild(नाम_लेबल);
+        const मेटा_लेबल = document.createElement('span');
+        मेटा_लेबल.style.cssText = 'font-size:11px;color:#888;';
+        const भागाः = [];
+        if (प.author) भागाः.push(`by ${प.author}`);
+        if (प.updated_at || प.created_at) भागाः.push(new Date(प.updated_at || प.created_at).toLocaleString());
+        मेटा_लेबल.textContent = भागाः.join(' · ');
+        if (भागाः.length) पंक्तिः.appendChild(मेटा_लेबल);
+        पंक्तिः.addEventListener('click', () => _मेघ_परियोजना_खोलनम_(प.id));
+        return पंक्तिः;
+      };
+
+      const _मेघ_सूची_लोड = async () => {
+        const एपीआई = window.पीवोट_प्रमाणीकरणम्?.एपीआई_आधारः?.() || '';
         if (!एपीआई) {
           मेघ_आयात_सूची.innerHTML = '<div style="color:#aaa;text-align:center;padding:24px;">Cloud storage not configured</div>';
           return;
         }
         मेघ_आयात_सूची.innerHTML = '<div style="color:#aaa;text-align:center;padding:24px;">Loading projects…</div>';
+
+        const सत्र = window.पीवोट_प्रमाणीकरणम्?.सत्र_प्राप्तिः();
+        const प्रमाणित = !!(सत्र?.token && एपीआई);
+
         try {
-          const प्रतिक्रिया = await fetch(`${एपीआई}/projects/all`);
-          const फलम् = await प्रतिक्रिया.json();
-          if (फलम_.ok && Array.isArray(फलम_.projects) && फलम_.projects.length > 0) {
-            मेघ_आयात_सूची.innerHTML = '';
-            for (const प of फलम_.projects) {
-              const पंक्तिः = document.createElement('button');
-              पंक्तिः.className = 'छोटा-बटन्';
-              पंक्तिः.style.cssText = 'text-align:left;padding:8px 12px;display:flex;flex-direction:column;gap:2px;width:100%;';
-              const नाम_लेबल = document.createElement('span');
-              नाम_लेबल.style.cssText = 'font-weight:600;color:var(--accent-primary,#00bcd4);';
-              नाम_लेबल.textContent = `${प.name || प.id}.ped`;
-              पंक्तिः.appendChild(नाम_लेबल);
-              const मेटा_लेबल = document.createElement('span');
-              मेटा_लेबल.style.cssText = 'font-size:11px;color:#888;';
-              const भागाः = [];
-              if (प.author) भागाः.push(`by ${प.author}`);
-              if (प.updated_at || प.created_at) भागाः.push(new Date(प.updated_at || प.created_at).toLocaleString());
-              मेटा_लेबल.textContent = भागाः.join(' · ');
-              if (भागाः.length) पंक्तिः.appendChild(मेटा_लेबल);
-              पंक्तिः.addEventListener('click', () => _मेघ_परियोजना_खोलनम_(प.id));
-              मेघ_आयात_सूची.appendChild(पंक्तिः);
+          मेघ_आयात_सूची.innerHTML = '';
+
+          if (प्रमाणित) {
+            const शीर्षम् = document.createElement('div');
+            शीर्षम्.style.cssText = 'font-weight:600;color:#fff;padding:6px 4px 2px;font-size:13px;border-bottom:1px solid #333;margin-bottom:4px;';
+            शीर्षम्.textContent = 'My Projects';
+            मेघ_आयात_सूची.appendChild(शीर्षम्);
+            try {
+              const प्रतिक्रिया = await fetch(`${एपीआई}/projects`, {
+                headers: { 'Authorization': `Bearer ${सत्र.token}` }
+              });
+              const फलम् = await प्रतिक्रिया.json();
+              if (फलम_.ok && Array.isArray(फलम_.projects) && फलम_.projects.length > 0) {
+                for (const प of फलम_.projects) मेघ_आयात_सूची.appendChild(_परियोजना_पंक्ति_निर्माणम्(प, true));
+              } else {
+                const खाली = document.createElement('div');
+                खाली.style.cssText = 'color:#666;text-align:center;padding:8px;font-size:12px;';
+                खाली.textContent = 'No personal projects yet';
+                मेघ_आयात_सूची.appendChild(खाली);
+              }
+            } catch (_) {
+              const त्रुटि = document.createElement('div');
+              त्रुटि.style.cssText = 'color:#f44;text-align:center;padding:8px;font-size:12px;';
+              त्रुटि.textContent = 'Failed to load your projects';
+              मेघ_आयात_सूची.appendChild(त्रुटि);
             }
+          }
+
+          const सार्व_शीर्षम् = document.createElement('div');
+          सार्व_शीर्षम्.style.cssText = 'font-weight:600;color:#fff;padding:6px 4px 2px;font-size:13px;border-bottom:1px solid #333;margin-bottom:4px;' + (प्रमाणित ? 'margin-top:12px;' : '');
+          सार्व_शीर्षम्.textContent = 'Public Projects';
+          मेघ_आयात_सूची.appendChild(सार्व_शीर्षम्);
+
+          const सार्व_प्रतिक्रिया = await fetch(`${एपीआई}/projects/all`);
+          const सार्व_फलम् = await सार्व_प्रतिक्रिया.json();
+          if (सार्व_फलम_.ok && Array.isArray(सार्व_फलम_.projects) && सार्व_फलम_.projects.length > 0) {
+            for (const प of सार्व_फलम_.projects) मेघ_आयात_सूची.appendChild(_परियोजना_पंक्ति_निर्माणम्(प));
           } else {
-            मेघ_आयात_सूची.innerHTML = '<div style="color:#aaa;text-align:center;padding:24px;">No saved projects yet</div>';
+            const खाली = document.createElement('div');
+            खाली.style.cssText = 'color:#666;text-align:center;padding:8px;font-size:12px;';
+            खाली.textContent = 'No public projects yet';
+            मेघ_आयात_सूची.appendChild(खाली);
           }
         } catch (_) {
           मेघ_आयात_सूची.innerHTML = '<div style="color:#f44;text-align:center;padding:24px;">Failed to load projects</div>';
         }
+      };
+
+      स्थानीय_टैब.addEventListener('click', () => _टैब_चयनम्('local'));
+      मेघ_टैब.addEventListener('click', () => { _टैब_चयनम्('cloud'); _मेघ_सूची_लोड(); });
+
+      if (स्थानीय_ब्राउज़) {
+        स्थानीय_ब्राउज़.addEventListener('click', () => {
+          मेघ_आयात_संवाद.hidden = true;
+          आयात_निवेश.click();
+        });
+      }
+
+      if (आयात_निवेश) {
+        आयात_निवेश.addEventListener('change', (घटना) => {
+          const सञ्चिका = घटना.target.files[0];
+          if (!सञ्चिका) return;
+          const पाठक = new FileReader();
+          पाठक.onload = (ई) => {
+            try {
+              const दत्तः = JSON.parse(ई.target.result);
+              this._अन्तिम_सञ्चिका_नाम = सञ्चिका.name.replace(/\.ped$/i, '');
+              if (नाम_ped) नाम_ped.value = this._अन्तिम_सञ्चिका_नाम;
+              this._ped_आयातम्(दत्तः);
+              _सूचना_प्रदर्शनम्(`Imported: ${सञ्चिका.name}`);
+            } catch (_) {
+              _सूचना_प्रदर्शनम्('Invalid .ped file', true);
+            }
+          };
+          पाठक.readAsText(सञ्चिका);
+          आयात_निवेश.value = '';
+        });
+      }
+
+      आयात_बटन्.addEventListener('click', () => {
+        _टैब_चयनम्('local');
+        मेघ_आयात_संवाद.hidden = false;
       });
+
       if (मेघ_आयात_संवाद) {
         this.querySelector('#cloud-import-cancel-btn').addEventListener('click', () => { मेघ_आयात_संवाद.hidden = true; });
         मेघ_आयात_संवाद.addEventListener('click', (घटना) => { if (घटना.target === मेघ_आयात_संवाद) मेघ_आयात_संवाद.hidden = true; });
